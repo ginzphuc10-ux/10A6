@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azota Ôn Tập - Vật Lý 10 Chương 3</title>
+  <style>
+    :root {
+      --azota-blue: #1e62d0;
+      --azota-blue-dark: #154ba5;
+      --azota-blue-light: #ebf2ff;
+      --azota-bg: #f3f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #ea580c;
+      --warning-bg: #ffedd5;
+      --gold-bg: #fef9c3;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--azota-bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--azota-blue-light);
+      color: var(--azota-blue-dark);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .sync-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .sync-pill.online {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--azota-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--azota-blue-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+      border-color: #d1d5db;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-danger-outline:hover {
+      background: #fef2f2;
+    }
+
+    /* Login / Password Gate */
+    .login-wrapper {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .login-banner {
+      background: linear-gradient(135deg, #1e62d0, #2563eb);
+      color: #fff;
+      padding: 24px 24px 20px;
+    }
+
+    .login-banner h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .login-banner p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .login-body {
+      padding: 24px;
+    }
+
+    .exam-meta-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .exam-meta-box div span {
+      color: var(--text-muted);
+      display: block;
+      font-size: 11px;
+    }
+
+    .exam-meta-box div strong {
+      color: #111827;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-control:focus {
+      border-color: var(--azota-blue);
+      box-shadow: 0 0 0 3px rgba(30, 98, 208, 0.12);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .error-msg {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    /* Main Exam Layout */
+    .exam-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .exam-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 80px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--azota-blue);
+      background: var(--azota-blue-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .flag-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: #fdba74;
+    }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: #ffffff;
+      text-align: left;
+      width: 100%;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .option-item:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      color: #475569;
+      background: #fff;
+    }
+
+    .option-item.selected {
+      border-color: var(--azota-blue);
+      background: var(--azota-blue-light);
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--azota-blue);
+      border-color: var(--azota-blue);
+      color: #fff;
+    }
+
+    .option-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-item.correct .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-item.wrong .option-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--azota-blue);
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    /* Right Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .p-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      color: #374151;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .p-btn.answered {
+      background: var(--azota-blue);
+      border-color: var(--azota-blue);
+      color: #ffffff;
+    }
+
+    .p-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .p-btn.res-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .p-btn.res-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Result Summary & Leaderboard */
+    .result-banner, .leaderboard-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .score-circle {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      color: var(--azota-blue);
+    }
+
+    .score-circle .big {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 16px;
+      color: #111827;
+    }
+
+    .stat-box span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      background: var(--azota-blue);
+      color: #fff;
+      border-color: var(--azota-blue);
+    }
+
+    .lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lb-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .lb-table-wrap {
+      overflow-x: auto;
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .lb-table th, .lb-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lb-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #475569;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .lb-row-top1 {
+      background: var(--gold-bg);
+    }
+
+    .lb-row-me {
+      outline: 2px solid var(--azota-blue);
+      outline-offset: -2px;
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 0 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .device-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+    }
+
+    .device-card.current {
+      border-color: #93c5fd;
+      background: #f0f7ff;
+    }
+
+    .device-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-active {
+      font-size: 11px;
+      background: var(--success-bg);
+      color: var(--success);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .device-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">A</div>
+        <div>
+          <div class="brand-title">Vật Lý 10 - Chương 3: Động Lực Học</div>
+          <div class="brand-sub" id="studentHeaderLabel">25 câu trắc nghiệm • Chưa đăng nhập</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="syncStatusPill" class="sync-pill">Lưu cục bộ</span>
+        <button type="button" class="btn btn-outline" id="btnOpenLeaderboard">
+          🏆 Bảng xếp hạng (<span id="lbCountBadge">0</span>)
+        </button>
+        <button type="button" class="btn btn-outline" id="btnOpenDevices">
+          Thiết bị &amp; Cài đặt (<span id="deviceCountBadge">0</span>)
+        </button>
+        <div class="timer-pill hidden" id="timerPill">
+          <span>⏱</span>
+          <span id="timerDisplay">45:00</span>
+        </div>
+        <button type="button" class="btn btn-primary hidden" id="btnSubmitTop">Nộp bài</button>
+        <button type="button" class="btn btn-outline hidden" id="btnLogout">Đổi người thi</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- View 1: Password / Name Gate -->
+  <main id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-banner">
+        <h1>Vào làm bài trắc nghiệm</h1>
+        <p>Giao diện Azota • Vật lý 10 - Chương 3: Động lực học</p>
+      </div>
+      <div class="login-body">
+        <div class="exam-meta-box">
+          <div><span>Môn học</span><strong>Vật lý 10</strong></div>
+          <div><span>Số câu hỏi</span><strong>25 câu trắc nghiệm</strong></div>
+          <div><span>Thời gian</span><strong>45 phút</strong></div>
+          <div><span>Xếp hạng</span><strong>Tự động sau khi nộp</strong></div>
+        </div>
+
+        <div id="loginError" class="error-msg hidden"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="inputUsername">Họ và tên của bạn</label>
+            <input type="text" id="inputUsername" class="form-control" placeholder="Nhập họ và tên để lưu lên bảng xếp hạng..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="inputPassword">Mật khẩu bài thi</label>
+            <div class="input-wrap">
+              <input type="password" id="inputPassword" class="form-control" placeholder="Nhập mật khẩu để vào thi..." required />
+              <button type="button" class="toggle-pass" id="btnTogglePass">Hiện</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">
+            Bắt đầu làm bài
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- View 2: Quiz Workspace -->
+  <main id="examView" class="exam-container hidden">
+    <div>
+      <div id="resultBanner" class="result-banner hidden">
+        <div class="result-top">
+          <div>
+            <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;">KẾT QUẢ BÀI LÀM</div>
+            <div class="score-circle">
+              <span class="big" id="scoreBig">0.0</span>
+              <span style="font-size: 16px; font-weight: 700;">/ 10 điểm</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" id="btnRetry">Làm lại lượt mới</button>
+          </div>
+        </div>
+        <div class="score-stats">
+          <div class="stat-box"><strong id="statCorrect">0/25</strong><span>Số câu đúng</span></div>
+          <div class="stat-box"><strong id="statTime">00:00</strong><span>Thời gian làm</span></div>
+          <div class="stat-box"><strong id="statRank">-</strong><span>Đánh giá</span></div>
+        </div>
+        <div class="filter-tabs" id="filterTabs">
+          <button type="button" class="tab-btn active" data-filter="all">Tất cả (25)</button>
+          <button type="button" class="tab-btn" data-filter="correct">Câu đúng</button>
+          <button type="button" class="tab-btn" data-filter="wrong">Câu sai / Chưa làm</button>
+        </div>
+      </div>
+
+      <!-- Inline Leaderboard shown automatically after submit -->
+      <div id="inlineLeaderboardCard" class="leaderboard-card hidden">
+        <div class="lb-header">
+          <h2>🏆 Bảng xếp hạng điểm cao nhất</h2>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; color: var(--text-muted);">Điểm cao → Thời gian nhanh</span>
+            <button type="button" class="btn btn-outline" id="btnRefreshInlineLb" style="padding: 4px 10px; font-size: 12px;">Làm mới</button>
+          </div>
+        </div>
+        <div class="lb-table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Thí sinh</th>
+                <th>Điểm</th>
+                <th>Đúng</th>
+                <th>Thời gian</th>
+                <th>Nộp lúc</th>
+              </tr>
+            </thead>
+            <tbody id="inlineLbBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="questionList" class="question-list"></div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-title">
+        <span>Phiếu trả lời</span>
+        <span id="answeredCounter" style="color: var(--azota-blue); font-size: 13px;">0/25</span>
+      </div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <button type="button" class="btn btn-primary" id="btnSubmitSide" style="width: 100%; margin-bottom: 12px;">
+        Nộp bài
+      </button>
+      <div class="legend">
+        <span><i class="dot" style="background: var(--azota-blue);"></i> Đã chọn</span>
+        <span><i class="dot" style="background: #fff; border: 1px solid #d1d5db;"></i> Chưa làm</span>
+        <span><i class="dot" style="background: var(--warning);"></i> Đánh dấu</span>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal: Submit Confirmation -->
+  <div id="submitModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3>Xác nhận nộp bài</h3>
+        <button type="button" class="btn btn-outline" id="btnCloseSubmitModal" style="padding: 4px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="submitConfirmText" style="font-size: 14.5px;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnCancelSubmit">Làm tiếp</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmSubmit">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Leaderboard -->
+  <div id="leaderboardModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🏆 Bảng xếp hạng thành tích</h3>
+        <button type="button" class="btn btn-outline" id="btnCloseLeaderboard" style="padding: 4px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+          <span style="font-size: 13px; color: var(--text-muted);" id="lbSourceNote">Ưu tiên điểm cao nhất, bằng điểm xét thời gian nhanh hơn.</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-outline" id="btnRefreshModalLb" style="padding: 5px 10px; font-size: 12px;">
+              Đồng bộ ngay
+            </button>
+            <button type="button" class="btn btn-danger-outline" id="btnClearLeaderboard" style="padding: 5px 10px; font-size: 12px;">
+              Xóa cục bộ
+            </button>
+          </div>
+        </div>
+        <div class="lb-table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Thí sinh</th>
+                <th>Điểm</th>
+                <th>Đúng</th>
+                <th>Thời gian</th>
+                <th>Nộp lúc</th>
+              </tr>
+            </thead>
+            <tbody id="modalLbBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnCloseLeaderboardFooter">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Devices & Google Sheets Sync Settings -->
+  <div id="devicesModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Thiết bị đăng nhập &amp; Đồng bộ Google Sheets</h3>
+        <button type="button" class="btn btn-outline" id="btnCloseDevices" style="padding: 4px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #0369a1;">Link Google Apps Script (Đồng bộ bảng xếp hạng online)</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="url" id="syncUrlInput" class="form-control" style="flex: 1; min-width: 200px;" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button type="button" class="btn btn-primary" id="btnSaveSyncUrl">Lưu link</button>
+          </div>
+          <div style="font-size: 12px; color: #0c4a6e; margin-top: 6px;">
+            Dán link Web App từ Google Sheets vào đây (hoặc dán thẳng vào biến <code>DEFAULT_SYNC_URL</code> trong code HTML trước khi gửi cho bạn bè).
+          </div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">Đổi mật khẩu vào thi</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="text" id="newPasswordInput" class="form-control" style="flex: 1; min-width: 180px;" placeholder="Nhập mật khẩu mới..." />
+            <button type="button" class="btn btn-primary" id="btnSavePassword">Lưu mật khẩu</button>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">
+            Mật khẩu hiện tại: <strong id="currentPassDisplay">phucdeptrai</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+          <strong style="font-size: 14px;">Danh sách thiết bị đã đăng nhập</strong>
+          <button type="button" class="btn btn-danger-outline" id="btnClearDevices" style="padding: 5px 10px; font-size: 12px;">
+            Xóa lịch sử cũ
+          </button>
+        </div>
+        <div id="devicesList"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnCloseDevicesFooter">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // DÁN LINK GOOGLE APPS SCRIPT WEB APP CỦA BẠN VÀO ĐÂY TRƯỚC KHI GỬI CHO BẠN BÈ:
+    // Ví dụ: const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+    const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbzjeGK2AQxAk0UpiovntaH94hSaM42H4Oe-c0o1B8JEZ5Ypa0_sC2mIv8eXqgtera2S/exec";
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        text: "Theo định luật III Newton, cặp lực và phản lực có đặc điểm nào sau đây?",
+        options: {
+          A: "Tác dụng vào cùng một vật nên luôn cân bằng nhau.",
+          B: "Có độ lớn khác nhau tùy thuộc vào khối lượng của hai vật.",
+          C: "Tác dụng vào hai vật khác nhau.",
+          D: "Luôn cùng hướng và cùng độ lớn."
+        },
+        correct: "C",
+        explain: "Lực và phản lực luôn xuất hiện từng cặp tác dụng lên hai vật khác nhau nên không thể triệt tiêu lẫn nhau."
+      },
+      {
+        id: 2,
+        text: "Phát biểu nào sau đây là đúng khi nói về lực?",
+        options: {
+          A: "Lực là đại lượng vô hướng đặc trưng cho mức độ mạnh yếu của tác dụng.",
+          B: "Không có lực tác dụng thì vật không thể chuyển động.",
+          C: "Lực chỉ có thể làm vật biến dạng chứ không làm thay đổi vận tốc.",
+          D: "Lực là nguyên nhân làm vật thay đổi chuyển động hoặc làm vật bị biến dạng."
+        },
+        correct: "D",
+        explain: "Lực là đại lượng vectơ đặc trưng cho tác dụng của vật này lên vật khác, gây ra gia tốc (thay đổi chuyển động) hoặc làm biến dạng vật."
+      },
+      {
+        id: 3,
+        text: "Khi xe ô tô đang chạy thẳng đều mà tài xế đột ngột phanh gấp, hành khách ngồi trên xe sẽ có xu hướng",
+        options: {
+          A: "chúi người về phía trước.",
+          B: "ngả người về phía sau.",
+          C: "nghiêng người sang bên phải.",
+          D: "nghiêng người sang bên trái."
+        },
+        correct: "A",
+        explain: "Do quán tính, phần thân trên của hành khách tiếp tục giữ nguyên vận tốc cũ hướng về phía trước khi xe dừng đột ngột."
+      },
+      {
+        id: 4,
+        text: "Theo định luật II Newton, nhận định nào sau đây là chính xác?",
+        options: {
+          A: "Lực là nguyên nhân duy trì chuyển động của vật.",
+          B: "Lực là nguyên nhân làm xuất hiện gia tốc của vật.",
+          C: "Gia tốc của vật tỉ lệ thuận với khối lượng của nó.",
+          D: "Khối lượng của vật tỉ lệ nghịch với lực tác dụng."
+        },
+        correct: "B",
+        explain: "Vật không cần lực để duy trì chuyển động thẳng đều; lực tác dụng gây ra gia tốc cho vật (a⃗ = F⃗ / m)."
+      },
+      {
+        id: 5,
+        text: "Chọn phát biểu SAI khi nói về mối liên hệ giữa lực và chuyển động:",
+        options: {
+          A: "Nếu hợp lực bằng không thì vật đứng yên hoặc chuyển động thẳng đều.",
+          B: "Gia tốc của vật luôn cùng hướng với hợp lực tác dụng lên vật.",
+          C: "Vật luôn chuyển động theo hướng của lực tác dụng.",
+          D: "Khối lượng càng lớn thì mức quán tính của vật càng lớn."
+        },
+        correct: "C",
+        explain: "Vật chỉ có gia tốc cùng hướng với lực chứ không nhất thiết chuyển động theo hướng của lực (ví dụ vật chuyển động chậm dần đều có lực ngược hướng chuyển động)."
+      },
+      {
+        id: 6,
+        text: "Một vật đang chuyển động thẳng đều với vận tốc v. Hợp lực F tác dụng lên vật có độ lớn là",
+        options: {
+          A: "F > 0 và không đổi.",
+          B: "F tỉ lệ thuận với vận tốc v.",
+          C: "F = 0.",
+          D: "F < 0."
+        },
+        correct: "C",
+        explain: "Chuyển động thẳng đều có gia tốc a = 0 nên hợp lực F = m·a = 0."
+      },
+      {
+        id: 7,
+        text: "Độ lớn hợp lực của hai lực đồng quy F₁ và F₂ đạt giá trị lớn nhất khi góc α giữa hai lực bằng",
+        options: {
+          A: "α = 90°.",
+          B: "α = 60°.",
+          C: "α = 180°.",
+          D: "α = 0°."
+        },
+        correct: "D",
+        explain: "Khi α = 0° (hai lực cùng hướng), cos 0° = 1 nên F_max = F₁ + F₂."
+      },
+      {
+        id: 8,
+        text: "Khi xe buýt đang chạy thẳng với tốc độ cao rồi bất ngờ rẽ ngoặt sang bên phải, hành khách đứng trên xe sẽ bị nghiêng về phía nào?",
+        options: {
+          A: "Chúi về phía trước.",
+          B: "Ngả về phía sau.",
+          C: "Nghiêng sang phải.",
+          D: "Nghiêng sang trái."
+        },
+        correct: "D",
+        explain: "Theo quán tính, người tiếp tục chuyển động theo phương thẳng ban đầu nên so với xe đang rẽ phải, hành khách bị nghiêng sang trái."
+      },
+      {
+        id: 9,
+        text: "Chọn phát biểu SAI trong các phát biểu sau:",
+        options: {
+          A: "Tổng hợp lực là phép thay thế các lực tác dụng đồng thời vào vật bằng một lực có tác dụng giống hệt.",
+          B: "Phân tích lực là phép thay thế một lực bằng hai hay nhiều lực thành phần có tác dụng giống hệt lực đó.",
+          C: "Phân tích lực là phép thay thế các lực tác dụng đồng thời vào vật bằng một lực như các lực đó.",
+          D: "Hợp lực của hai lực đồng quy tuân theo quy tắc hình bình hành."
+        },
+        correct: "C",
+        explain: "Câu C mô tả khái niệm của tổng hợp lực, không phải phân tích lực."
+      },
+      {
+        id: 10,
+        text: "Khi hợp lực tác dụng lên một vật đang chuyển động đột ngột bằng không thì ngay sau đó",
+        options: {
+          A: "vật lập tức dừng lại.",
+          B: "vật chuyển động chậm dần rồi dừng lại.",
+          C: "vật chuyển động (thẳng đều với vận tốc hiện có).",
+          D: "vật chuyển động nhanh dần đều."
+        },
+        correct: "C",
+        explain: "Theo định luật I Newton, khi hợp lực bằng 0, vật đang chuyển động sẽ tiếp tục chuyển động thẳng đều."
+      },
+      {
+        id: 11,
+        text: "Một quyển sách nằm yên trên mặt bàn nằm ngang. Nguyên nhân là do",
+        options: {
+          A: "không có lực nào tác dụng lên quyển sách.",
+          B: "lực hút của Trái Đất nhỏ hơn phản lực của bàn.",
+          C: "lực hút của Trái Đất lên vật cân bằng với phản lực của bàn.",
+          D: "ma sát giữ cho quyển sách đứng yên."
+        },
+        correct: "C",
+        explain: "Trọng lực hướng xuống và phản lực của mặt bàn hướng lên có cùng giá, cùng độ lớn và ngược chiều nên cân bằng nhau."
+      },
+      {
+        id: 12,
+        text: "Theo định luật II Newton, vectơ gia tốc a⃗ của một vật và vectơ hợp lực F⃗ tác dụng lên vật luôn",
+        options: {
+          A: "cùng hướng.",
+          B: "ngược hướng.",
+          C: "vuông góc với nhau.",
+          D: "tạo với nhau một góc nhọn."
+        },
+        correct: "A",
+        explain: "Vì khối lượng m > 0, từ biểu thức a⃗ = F⃗ / m suy ra a⃗ luôn cùng hướng với F⃗."
+      },
+      {
+        id: 13,
+        text: "Độ lớn hợp lực của hai lực đồng quy F₁ và F₂ đạt giá trị nhỏ nhất khi góc α giữa hai lực bằng",
+        options: {
+          A: "α = 0°.",
+          B: "α = 90°.",
+          C: "α = 180°.",
+          D: "α = 45°."
+        },
+        correct: "C",
+        explain: "Khi α = 180° (hai lực ngược hướng), cos 180° = -1 nên F_min = |F₁ - F₂|."
+      },
+      {
+        id: 14,
+        text: "Hợp lực F của hai lực đồng quy có độ lớn lần lượt là F₁ và F₂ luôn thỏa mãn điều kiện nào sau đây?",
+        options: {
+          A: "|F₁ - F₂| ≤ F ≤ F₁ + F₂.",
+          B: "F₁ - F₂ < F < F₁ + F₂.",
+          C: "F = F₁ + F₂.",
+          D: "F ≥ F₁ + F₂."
+        },
+        correct: "A",
+        explain: "Độ lớn hợp lực luôn nằm trong đoạn từ giá trị nhỏ nhất |F₁ - F₂| đến giá trị lớn nhất F₁ + F₂."
+      },
+      {
+        id: 15,
+        text: "Hai lực cân bằng là hai lực tác dụng vào cùng một vật, cùng giá và có đặc điểm trái ngược với mô tả nào sau đây?",
+        options: {
+          A: "Cùng độ lớn và ngược chiều.",
+          B: "Có hợp lực bằng vectơ không.",
+          C: "Cùng độ lớn và cùng chiều.",
+          D: "Không làm thay đổi trạng thái chuyển động của vật."
+        },
+        correct: "C",
+        explain: "Hai lực cân bằng phải có cùng độ lớn nhưng ngược chiều, không thể cùng chiều."
+      },
+      {
+        id: 16,
+        text: "Biểu thức nào sau đây viết đúng từ định luật II Newton?",
+        options: {
+          A: "F⃗ + m·a⃗ = 0.",
+          B: "m·a⃗ - F⃗ = 0.",
+          C: "F = m / a.",
+          D: "a = m · F."
+        },
+        correct: "B",
+        explain: "Từ F⃗ = m·a⃗ chuyển vế ta được m·a⃗ - F⃗ = 0."
+      },
+      {
+        id: 17,
+        text: "Một vật đang chuyển động có gia tốc dưới tác dụng của các lực. Nếu các lực tác dụng lên vật đột nhiên mất hết thì",
+        options: {
+          A: "vật dừng lại ngay lập tức.",
+          B: "vật chuyển động chậm dần đều.",
+          C: "vật chuyển ngay sang trạng thái chuyển động thẳng đều.",
+          D: "vật đổi hướng chuyển động."
+        },
+        correct: "C",
+        explain: "Khi không còn lực tác dụng, gia tốc triệt tiêu nên vật giữ nguyên vận tốc tại thời điểm đó và chuyển động thẳng đều."
+      },
+      {
+        id: 18,
+        text: "Độ lớn hợp lực của hai lực đồng quy F₁ và F₂ được tính bằng công thức F = √(F₁² + F₂²) khi góc α giữa chúng là",
+        options: {
+          A: "α = 0°.",
+          B: "α = 60°.",
+          C: "α = 90°.",
+          D: "α = 180°."
+        },
+        correct: "C",
+        explain: "Khi α = 90°, cos 90° = 0 nên F = √(F₁² + F₂² + 2F₁F₂ cos 90°) = √(F₁² + F₂²)."
+      },
+      {
+        id: 19,
+        text: "Ngẫu lực là hệ lực gồm",
+        options: {
+          A: "hai lực cùng chiều, cùng độ lớn, tác dụng vào một vật.",
+          B: "hai lực cân bằng tác dụng vào một vật.",
+          C: "hai lực vuông góc với nhau tác dụng vào một vật.",
+          D: "hai lực song song, ngược chiều, có độ lớn bằng nhau."
+        },
+        correct: "D",
+        explain: "Ngẫu lực gồm hai lực song song, ngược chiều, có độ lớn bằng nhau và cùng tác dụng vào một vật."
+      },
+      {
+        id: 20,
+        text: "Một vật đang đứng yên tiếp tục đứng yên khi",
+        options: {
+          A: "chỉ có một lực duy nhất tác dụng lên vật.",
+          B: "các lực tác dụng vào vật cân bằng nhau.",
+          C: "hợp lực tác dụng lên vật khác không.",
+          D: "vật có khối lượng rất nhỏ."
+        },
+        correct: "B",
+        explain: "Theo định luật I Newton, vật đứng yên sẽ giữ nguyên trạng thái đứng yên nếu các lực tác dụng lên nó cân bằng nhau (hợp lực bằng 0)."
+      },
+      {
+        id: 21,
+        text: "Khi hợp lực tác dụng lên vật đang chuyển động bằng không thì trạng thái của vật sẽ như thế nào?",
+        options: {
+          A: "Vật chuyển động thẳng đều.",
+          B: "Vật chuyển động nhanh dần đều.",
+          C: "Vật chuyển động tròn đều.",
+          D: "Vật dừng lại ngay."
+        },
+        correct: "A",
+        explain: "Hợp lực bằng 0 nghĩa là gia tốc a = 0, nên vật đang chuyển động sẽ chuyển động thẳng đều."
+      },
+      {
+        id: 22,
+        text: "Hệ thức của định luật II Newton dưới dạng vectơ là",
+        options: {
+          A: "a⃗ = m · F⃗.",
+          B: "F⃗ = a⃗ / m.",
+          C: "a⃗ = F⃗ / m.",
+          D: "m = F⃗ · a⃗."
+        },
+        correct: "C",
+        explain: "Gia tốc của vật cùng hướng với hợp lực, có độ lớn tỉ lệ thuận với độ lớn hợp lực và tỉ lệ nghịch với khối lượng: a⃗ = F⃗ / m."
+      },
+      {
+        id: 23,
+        text: "Điều kiện cân bằng của một chất điểm là",
+        options: {
+          A: "chỉ có một lực tác dụng vào vật.",
+          B: "hợp lực của tất cả các lực tác dụng lên vật bằng không.",
+          C: "tổng độ lớn các lực bằng 1 N.",
+          D: "các lực phải cùng phương, cùng chiều."
+        },
+        correct: "B",
+        explain: "Chất điểm cân bằng khi hợp lực của tất cả các lực tác dụng lên nó bằng vectơ không: F⃗_hl = 0⃗."
+      },
+      {
+        id: 24,
+        text: "Chọn phát biểu đúng về cặp lực và phản lực trong định luật III Newton:",
+        options: {
+          A: "Là hai lực cân bằng nhau.",
+          B: "Là cặp lực xuất hiện và mất đi đồng thời.",
+          C: "Chỉ xuất hiện khi hai vật đứng yên.",
+          D: "Lực xuất hiện trước, phản lực xuất hiện sau."
+        },
+        correct: "B",
+        explain: "Lực và phản lực luôn xuất hiện và mất đi đồng thời, cùng phương, ngược chiều, cùng độ lớn và đặt vào hai vật khác nhau."
+      },
+      {
+        id: 25,
+        text: "Khi một người nhảy lên cao từ mặt đất, lực nào trực tiếp đẩy người chuyển động lên trên?",
+        options: {
+          A: "Lực mặt đất tác dụng vào người.",
+          B: "Lực người tác dụng vào mặt đất.",
+          C: "Trọng lực của Trái Đất tác dụng vào người.",
+          D: "Lực cản của không khí."
+        },
+        correct: "A",
+        explain: "Chân người đạp xuống đất một lực, theo định luật III Newton mặt đất tác dụng lại người một phản lực hướng lên trên giúp người bật lên."
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      PASSWORD: "azota_vl10_c3_password",
+      DEVICES: "azota_vl10_c3_devices",
+      SESSION: "azota_vl10_c3_session",
+      LEADERBOARD: "azota_vl10_c3_leaderboard",
+      SYNC_URL: "azota_vl10_c3_sync_url"
+    };
+
+    let state = {
+      loggedInUser: null,
+      lastSubmissionId: null,
+      answers: {},
+      flagged: {},
+      submitted: false,
+      filter: "all",
+      secondsLeft: 45 * 60,
+      elapsedSeconds: 0,
+      timerId: null
+    };
+
+    function safeGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function getSyncUrl() {
+      const saved = safeGet(STORAGE_KEYS.SYNC_URL, "");
+      return (saved || DEFAULT_SYNC_URL || "").trim();
+    }
+
+    function updateSyncPill() {
+      const pill = document.getElementById("syncStatusPill");
+      const url = getSyncUrl();
+      if (url && url.startsWith("https://")) {
+        pill.textContent = "☁ Đã kết nối Google Sheets";
+        pill.classList.add("online");
+      } else {
+        pill.textContent = "Lưu cục bộ";
+        pill.classList.remove("online");
+      }
+    }
+
+    function getExamPassword() {
+      const saved = safeGet(STORAGE_KEYS.PASSWORD, null);
+      return saved || "phucdeptrai";
+    }
+
+    function detectDeviceInfo() {
+      const ua = navigator.userAgent || "Unknown";
+      let os = "Hệ điều hành khác";
+      if (/Android/i.test(ua)) os = "Android";
+      else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS / iPadOS";
+      else if (/Windows NT/i.test(ua)) os = "Windows";
+      else if (/Mac OS X/i.test(ua)) os = "macOS";
+      else if (/Linux/i.test(ua)) os = "Linux";
+
+      let browser = "Trình duyệt Web";
+      if (/Edg\//i.test(ua)) browser = "Microsoft Edge";
+      else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = "Google Chrome";
+      else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = "Safari";
+      else if (/Firefox\//i.test(ua)) browser = "Mozilla Firefox";
+
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      const deviceType = isMobile ? "Điện thoại / Tablet" : "Máy tính (Desktop)";
+      const screenRes = `${window.screen.width}×${window.screen.height}`;
+      return { os, browser, deviceType, screenRes };
+    }
+
+    function formatTimeNow() {
+      const d = new Date();
+      return d.toLocaleString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    async function pushToGoogleSheet(payload) {
+      const url = getSyncUrl();
+      if (!url || !url.startsWith("https://")) return false;
+      try {
+        await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchFromGoogleSheet() {
+      const url = getSyncUrl();
+      if (!url || !url.startsWith("https://")) return null;
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}action=all&t=${Date.now()}`);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function recordDeviceLogin(username) {
+      const info = detectDeviceInfo();
+      const devices = safeGet(STORAGE_KEYS.DEVICES, []);
+      const sessionId = "sess_" + Date.now();
+      const newEntry = {
+        id: sessionId,
+        username,
+        os: info.os,
+        browser: info.browser,
+        deviceType: info.deviceType,
+        screenRes: info.screenRes,
+        loginAt: formatTimeNow(),
+        active: true
+      };
+      const updated = devices.map(d => ({ ...d, active: false }));
+      updated.unshift(newEntry);
+      safeSet(STORAGE_KEYS.DEVICES, updated.slice(0, 30));
+      safeSet(STORAGE_KEYS.SESSION, sessionId);
+      updateBadges();
+
+      await pushToGoogleSheet({
+        action: "login",
+        username,
+        deviceType: info.deviceType,
+        os: info.os,
+        browser: info.browser,
+        screenRes: info.screenRes,
+        loginAt: newEntry.loginAt
+      });
+    }
+
+    function sortLeaderboard(list) {
+      return [...list].sort((a, b) => {
+        if (Number(b.scoreNum) !== Number(a.scoreNum)) return Number(b.scoreNum) - Number(a.scoreNum);
+        if (Number(a.elapsedSeconds) !== Number(b.elapsedSeconds)) return Number(a.elapsedSeconds) - Number(b.elapsedSeconds);
+        return (a.timestamp || 0) - (b.timestamp || 0);
+      });
+    }
+
+    async function recordLeaderboard(username, scoreNum, scoreText, correctCount, elapsedSeconds) {
+      const list = safeGet(STORAGE_KEYS.LEADERBOARD, []);
+      const entryId = "sub_" + Date.now();
+      state.lastSubmissionId = entryId;
+      const entry = {
+        id: entryId,
+        username,
+        scoreNum,
+        scoreText,
+        correctCount,
+        total: QUESTIONS.length,
+        elapsedSeconds,
+        timeFormatted: formatTimer(elapsedSeconds),
+        submittedAt: formatTimeNow(),
+        timestamp: Date.now()
+      };
+      list.push(entry);
+      safeSet(STORAGE_KEYS.LEADERBOARD, list);
+      updateBadges();
+
+      const info = detectDeviceInfo();
+      const synced = await pushToGoogleSheet({
+        action: "submit",
+        id: entryId,
+        username,
+        scoreNum,
+        scoreText,
+        correctCount,
+        total: QUESTIONS.length,
+        elapsedSeconds,
+        timeFormatted: entry.timeFormatted,
+        submittedAt: entry.submittedAt,
+        device: `${info.deviceType} (${info.os} - ${info.browser})`
+      });
+      if (synced) {
+        await refreshLeaderboardEverywhere();
+      }
+    }
+
+    function updateBadges() {
+      const devices = safeGet(STORAGE_KEYS.DEVICES, []);
+      document.getElementById("deviceCountBadge").textContent = devices.length;
+      const lb = safeGet(STORAGE_KEYS.LEADERBOARD, []);
+      document.getElementById("lbCountBadge").textContent = lb.length;
+    }
+
+    function renderLeaderboardTable(tbodyId, externalList) {
+      const tbody = document.getElementById(tbodyId);
+      const source = externalList || safeGet(STORAGE_KEYS.LEADERBOARD, []);
+      const sorted = sortLeaderboard(source);
+      tbody.innerHTML = "";
+
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 20px; color: var(--text-muted);">Chưa có bài nộp nào. Hãy hoàn thành 25 câu và nộp bài để lên bảng xếp hạng!</td></tr>`;
+        return;
+      }
+
+      sorted.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        if (idx === 0) tr.classList.add("lb-row-top1");
+        if (item.id && item.id === state.lastSubmissionId) tr.classList.add("lb-row-me");
+
+        const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `#${idx + 1}`;
+        tr.innerHTML = `
+          <td><span class="rank-pill">${medal}</span></td>
+          <td><strong>${escapeHtml(item.username)}</strong>${item.id && item.id === state.lastSubmissionId ? ' <span class="badge-active">Bạn</span>' : ''}</td>
+          <td><strong style="color: var(--azota-blue);">${escapeHtml(item.scoreText)}</strong></td>
+          <td>${item.correctCount}/${item.total}</td>
+          <td>${escapeHtml(item.timeFormatted)}</td>
+          <td style="color: var(--text-muted); font-size: 12px;">${escapeHtml(item.submittedAt)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function refreshLeaderboardEverywhere() {
+      const remote = await fetchFromGoogleSheet();
+      if (remote && Array.isArray(remote.leaderboard)) {
+        document.getElementById("lbCountBadge").textContent = remote.leaderboard.length;
+        renderLeaderboardTable("modalLbBody", remote.leaderboard);
+        if (state.submitted) renderLeaderboardTable("inlineLbBody", remote.leaderboard);
+        if (Array.isArray(remote.devices)) {
+          document.getElementById("deviceCountBadge").textContent = remote.devices.length;
+        }
+        return remote;
+      } else {
+        renderLeaderboardTable("modalLbBody");
+        if (state.submitted) renderLeaderboardTable("inlineLbBody");
+        return null;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.secondsLeft = 45 * 60;
+      state.elapsedSeconds = 0;
+      document.getElementById("timerDisplay").textContent = formatTimer(state.secondsLeft);
+      state.timerId = setInterval(() => {
+        if (state.submitted) return;
+        state.secondsLeft--;
+        state.elapsedSeconds++;
+        document.getElementById("timerDisplay").textContent = formatTimer(Math.max(0, state.secondsLeft));
+        if (state.secondsLeft <= 0) {
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = state.answers[q.id];
+        if (userAns) answeredCount++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "p-btn";
+        btn.textContent = String(idx + 1).padStart(2, "0");
+
+        if (state.submitted) {
+          btn.classList.add(userAns === q.correct ? "res-correct" : "res-wrong");
+        } else {
+          if (userAns) btn.classList.add("answered");
+          if (state.flagged[q.id]) btn.classList.add("flagged");
+        }
+
+        btn.addEventListener("click", () => {
+          const card = document.getElementById(`q-card-${q.id}`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("answeredCounter").textContent = `${answeredCount}/${QUESTIONS.length}`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionList");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = state.answers[q.id];
+        const isCorrect = userAns === q.correct;
+
+        if (state.submitted) {
+          if (state.filter === "correct" && !isCorrect) return;
+          if (state.filter === "wrong" && isCorrect) return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${q.id}`;
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+
+        const badge = document.createElement("div");
+        badge.className = "q-badge";
+        badge.textContent = `Câu ${String(idx + 1).padStart(2, "0")}`;
+        if (state.submitted) {
+          const statusSpan = document.createElement("span");
+          statusSpan.style.fontSize = "12px";
+          statusSpan.style.color = isCorrect ? "var(--success)" : "var(--danger)";
+          statusSpan.textContent = isCorrect ? "• Đúng" : "• Sai";
+          badge.appendChild(statusSpan);
+        }
+
+        const flagBtn = document.createElement("button");
+        flagBtn.type = "button";
+        flagBtn.className = "flag-btn" + (state.flagged[q.id] ? " flagged" : "");
+        flagBtn.textContent = state.flagged[q.id] ? "⚑ Đã đánh dấu" : "⚐ Đánh dấu";
+        flagBtn.disabled = state.submitted;
+        flagBtn.addEventListener("click", () => {
+          state.flagged[q.id] = !state.flagged[q.id];
+          renderQuestions();
+          renderPalette();
+        });
+
+        header.appendChild(badge);
+        header.appendChild(flagBtn);
+        card.appendChild(header);
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.textContent = q.text;
+        card.appendChild(qText);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options-grid";
+
+        ["A", "B", "C", "D"].forEach(letter => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-item";
+          btn.disabled = state.submitted;
+
+          if (!state.submitted && userAns === letter) {
+            btn.classList.add("selected");
+          } else if (state.submitted) {
+            if (letter === q.correct) btn.classList.add("correct");
+            else if (userAns === letter && userAns !== q.correct) btn.classList.add("wrong");
+          }
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = letter;
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = q.options[letter];
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+
+          btn.addEventListener("click", () => {
+            if (state.submitted) return;
+            state.answers[q.id] = letter;
+            renderQuestions();
+            renderPalette();
+          });
+
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        if (state.submitted) {
+          const exp = document.createElement("div");
+          exp.className = "explanation-box";
+          exp.innerHTML = `<strong>Đáp án đúng: ${q.correct}.</strong> ${q.explain}`;
+          card.appendChild(exp);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    async function submitExam() {
+      stopTimer();
+      state.submitted = true;
+      document.getElementById("btnSubmitTop").classList.add("hidden");
+      document.getElementById("btnSubmitSide").classList.add("hidden");
+
+      let correctCount = 0;
+      QUESTIONS.forEach(q => {
+        if (state.answers[q.id] === q.correct) correctCount++;
+      });
+
+      const scoreNum = (correctCount / QUESTIONS.length) * 10;
+      const scoreText = scoreNum.toFixed(2).replace(/\.00$/, "");
+
+      document.getElementById("scoreBig").textContent = scoreText;
+      document.getElementById("statCorrect").textContent = `${correctCount}/${QUESTIONS.length}`;
+      document.getElementById("statTime").textContent = formatTimer(state.elapsedSeconds);
+      document.getElementById("statRank").textContent =
+        correctCount >= 22 ? "Xuất sắc" : correctCount >= 17 ? "Khá" : correctCount >= 13 ? "Đạt" : "Cần ôn thêm";
+
+      document.getElementById("resultBanner").classList.remove("hidden");
+      document.getElementById("inlineLeaderboardCard").classList.remove("hidden");
+      renderQuestions();
+      renderPalette();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      await recordLeaderboard(state.loggedInUser, scoreNum, scoreText, correctCount, state.elapsedSeconds);
+      renderLeaderboardTable("inlineLbBody");
+      showToast("Đã nộp bài và cập nhật bảng xếp hạng!");
+    }
+
+    function resetExam() {
+      state.answers = {};
+      state.flagged = {};
+      state.submitted = false;
+      state.filter = "all";
+      document.getElementById("resultBanner").classList.add("hidden");
+      document.getElementById("inlineLeaderboardCard").classList.add("hidden");
+      document.getElementById("btnSubmitTop").classList.remove("hidden");
+      document.getElementById("btnSubmitSide").classList.remove("hidden");
+      document.querySelectorAll("#filterTabs .tab-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === 0);
+      });
+      renderQuestions();
+      renderPalette();
+      startTimer();
+      showToast("Đã bắt đầu lượt làm bài mới!");
+    }
+
+    async function renderDevicesModal() {
+      document.getElementById("currentPassDisplay").textContent = getExamPassword();
+      document.getElementById("syncUrlInput").value = getSyncUrl();
+      const remote = await fetchFromGoogleSheet();
+      const devices = (remote && Array.isArray(remote.devices))
+        ? remote.devices
+        : safeGet(STORAGE_KEYS.DEVICES, []);
+      const currentSession = safeGet(STORAGE_KEYS.SESSION, null);
+      const list = document.getElementById("devicesList");
+
+      if (devices.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--text-muted); font-size: 13.5px;">Chưa có thiết bị nào đăng nhập.</div>`;
+        return;
+      }
+
+      list.innerHTML = "";
+      devices.forEach((d, idx) => {
+        const isCurrent = d.id ? (d.id === currentSession && d.active) : idx === 0;
+        const card = document.createElement("div");
+        card.className = "device-card" + (isCurrent ? " current" : "");
+
+        const info = document.createElement("div");
+        info.className = "device-info";
+        info.innerHTML = `
+          <h4>
+            <span>${escapeHtml(d.deviceType)} • ${escapeHtml(d.os)}</span>
+            ${isCurrent ? '<span class="badge-active">Mới nhất</span>' : ''}
+          </h4>
+          <div class="device-meta">
+            Trình duyệt: <strong>${escapeHtml(d.browser)}</strong> • Độ phân giải: ${escapeHtml(d.screenRes)}<br/>
+            Thí sinh: <strong>${escapeHtml(d.username)}</strong> • Đăng nhập lúc: ${escapeHtml(d.loginAt)}
+          </div>
+        `;
+        card.appendChild(info);
+
+        if (d.id) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-outline";
+          delBtn.style.padding = "5px 10px";
+          delBtn.style.fontSize = "12px";
+          delBtn.textContent = "Xóa";
+          delBtn.addEventListener("click", () => {
+            const next = safeGet(STORAGE_KEYS.DEVICES, []).filter(item => item.id !== d.id);
+            safeSet(STORAGE_KEYS.DEVICES, next);
+            updateBadges();
+            renderDevicesModal();
+          });
+          card.appendChild(delBtn);
+        }
+
+        list.appendChild(card);
+      });
+    }
+
+    // Event Bindings
+    document.getElementById("btnTogglePass").addEventListener("click", () => {
+      const inp = document.getElementById("inputPassword");
+      const btn = document.getElementById("btnTogglePass");
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Ẩn";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Hiện";
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("inputUsername").value.trim();
+      const password = document.getElementById("inputPassword").value.trim();
+      const errBox = document.getElementById("loginError");
+
+      if (!username) {
+        errBox.textContent = "Vui lòng nhập họ và tên của bạn.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (password !== getExamPassword()) {
+        errBox.textContent = "Mật khẩu không chính xác. Vui lòng kiểm tra lại.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      state.loggedInUser = username;
+      recordDeviceLogin(username);
+
+      document.getElementById("studentHeaderLabel").textContent = `Thí sinh: ${username} • 25 câu trắc nghiệm`;
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+      document.getElementById("timerPill").classList.remove("hidden");
+      document.getElementById("btnLogout").classList.remove("hidden");
+
+      resetExam();
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      stopTimer();
+      state.loggedInUser = null;
+      document.getElementById("examView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("timerPill").classList.add("hidden");
+      document.getElementById("btnSubmitTop").classList.add("hidden");
+      document.getElementById("btnLogout").classList.add("hidden");
+      document.getElementById("studentHeaderLabel").textContent = "25 câu trắc nghiệm • Chưa đăng nhập";
+      document.getElementById("inputUsername").value = "";
+      document.getElementById("inputPassword").value = "";
+      showToast("Đã thoát ra màn hình nhập tên.");
+    });
+
+    function openSubmitConfirmation() {
+      const answered = Object.keys(state.answers).length;
+      const unanswered = QUESTIONS.length - answered;
+      document.getElementById("submitConfirmText").textContent =
+        unanswered > 0
+          ? `Bạn đã làm ${answered}/${QUESTIONS.length} câu (còn ${unanswered} câu chưa chọn). Bạn có chắc chắn muốn nộp bài không?`
+          : `Bạn đã hoàn thành toàn bộ ${QUESTIONS.length}/${QUESTIONS.length} câu hỏi. Nhấn "Nộp bài ngay" để xem điểm và bảng xếp hạng.`;
+      document.getElementById("submitModal").classList.remove("hidden");
+    }
+
+    document.getElementById("btnSubmitTop").addEventListener("click", openSubmitConfirmation);
+    document.getElementById("btnSubmitSide").addEventListener("click", openSubmitConfirmation);
+    document.getElementById("btnCloseSubmitModal").addEventListener("click", () => {
+      document.getElementById("submitModal").classList.add("hidden");
+    });
+    document.getElementById("btnCancelSubmit").addEventListener("click", () => {
+      document.getElementById("submitModal").classList.add("hidden");
+    });
+    document.getElementById("btnConfirmSubmit").addEventListener("click", () => {
+      document.getElementById("submitModal").classList.add("hidden");
+      submitExam();
+    });
+
+    document.getElementById("btnRetry").addEventListener("click", resetExam);
+
+    document.querySelectorAll("#filterTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        renderQuestions();
+      });
+    });
+
+    document.getElementById("btnOpenLeaderboard").addEventListener("click", async () => {
+      document.getElementById("leaderboardModal").classList.remove("hidden");
+      await refreshLeaderboardEverywhere();
+    });
+    document.getElementById("btnRefreshModalLb").addEventListener("click", async () => {
+      await refreshLeaderboardEverywhere();
+      showToast("Đã làm mới bảng xếp hạng!");
+    });
+    document.getElementById("btnRefreshInlineLb").addEventListener("click", async () => {
+      await refreshLeaderboardEverywhere();
+      showToast("Đã làm mới bảng xếp hạng!");
+    });
+    document.getElementById("btnCloseLeaderboard").addEventListener("click", () => {
+      document.getElementById("leaderboardModal").classList.add("hidden");
+    });
+    document.getElementById("btnCloseLeaderboardFooter").addEventListener("click", () => {
+      document.getElementById("leaderboardModal").classList.add("hidden");
+    });
+    document.getElementById("btnClearLeaderboard").addEventListener("click", () => {
+      safeSet(STORAGE_KEYS.LEADERBOARD, []);
+      state.lastSubmissionId = null;
+      updateBadges();
+      renderLeaderboardTable("modalLbBody");
+      if (state.submitted) renderLeaderboardTable("inlineLbBody");
+      showToast("Đã xóa bảng xếp hạng cục bộ.");
+    });
+
+    document.getElementById("btnOpenDevices").addEventListener("click", () => {
+      renderDevicesModal();
+      document.getElementById("devicesModal").classList.remove("hidden");
+    });
+    document.getElementById("btnCloseDevices").addEventListener("click", () => {
+      document.getElementById("devicesModal").classList.add("hidden");
+    });
+    document.getElementById("btnCloseDevicesFooter").addEventListener("click", () => {
+      document.getElementById("devicesModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnSaveSyncUrl").addEventListener("click", async () => {
+      const val = document.getElementById("syncUrlInput").value.trim();
+      safeSet(STORAGE_KEYS.SYNC_URL, val);
+      updateSyncPill();
+      await refreshLeaderboardEverywhere();
+      await renderDevicesModal();
+      showToast(val ? "Đã lưu link đồng bộ Google Sheets!" : "Đã chuyển về chế độ lưu cục bộ.");
+    });
+
+    document.getElementById("btnSavePassword").addEventListener("click", () => {
+      const val = document.getElementById("newPasswordInput").value.trim();
+      if (!val) {
+        showToast("Vui lòng nhập mật khẩu mới.");
+        return;
+      }
+      safeSet(STORAGE_KEYS.PASSWORD, val);
+      document.getElementById("newPasswordInput").value = "";
+      document.getElementById("currentPassDisplay").textContent = val;
+      showToast("Đã cập nhật mật khẩu bài thi!");
+    });
+
+    document.getElementById("btnClearDevices").addEventListener("click", () => {
+      const currentSession = safeGet(STORAGE_KEYS.SESSION, null);
+      const devices = safeGet(STORAGE_KEYS.DEVICES, []);
+      const kept = devices.filter(d => d.id === currentSession && d.active);
+      safeSet(STORAGE_KEYS.DEVICES, kept);
+      updateBadges();
+      renderDevicesModal();
+      showToast("Đã xóa lịch sử thiết bị cũ.");
+    });
+
+    updateSyncPill();
+    updateBadges();
+    refreshLeaderboardEverywhere();
+  </script>
+</body>
+</html>
