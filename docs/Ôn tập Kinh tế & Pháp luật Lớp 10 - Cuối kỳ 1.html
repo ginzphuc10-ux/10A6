@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Kinh tế &amp; Pháp luật Lớp 10 - Cuối kỳ 1</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 90px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.18);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .actions-top {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-reset {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-reset:hover { background: #cbd5e1; }
+
+    .result-banner {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .score-detail {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .q-badge {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .q-passage {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+      font-size: 0.94rem;
+    }
+    .opt-label:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+    .opt-label input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      transform: scale(1.1);
+      flex-shrink: 0;
+    }
+    .opt-label.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .opt-label.correct {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: #14532d;
+      font-weight: 600;
+    }
+    .opt-label.wrong {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: #7f1d1d;
+    }
+
+    /* True/False subquestions */
+    .tf-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fafbfc;
+    }
+    .tf-item.correct {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+    }
+    .tf-item.wrong {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+    .tf-text {
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .tf-btn {
+      flex: 1;
+      max-width: 110px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tf-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tf-exp {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+    .tf-exp.show { display: block; }
+
+    .explanation {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      font-size: 0.88rem;
+      color: #451a03;
+    }
+    .explanation.show { display: block; }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      z-index: 30;
+    }
+    .bottom-bar .btn {
+      min-width: 140px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+    }
+    .note-box {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .toolbar { position: static; }
+      header h1 { font-size: 1.12rem; }
+      .bottom-bar .btn { flex: 1; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ôn tập Kinh tế &amp; Pháp luật Lớp 10 - Cuối kỳ 1</h1>
+    <p id="subtitle">Tổng hợp 119 câu hỏi từ Bài tập 1, Bài tập 2 và Bài tập 3</p>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-filter="all">Tất cả (119)</button>
+        <button class="tab-btn" data-filter="bt1">Bài tập 1 (29)</button>
+        <button class="tab-btn" data-filter="bt2">Bài tập 2 (30)</button>
+        <button class="tab-btn" data-filter="bt3">Bài tập 3 (60)</button>
+      </div>
+      <div class="actions-top">
+        <button class="btn btn-outline" id="toggleAnswersBtn">Hiện đáp án</button>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>Mẹo ôn tập:</strong> Chọn phần muốn làm ở thanh trên, chọn đáp án rồi nhấn <strong>Nộp bài</strong> để chấm điểm và xem giải thích chi tiết. (Lưu ý: Bài tập 3 gồm câu 1–59 và câu 64; câu 60–63 chưa có trong bộ ảnh gửi).
+    </div>
+
+    <div class="result-banner" id="resultBanner">
+      <div class="score-big" id="scoreBig">0.0 / 10</div>
+      <div class="score-detail" id="scoreDetail"></div>
+    </div>
+
+    <div id="quizList"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="btn btn-primary" id="submitBtn">Nộp bài</button>
+    <button class="btn btn-reset" id="resetBtn">Làm lại</button>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [{"num": 1, "question": "Hoạt động kinh tế nào dưới đây đóng vai trò là hoạt động kinh tế cơ bản, quyết định sự tồn tại, phát triển của cá nhân và xã hội?", "options": ["Hoạt động trao đổi.", "Hoạt động phân phối.", "Hoạt động sản xuất.", "Hoạt động tiêu dùng."], "answer": 2, "explanation": "Hoạt động sản xuất tạo ra của cải vật chất và dịch vụ, là hoạt động cơ bản nhất quyết định sự tồn tại và phát triển của xã hội.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 2, "question": "Công ty môi giới việc làm B lựa chọn hồ sơ những người đăng kí để gửi cho các doanh nghiệp, cửa hàng cần người làm việc phù hợp với thông tin trên hồ sơ. Trong trường hợp này, công ty B đang đóng vai trò chủ thể nào của nền kinh tế?", "options": ["Chủ thể tiêu dùng.", "Chủ thể sản xuất.", "Chủ thể nhà nước.", "Chủ thể trung gian."], "answer": 3, "explanation": "Công ty môi giới kết nối người lao động và doanh nghiệp có nhu cầu tuyển dụng nên đóng vai trò là chủ thể trung gian.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 3, "question": "Các loại thị trường nào dưới đây được hình thành dựa trên đối tượng giao dịch, mua bán?", "options": ["Thị trường tiêu dùng, lao động.", "Thị trường cà phê, lúa gạo.", "Thị trường tư liệu sản xuất.", "Thị trường trong nước và quốc tế."], "answer": 1, "explanation": "Thị trường cà phê, lúa gạo được phân loại dựa trên đối tượng hàng hóa cụ thể đem ra giao dịch, mua bán.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 4, "question": "Giá cả thị trường không thực hiện chức năng nào dưới đây?", "options": ["Quy định sẵn ngành nghề cho các chủ thể kinh tế.", "Phân bổ nguồn lực giữa các ngành sản xuất.", "Cung cấp thông tin.", "Công cụ để Nhà nước thực hiện quản lý nền kinh tế."], "answer": 0, "explanation": "Giá cả thị trường không quy định sẵn ngành nghề; các chủ thể tự do lựa chọn ngành nghề dựa trên tín hiệu giá cả và nhu cầu thị trường.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 5, "question": "Vai trò của ngân sách nhà nước thể hiện như thế nào trong những trường hợp sau: Chính phủ họp bàn xây dựng lộ trình tăng lương cho cán bộ công chức, viên chức?", "options": ["Là công cụ để điều tiết thị trường.", "Bình ổn giá cả, kiềm chế lạm phát.", "Điều tiết thu nhập qua thuế và quỹ phúc lợi xã hội.", "Cung cấp tài chính để duy trì hoạt động của bộ máy nhà nước."], "answer": 3, "explanation": "Chi trả lương cho cán bộ, công chức, viên chức là khoản chi thường xuyên nhằm duy trì hoạt động của bộ máy nhà nước.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 6, "question": "Loại thuế nào dưới đây trực tiếp điều tiết thu nhập của người nộp thuế?", "options": ["Thuế giá trị gia tăng.", "Thuế tiêu thụ đặc biệt.", "Thuế sử dụng đất phi nông nghiệp.", "Thuế bảo vệ môi trường."], "answer": 2, "explanation": "Thuế sử dụng đất phi nông nghiệp là thuế trực thu, điều tiết trực tiếp vào tài sản/thu nhập của người nộp thuế; các loại còn lại là thuế gián thu.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 7, "question": "Doanh nghiệp tư nhân có đặc điểm nào sau đây?", "options": ["Chủ sở hữu là một tổ chức, tách bạch tài sản của chủ doanh nghiệp và tài sản của doanh nghiệp.", "Chủ sở hữu là một cá nhân, không tách bạch tài sản của chủ doanh nghiệp và tài sản của doanh nghiệp.", "Chủ sở hữu là một cá nhân, tách bạch tài sản của chủ doanh nghiệp và tài sản của doanh nghiệp.", "Chủ sở hữu là một tổ chức, không tách bạch tài sản của chủ doanh nghiệp và tài sản của doanh nghiệp."], "answer": 1, "explanation": "Doanh nghiệp tư nhân do một cá nhân làm chủ, không có tư cách pháp nhân nên tài sản không tách bạch và chủ doanh nghiệp chịu trách nhiệm vô hạn.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 8, "question": "Tín dụng là khái niệm thể hiện quan hệ giữa các chủ thể nào dưới đây?", "options": ["Người cho vay và người quản lí.", "Người cho vay và người vay.", "Người sử dụng và người vay.", "Người cho vay và người sở hữu."], "answer": 1, "explanation": "Tín dụng là quan hệ kinh tế giữa người cho vay (chủ thể sở hữu vốn) và người vay (chủ thể sử dụng vốn).", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 9, "question": "Nội dung nào dưới đây không phải là đặc điểm của tín dụng thương mại?", "options": ["Đối tượng cho vay là hàng hoá.", "Chủ thể đi vay là doanh nghiệp.", "Thanh toán khoản vay cũng bằng hàng hoá.", "Chủ thể cho vay là doanh nghiệp."], "answer": 2, "explanation": "Trong tín dụng thương mại (mua bán chịu hàng hóa giữa các doanh nghiệp), đối tượng cho vay là hàng hóa nhưng khi đến hạn thường thanh toán bằng tiền.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 10, "question": "Bản kế hoạch thu chi giúp quản lí tiền bạc của cá nhân bao gồm các quyết định về hoạt động tài chính như thu nhập, chi tiêu, tiết kiệm, đầu tư,... để thực hiện những mục tiêu tài chính của cá nhân được gọi là", "options": ["Kế hoạch tài chính doanh nghiệp.", "Kế hoạch phân bổ ngân sách.", "Kế hoạch tài chính cá nhân.", "Kế hoạch tài chính gia đình."], "answer": 2, "explanation": "Đây là định nghĩa của kế hoạch tài chính cá nhân.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 11, "question": "Anh K có tổng thu nhập mỗi tháng là 20 triệu đồng, trừ các khoản miễn thuế và giảm trừ gia cảnh, anh K phải nộp thuế 150 000 đồng/tháng. Trong trường hợp này, anh K có nghĩa vụ thực hiện loại thuế nào dưới đây?", "options": ["Thuế bảo vệ môi trường.", "Thuế thu nhập cá nhân.", "Thuế giá trị gia tăng.", "Thuế tiêu thụ đặc biệt."], "answer": 1, "explanation": "Khoản thuế tính trên thu nhập hàng tháng sau khi trừ các khoản giảm trừ gia cảnh là thuế thu nhập cá nhân.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 12, "question": "Tín dụng không có vai trò nào dưới đây?", "options": ["Tín dụng là công cụ giúp thúc đẩy kinh doanh, đầu tư sinh lời.", "Tín dụng làm gia tăng mối quan hệ chủ nợ - con nợ trong xã hội.", "Tín dụng thúc đẩy quá trình tập trung vốn và tập trung sản xuất.", "Tín dụng là công cụ thúc đẩy sự lưu thông của hàng hoá và tiền tệ."], "answer": 1, "explanation": "Làm gia tăng mối quan hệ chủ nợ - con nợ không phải là vai trò tích cực của tín dụng.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 13, "question": "Trong những nhận định dưới đây, nhận định nào là đúng?\na) Trong cơ chế thị trường, người sản xuất hoàn toàn tự do lựa chọn mặt hàng kinh doanh không cần quan tâm đến các yếu tố khác.\nb) Tham gia thị trường thì phải chấp nhận nguy cơ rủi ro.\nc) Trong cơ chế thị trường, nếu không thích thì không cần cạnh tranh với ai.\nd) Giá cả thị trường là yếu tố dẫn dắt hoạt động của các chủ thể kinh tế trên thị trường.", "options": ["(c) và (d).", "(a) và (b).", "(a) và (c).", "(b) và (d)."], "answer": 2, "explanation": "Theo đáp án chấm trên hệ thống là C: (a) và (c).", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 14, "question": "Nội dung nào sau đây không phải đặc trưng của ngân sách nhà nước?", "options": ["Ngân sách nhà nước là văn bản tài chính mô tả các khoản thu và chi của Nhà nước.", "Ngân sách nhà nước được xây dựng và thực hiện nhằm mục tiêu bảo đảm về mặt tài chính cho việc thực hiện các chức năng, nhiệm vụ của Nhà nước vì lợi ích chung của quốc gia.", "Ngân sách nhà nước được quyết định bởi cơ quan nhà nước có thẩm quyền.", "Ngân sách nhà nước bao gồm toàn bộ các khoản thu chi được dự toán và thực hiện trong một thời gian nhất định."], "answer": 0, "explanation": "Ngân sách nhà nước là toàn bộ các khoản thu, chi được dự toán và thực hiện theo luật định, không đơn thuần chỉ là văn bản mô tả.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 15, "question": "Điểm giống nhau giữa mô hình doanh nghiệp tư nhân và hộ sản xuất kinh doanh là gì?", "options": ["Chủ thể thành lập không phải chịu trách nhiệm bằng toàn bộ tài sản của mình.", "Doanh nghiệp tư nhân và hộ sản xuất kinh doanh đều có tư cách pháp nhân.", "Không được huy động vốn bằng cách phát hành chứng khoán.", "Chủ thể thành lập phải là một cá nhân có quốc tịch Việt Nam."], "answer": 2, "explanation": "Cả doanh nghiệp tư nhân và hộ sản xuất kinh doanh đều không được phát hành chứng khoán để huy động vốn.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 16, "question": "Công trái xây dựng Tổ quốc là một trong những loại hình tín dụng thuộc hình thức", "options": ["tín dụng thương mại.", "tín dụng tiêu dùng.", "tín dụng nhà nước.", "tín dụng ngân hàng."], "answer": 2, "explanation": "Công trái xây dựng Tổ quốc do Nhà nước phát hành để huy động vốn cho ngân sách và đầu tư công trình trọng điểm, thuộc hình thức tín dụng nhà nước.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 17, "passage": "Hiện nay, VinFast cung cấp đa dạng loại xe từ xe máy, ô tô đến xe bus. Trong đó công ty chia ra thành hai dòng chính là xe chạy bằng xăng và xe chạy bằng điện. Mô hình chuỗi cung ứng của VinFast tập trung đầu tư vào quy trình sản xuất ô tô bài bản. Toàn bộ việc sản xuất được đồng bộ, khép kín với 6 nhà xưởng: xưởng dập, xưởng sơn, xưởng hàn thân vỏ, xưởng động cơ, xưởng lắp ráp và xưởng phụ trợ. Máy móc sản xuất của từng phân xưởng cũng được nhập khẩu hoàn toàn từ Châu Âu. Về kênh phân phối, VinFast hoạt động chính trong nước qua hai kênh bán trực tiếp tại Website và bán hàng tại điểm showroom của mình khắp các tỉnh thành. Tập đoàn cũng tận dụng hệ sinh thái chung một cách hiệu quả bằng cách trưng bày xe tại trung tâm thương mại, khu vực bất động sản của Vin. Tại thị trường quốc tế, hiện VinFast tham gia chuỗi cung ứng ở Châu Âu và Châu Mỹ. Ví dụ, trong năm 2022, công ty dự kiến sẽ mở thêm showroom tại những thị trường tiêu thụ xe điện lớn nhất của Mỹ là Los Angeles, San Diego và San Francisco.", "question": "Công ty VinFast tham gia thị trường ô tô với vai trò của chủ thể nào?", "options": ["Nhà nước, sản xuất.", "Trung gian, nhà nước.", "Sản xuất, tiêu dùng.", "Sản xuất, phân phối."], "answer": 3, "explanation": "VinFast vừa trực tiếp sản xuất ô tô tại 6 nhà xưởng vừa trực tiếp phân phối qua website và hệ thống showroom.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 18, "passage": "Đọc thông tin về VinFast ở Câu 17.", "question": "Công ty dự kiến sẽ mở thêm showroom tại Mỹ nhằm mục đích nào dưới đây?", "options": ["Thâu tóm thị trường nội địa của Mỹ.", "Quảng bá thị trường Việt Nam.", "Mở rộng thị trường quốc tế.", "Tăng cường quan hệ đối ngoại."], "answer": 2, "explanation": "Việc mở showroom tại các thành phố lớn ở Mỹ nhằm mở rộng thị trường tiêu thụ xe điện ra quốc tế.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 19, "passage": "Từ một cơ sở gốm sứ gia đình, ông M quyết định thành lập công ty trách nhiệm hữu hạn một thành viên AM chuyên sản xuất, kinh doanh sản phẩm gốm sứ với 30 lao động thường xuyên, đa phần là nữ, doanh thu mỗi năm đạt trung bình 8 tỉ đồng. Sản phẩm của công ty chủ yếu là các vật dụng gia đình truyền thống như bát, đĩa, ấm chén, bình hoa,... công ty đang nghiên cứu phát triển theo hướng đa dạng hóa và nâng cao chất lượng sản phẩm để mở rộng thị trường, tăng doanh thu và lợi nhuận.", "question": "Ông M là chủ thể kinh tế nào sau đây?", "options": ["Chủ thể tiêu dùng.", "Chủ thể sản xuất.", "Chủ thể trung gian.", "Chủ thể nhà nước."], "answer": 1, "explanation": "Ông M thành lập công ty sản xuất kinh doanh sản phẩm gốm sứ cung cấp cho thị trường nên là chủ thể sản xuất.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 20, "passage": "Đọc thông tin về công ty AM ở Câu 19.", "question": "Nếu ông M tăng vốn điều lệ bằng đóng góp của người khác thì phải chuyển đổi sang loại hình sản xuất, kinh doanh nào sau đây?", "options": ["Mô hình liên hiệp hợp tác xã sản xuất kinh doanh.", "Công ty trách nhiệm hữu hạn hai thành viên trở lên hoặc công ty cổ phần.", "Mô hình hộ sản xuất kinh doanh.", "Doanh nghiệp nhà nước."], "answer": 1, "explanation": "Khi tiếp nhận vốn góp từ người khác, công ty TNHH 1 thành viên phải chuyển đổi sang công ty TNHH 2 thành viên trở lên hoặc công ty cổ phần.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 21, "passage": "Thủ tướng Chính phủ đã ban hành Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026 về tín dụng đối với học sinh, sinh viên có hoàn cảnh gia đình khó khăn để học tập. Theo đó đối tượng vay là thành viên của hộ gia đình thuộc một trong các đối tượng: hộ nghèo, hộ cận nghèo, hộ có mức sống trung bình theo chuẩn quy định của pháp luật hoặc hộ gia đình có hoàn cảnh khó khăn do ảnh hưởng của đại dịch Covid-19 (có bố hoặc mẹ hoặc bố và mẹ mất do dịch Covid-19). Nguồn vốn thực hiện được ngân sách nhà nước hỗ trợ thông qua Ngân hàng chính sách xã hội và các ngân hàng thương mại được Nhà nước giao nhiệm vụ.", "question": "Nguồn vốn cho sinh viên vay ưu đãi được hỗ trợ từ", "options": ["hỗ trợ của địa phương.", "học phí của các trường.", "nguồn ngân sách nhà nước.", "các ngân hàng thương mại."], "answer": 2, "explanation": "Thông tin nêu rõ nguồn vốn thực hiện được ngân sách nhà nước hỗ trợ.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 22, "passage": "Đọc thông tin về Quyết định số 50/2026/QĐ-TTg ở Câu 21.", "question": "Các ngân hàng cho vay vốn theo Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026 về tín dụng đối với học sinh sinh viên có hoàn cảnh khó khăn thuộc hình thức tín dụng nào sau đây?", "options": ["Tín dụng ngân hàng.", "Tín dụng nhà nước.", "Tín dụng thương mại.", "Tín dụng cá nhân."], "answer": 1, "explanation": "Chương trình cho vay ưu đãi bằng nguồn ngân sách nhà nước thông qua Ngân hàng chính sách xã hội là hình thức tín dụng nhà nước.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 23, "passage": "Đọc thông tin về Quyết định số 50/2026/QĐ-TTg ở Câu 21.", "question": "Để được ngân hàng cho vay tiền theo Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026, học sinh sinh viên cần phải đáp ứng điều kiện gì?", "options": ["Đã được hưởng chính sách ưu đãi.", "Có nhu cầu vay vốn.", "Thuộc hoàn cảnh khó khăn.", "Có nhu cầu học trực tuyến."], "answer": 2, "explanation": "Đối tượng vay là học sinh, sinh viên thuộc hộ gia đình có hoàn cảnh khó khăn theo quy định trong Quyết định.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 24, "passage": "Đọc thông tin về Quyết định số 50/2026/QĐ-TTg ở Câu 21.", "question": "Nội dung nào thể hiện đặc điểm của hình thức tín dụng theo Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026?", "options": ["Nguồn trả nợ là thu nhập của người vay, số tiền vay nhỏ, lãi suất cao.", "Cho vay không vì lợi nhuận, được chính phủ đảm bảo khả năng thanh toán.", "Trả nợ bằng hình thức trả góp theo định kì với mức lãi suất thấp.", "Thực hiện dưới hình thức qua thẻ tín dụng chi tiêu trước, trả nợ sau."], "answer": 2, "explanation": "Tín dụng chính sách dành cho học sinh, sinh viên có mức lãi suất ưu đãi thấp và trả nợ theo định kỳ.", "section": "bt1", "section_label": "Bài tập 1", "type": "mcq"}, {"num": 25, "type": "true_false", "passage": "Bão Yagi, cơn bão mạnh nhất 30 năm qua, cùng với nhiều điểm bất thường đã gây ra mưa lũ tàn phá miền bắc, gây thiệt hại vô cùng lớn. Trong thiên tai, hoạn nạn lại hiện lên những hành động nghĩa cử cao đẹp, Chính phủ Việt Nam đã chi hàng trăm tỉ đồng giúp người dân vùng bị thiên tai khắc phục khó khăn. Có người dân bị thiên tai được người nhà là cán bộ cho vào danh sách nhận hỗ trợ của chính phủ, nhưng thấy mình còn điều kiện tốt hơn người khác nên tự nguyện nhường không nhận phần hỗ trợ của chính phủ cho người khó khăn hơn mình. Từng đoàn xe cứu trợ đi qua các trạm thu phí trên cao tốc được miễn thu phí. Hàng triệu triệu con người Việt Nam ở mọi miền đất nước người có nhiều góp nhiều, người có ít, góp ít đã chung tay gửi tiền vào tài khoản của Mặt trận Tổ quốc Việt Nam mong góp phần nhỏ khắc phục hậu quả của thiên tai. Mặt trận tổ quốc đã sao kê và minh bạch các khoản đóng góp của người dân trên các phương tiện thông tin đại chúng. Tất cả những hành động đẹp đó đã làm ấm lòng những người dân vùng lũ.", "subquestions": [{"label": "a", "text": "Người dân vùng lũ nhận hỗ trợ từ chính phủ đó chính là khoản người dân được hoàn trả phần đóng góp ngân sách trước đây đã đóng.", "answer": false, "explanation": "Sai. Ngân sách nhà nước hoạt động theo nguyên tắc không hoàn trả trực tiếp; đây là khoản chi an sinh, cứu trợ xã hội."}, {"label": "b", "text": "Nộp phí khi đi trên đường cao tốc là đang đóng góp vào ngân sách.", "answer": true, "explanation": "Đúng. Phí và lệ phí thuộc các khoản thu góp phần vào ngân sách/quỹ công theo quy định."}, {"label": "c", "text": "Hành vi lợi dụng chức vụ để đưa người nhà nhận các gói hỗ trợ bão lụt là đúng vì người thân của họ cũng bị bão lũ.", "answer": false, "explanation": "Sai. Lợi dụng chức vụ để trục lợi hoặc ưu ái người thân trái quy định là hành vi vi phạm pháp luật và đạo đức công vụ."}, {"label": "d", "text": "Việc Mặt trận Tổ quốc công khai minh bạch các khoản đóng góp hỗ trợ người dân bị bão lụt là thực hiện quyền giám sát của nhân dân về ngân sách nhà nước.", "answer": true, "explanation": "Đúng. Công khai, minh bạch sao kê giúp nhân dân thực hiện quyền giám sát các nguồn quỹ đóng góp."}], "section": "bt1", "section_label": "Bài tập 1"}, {"num": 26, "type": "true_false", "passage": "Nhận thấy nhu cầu du lịch cộng đồng tăng cao, gia đình anh X gồm 5 thành viên đã vay ngân hàng 2 trăm triệu đồng để đầu tư kinh doanh bán hàng lưu niệm. Hoạt động kinh doanh của gia đình trên tiến triển thuận lợi giúp cải thiện điều kiện kinh tế và nộp thuế đúng quy định cho nhà nước. Để mở rộng hình thức kinh doanh hàng lưu niệm, gia đình anh X đã liên kết với các gia đình khác trong thôn thành lập Hợp tác xã Hồn Việt với mục đích tương trợ, giúp đỡ nhau trong việc sản xuất, kinh doanh hàng lưu niệm. Nhờ có sự hỗ trợ lẫn nhau mà các hộ gia đình đã làm ăn ngày một phát đạt, thu hút nhiều khách du lịch và thu được nhiều lợi nhuận và mô hình ngày càng phát triển.", "subquestions": [{"label": "a", "text": "Mô hình kinh doanh của gia đình anh X là loại hình công ty trách nhiệm hữu hạn hai thành viên.", "answer": false, "explanation": "Sai. Gia đình anh X hoạt động theo mô hình hộ kinh doanh gia đình."}, {"label": "b", "text": "Hợp tác xã Hồn Việt là mô hình kinh tế tập thể, sở hữu tập thể, các thành viên có vai trò bình đẳng.", "answer": true, "explanation": "Đúng. Hợp tác xã là tổ chức kinh tế tập thể, đồng sở hữu và các thành viên có quyền, vai trò bình đẳng."}, {"label": "c", "text": "Hoạt động kinh doanh này góp phần tạo ra dịch vụ du lịch đã đáp ứng theo yêu cầu của người tiêu dùng.", "answer": true, "explanation": "Đúng. Họ đáp ứng nhu cầu mua sắm hàng lưu niệm của khách du lịch cộng đồng."}, {"label": "d", "text": "Mô hình Hợp tác xã là mô hình kinh tế vừa thể hiện tính kinh tế, vừa thể hiện tính xã hội.", "answer": true, "explanation": "Đúng. Hợp tác xã vừa tạo ra lợi nhuận kinh tế vừa đề cao tinh thần tương trợ, giúp đỡ lẫn nhau."}], "section": "bt1", "section_label": "Bài tập 1"}, {"num": 27, "type": "true_false", "passage": "Trước tình hình khó khăn của nền kinh tế, Chính phủ đã có nhiều giải pháp nhằm hỗ trợ các doanh nghiệp. Năm 2020, tổng giá trị gói hỗ trợ cho doanh nghiệp và người dân khoảng 129.000 tỷ đồng; trong đó, số tiền thuế, phí, lệ phí và tiền thuê đất được gia hạn khoảng 97.500 tỷ đồng; số được miễn, giảm khoảng 31.500 tỷ đồng. Để đảm bảo nguồn vốn đầu tư các dự án hạ tầng trọng điểm, Chính phủ đã phát hành công phiếu, trái phiếu để huy động vốn, đảm bảo đủ nguồn lực cho các dự án hạ tầng trọng điểm quốc gia như đầu tư xây dựng hệ thống đường cao tốc, xây dựng Cảng hàng không quốc tế Long Thành. Năm 2022, với sự hỗ trợ của Nhà nước và sự nỗ lực từ doanh nghiệp, nền kinh tế đã phục hồi tốt, tổng mức thu ngân sách từ ngành thuế năm 2022 đạt khoảng 1.460.100 tỷ đồng.", "subquestions": [{"label": "a", "text": "Chính phủ phát hành trái phiếu huy động vốn phục vụ mục đích đầu tư xây dựng các công trình hạ tầng là hình thức tín dụng thương mại.", "answer": false, "explanation": "Sai. Đây là hình thức tín dụng nhà nước."}, {"label": "b", "text": "Từ những số liệu trong thông tin trên, vai trò của tín dụng đã được thực hiện tốt.", "answer": true, "explanation": "Đúng. Nguồn vốn huy động đã giúp đầu tư hạ tầng trọng điểm và góp phần phục hồi kinh tế."}, {"label": "c", "text": "Trong hoạt động phát hành công phiếu, trái phiếu chính phủ năm 2020, Nhà nước giữ vai trò là chủ thể vay tiền.", "answer": true, "explanation": "Đúng. Nhà nước phát hành trái phiếu để vay vốn từ người dân và tổ chức."}, {"label": "d", "text": "Tín dụng là công cụ thực hiện điều tiết kinh tế - xã hội quan trọng của Nhà nước.", "answer": true, "explanation": "Đúng. Tín dụng nhà nước giúp điều tiết nguồn vốn vào các dự án trọng điểm quốc gia."}], "section": "bt1", "section_label": "Bài tập 1"}, {"num": 28, "type": "true_false", "passage": "Kế hoạch tài chính cá nhân là bản kế hoạch thu chi giúp quản lý tiền bạc của cá nhân bao gồm các quyết định về hoạt động tài chính như thu nhập, chi tiêu, tiết kiệm, đầu tư. Để thiết lập kế hoạch tài chính cá nhân cho mình, mỗi người phải xác định mục tiêu tài chính cá nhân của mình và sẽ thực hiện nó trong thời gian bao lâu. Khi đã xác định được mục tiêu tài chính của mình thì cần phải kiểm soát được hoạt động thu chi. Đây là bước đi quan trọng để có căn cứ phân chia các mức chi tiêu trong đời sống. Song việc chi tiêu không được vượt quá mức thu cho phép, cần phân bố sao cho không ảnh hưởng đến các khoản chi thiết yếu. Để thực hiện được những mục tiêu đã đặt ra thì chúng ta phải tuân thủ kế hoạch tài chính cá nhân của mình đã đặt ra.", "subquestions": [{"label": "a", "text": "Để thực hiện kế hoạch tài chính cá nhân trước hết cần xác định mục tiêu tài chính và thời hạn thực hiện.", "answer": true, "explanation": "Đúng. Đây là bước đầu tiên khi lập kế hoạch tài chính cá nhân."}, {"label": "b", "text": "Cần phải có quy tắc thu chi phù hợp để đảm bảo kế hoạch tài chính được thực hiện hiệu quả.", "answer": true, "explanation": "Đúng. Kiểm soát thu chi không vượt quá mức thu và không ảnh hưởng khoản chi thiết yếu."}, {"label": "c", "text": "Để lập kế hoạch tài chính cá nhân cần xác định các khoản thu và chi thiết yếu.", "answer": true, "explanation": "Đúng. Xác định rõ thu nhập và các khoản chi thiết yếu là cơ sở để phân bổ ngân sách cá nhân."}, {"label": "d", "text": "Việc xác định thời hạn thực hiện là yếu tố quyết định của kế hoạch tài chính.", "answer": false, "explanation": "Sai. Tuân thủ và kiểm soát việc thực hiện kế hoạch tài chính mới là yếu tố quyết định để đạt mục tiêu."}], "section": "bt1", "section_label": "Bài tập 1"}, {"num": 29, "type": "true_false", "passage": "Chỉ còn chưa đến 3 tháng nữa là đến Tết, Bình cần có số tiền khoảng 500 nghìn đồng để mua một đôi giày đẹp. Bình tính toán số tiền có được là được cho từ bố, mẹ, anh chị, tiền thưởng... là 300 nghìn đồng/tháng. Bình dự tính mỗi tháng chi tiêu hết 150 nghìn đồng còn lại 150 nghìn đồng sẽ tiết kiệm. Bình dự tính trong 3 tháng sẽ đủ tiền mua được đôi dày.", "subquestions": [{"label": "a", "text": "Việc tính toán số tiền có được và số tiền chi tiêu, tiết kiệm là thể hiện việc lập kế hoạch tài chính cá nhân.", "answer": true, "explanation": "Đúng. Bình đã xác định mục tiêu, thời hạn, nguồn thu, mức chi tiêu và tiết kiệm cụ thể."}, {"label": "b", "text": "Kế hoạch tài chính cá nhân của Bình là trung hạn.", "answer": false, "explanation": "Sai. Thời hạn chưa đến 3 tháng là kế hoạch tài chính ngắn hạn."}, {"label": "c", "text": "Bình cần nghiêm túc thực hiện kế hoạch tài chính của mình.", "answer": true, "explanation": "Đúng. Cần kỷ luật thực hiện đúng kế hoạch tiết kiệm 150 nghìn/tháng thì mới đủ tiền mua giày."}, {"label": "d", "text": "Việc lập kế hoạch tài chính cá nhân sẽ giúp Bình sớm đạt được mục tiêu đề ra.", "answer": true, "explanation": "Đúng. Kế hoạch rõ ràng giúp Bình chủ động cân đối thu chi để đạt mục tiêu mua giày trước Tết."}], "section": "bt1", "section_label": "Bài tập 1"}, {"num": 1, "question": "Hoạt động sản xuất có vai trò gì trong đời sống xã hội?", "options": ["Phục vụ tinh thần, cải thiện thu nhập cho người dân; làm tăng lượng hàng hoá dự trữ cho xã hội.", "Tạo ra sản phẩm vật chất và tinh thần, đáp ứng nhu cầu và quyết định sự tồn tại và phát triển của xã hội.", "Tạo ra việc làm và nhu cầu sử dụng lao động; duy trì sự ổn định và phát triển nền kinh tế.", "Tạo ra những giá trị tinh thần đáp ứng nhu cầu của con người, cải thiện thu nhập cho người dân."], "answer": 1, "explanation": "Hoạt động sản xuất tạo ra sản phẩm vật chất và tinh thần, đáp ứng nhu cầu tiêu dùng và quyết định sự tồn tại, phát triển của xã hội.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 2, "question": "Chị C là nội trợ thường xuyên đi siêu thị để mua thực phẩm và các đồ gia dụng trong nhà. Trong trường hợp này chị C đóng vai trò là chủ thể gì của nền kinh tế?", "options": ["Chủ thể sản xuất.", "Chủ thể nhà nước.", "Chủ thể tiêu dùng.", "Chủ thể trung gian."], "answer": 2, "explanation": "Chị C mua hàng hóa để phục vụ nhu cầu sinh hoạt của bản thân và gia đình nên là chủ thể tiêu dùng.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 3, "question": "Căn cứ vào nội dung nào dưới đây để phân chia thành các loại thị trường như: Thị trường lúa gạo, thị trường dầu mỏ, thị trường tiền tệ, thị trường chứng khoán, thị trường bất động sản ?", "options": ["Theo vai trò của các đối tượng mua bán, giao dịch.", "Theo nguồn gốc ra đời của mỗi loại hàng hóa.", "Theo phạm vi của quan hệ mua bán, giao dịch.", "Theo đối tượng giao dịch, mua bán."], "answer": 3, "explanation": "Căn cứ vào đối tượng giao dịch, mua bán (hàng hóa cụ thể là lúa gạo, dầu mỏ, tiền tệ, chứng khoán...) để phân chia các loại thị trường này.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 4, "question": "Giá cả thị trường không thực hiện chức năng nào dưới đây?", "options": ["Công cụ để Nhà nước thực hiện quản lý, điều tiết, kích thích nền kinh tế.", "Quản lý thu chi của các đối tượng tham gia vào thị trường.", "Cung cấp thông tin;", "Phân bổ nguồn lực giữa các ngành sản xuất."], "answer": 1, "explanation": "Giá cả thị trường có chức năng cung cấp thông tin, phân bổ nguồn lực và là công cụ điều tiết vĩ mô của Nhà nước, không có chức năng quản lý thu chi của các đối tượng.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 5, "question": "Vai trò của ngân sách nhà nước thể hiện như thế nào trong những trường hợp sau: Ngân hàng Nhà nước quyết định giảm lãi suất điều hành để hỗ trợ doanh nghiệp và người dân bị thiệt hại do ảnh hưởng của thiên tai, dịch bệnh.", "options": ["Điều tiết thu nhập qua thuế và quỹ phúc lợi xã hội.", "Bình ổn giá cả, kiềm chế lạm phát.", "Cung cấp tài chính để duy trì hoạt động của bộ máy nhà nước.", "Là công cụ để điều tiết thị trường."], "answer": 0, "explanation": "Chính sách hỗ trợ người dân và doanh nghiệp gặp khó khăn do thiên tai, dịch bệnh thể hiện vai trò điều tiết thu nhập và bảo đảm an sinh, phúc lợi xã hội.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 6, "question": "Loại thuế nào dưới đây đánh gián tiếp vào thu nhập và tài sản của người chịu thuế thông qua giá cả hàng hoá và dịch vụ?", "options": ["Thuế sử dụng đất phi nông nghiệp.", "thuế thu nhập doanh nghiệp.", "Thuế giá trị gia tăng.", "Thuế thu nhập cá nhân,"], "answer": 2, "explanation": "Thuế giá trị gia tăng (VAT) là thuế gián thu, đánh gián tiếp thông qua giá bán hàng hóa, dịch vụ.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 7, "question": "Công ty trách nhiệm hữu hạn một thành viên không có đặc điểm nào dưới đây?", "options": ["Có thể do một cá nhân làm chủ sở hữu.", "Có thể do một tổ chức làm chủ sở hữu.", "Tài sản của chủ doanh nghiệp gắn liền với tài sản được ghi trong vốn điều lệ.", "Chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản trong phạm vi vốn điều lệ."], "answer": 2, "explanation": "Công ty TNHH một thành viên có tư cách pháp nhân độc lập, tài sản của công ty tách bạch với tài sản cá nhân của chủ sở hữu.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 8, "question": "Tín dụng là khái niệm thể hiện quan hệ kinh tế giữa chủ thể sở hữu (người cho vay) và chủ thể sử dụng nguồn vốn nhàn rỗi (người vay), theo nguyên tắc", "options": ["hoàn trả sau thời gian hứa hẹn.", "bồi thường theo quy định của pháp luật.", "hoàn trả gốc có kì hạn theo thỏa thuận.", "hoàn trả có kì hạn cả vốn gốc và lãi."], "answer": 3, "explanation": "Tín dụng vận hành theo nguyên tắc hoàn trả có kỳ hạn cả vốn gốc và tiền lãi.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 9, "question": "Nội dung nào dưới đây không phải là đặc điểm của tín dụng tiêu dùng?", "options": ["Người vay là cá nhân, hộ gia đình.", "Bao gồm cả tiêu dùng của doanh nghiệp.", "Mục đích vay để tiêu dùng.", "Số tiền được vay thường không lớn."], "answer": 1, "explanation": "Tín dụng tiêu dùng chỉ áp dụng cho cá nhân và hộ gia đình nhằm đáp ứng nhu cầu sinh hoạt, không bao gồm hoạt động tiêu dùng của doanh nghiệp.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 10, "question": "Bản kế hoạch thu chi giúp quản lí tiền bạc của cá nhân bao gồm các quyết định về hoạt động tài chính như thu nhập, chi tiêu, tiết kiệm, đầu tư, để thực hiện những mục tiêu tài chính của cá nhân được gọi là", "options": ["sổ ghi chép nguồn thu.", "bản phân chia thu nhập.", "bản chi ngân sách tài chính.", "kế hoạch tài chính cá nhân."], "answer": 3, "explanation": "Đây là định nghĩa của kế hoạch tài chính cá nhân.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 11, "question": "Anh A làm việc trong lĩnh vực công nghệ cho một công ty nước ngoài có chi nhánh ở Việt Nam. Hằng năm, tổng thu nhập anh A khoảng hơn 500 triệu đồng. Tuy nhiên cơ quan thuế phát hiện anh A chưa hoàn thành nghĩa vụ nộp thuế theo quy định của pháp luật hiện hành. Loại thuế mà anh A chưa hoàn thành là loại thuế nào dưới đây?", "options": ["Thuế giá trị gia tăng.", "Thuế bảo vệ môi trường.", "Thuế thu nhập cá nhân.", "Thuế tiêu thụ đặc biệt."], "answer": 2, "explanation": "Thu nhập từ tiền lương, tiền công của cá nhân trên mức giảm trừ gia cảnh thuộc đối tượng nộp Thuế thu nhập cá nhân.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 12, "question": "Nội dung nào dưới đây không phản ánh vai trò của tín dụng ?", "options": ["Thúc đẩy sản xuất, lưu thông.", "Nâng cao hiệu quả sử dụng vốn.", "Là công cụ điều tiết kinh tế xã hội.", "Hạn chế bớt tiêu dùng."], "answer": 3, "explanation": "Tín dụng giúp thúc đẩy sản xuất, nâng cao hiệu quả sử dụng vốn, điều tiết kinh tế và kích thích tiêu dùng (chứ không hạn chế tiêu dùng).", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 13, "question": "Trong các nhận định dưới đây, có mấy nhận định sai?\na) Cơ chế thị trường tự khắc phục hiện tượng phân hoá giàu - nghèo trong xã hội.\nb) Cơ chế thị trường thúc đẩy người sản xuất không ngừng cải tiến kĩ thuật, hợp lí hoá sản xuất, nâng cao tay nghề cho người lao động.\nc) Cơ chế thị trường tạo môi trường rộng mở cho các mô hình kinh doanh mới theo sự phát triển của xã hội.\nd) Cơ chế thị trường tự điều tiết, khắc phục những nhược điểm của nó.", "options": ["4.", "1.", "2.", "3."], "answer": 2, "explanation": "Có 2 nhận định sai là (a) và (d): cơ chế thị trường làm gia tăng phân hóa giàu nghèo và không thể tự khắc phục được các nhược điểm của chính nó mà cần có sự điều tiết của Nhà nước.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 14, "question": "Nội dung nào sau đây không phải đặc trưng của ngân sách nhà nước?", "options": ["Ngân sách nhà nước là văn bản tài chính mô tả các khoản thu và chi của Nhà nước.", "Ngân sách nhà nước được chia thành nhiều quỹ nhỏ có tác dụng riêng để chi dùng cho những mục đích đã có trong kế hoạch. Hoạt động thu, chi của ngân sách nhà nước được thực hiện theo nguyên tắc không hoàn trả trực tiếp.", "Ngân sách nhà nước mang tính pháp lí cao. Việc tạo lập và sử dụng ngân sách nhà nước được tiến hành trên cơ sở Luật Ngân sách nhà nước.", "Nhà nước là chủ thể duy nhất có quyền sở hữu và quyết định các khoản thu, chi của ngân sách nhà nước. Ngân sách nhà nước hướng tới mục tiêu giải quyết các quan hệ lợi ích chung trong xã hội."], "answer": 0, "explanation": "Ngân sách nhà nước không chỉ đơn thuần là một văn bản tài chính mô tả thu chi, mà là toàn bộ các khoản thu, chi được dự toán và thực hiện trong một khoảng thời gian nhất định do cơ quan có thẩm quyền quyết định.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 15, "question": "Điểm giống nhau giữa mô hình doanh nghiệp tư nhân và hộ sản xuất kinh doanh là gì?", "options": ["Chủ thể thành lập phải là một cá nhân có quốc tịch nước ngoài.", "Chủ thể thành lập không phải chịu trách nhiệm bằng toàn bộ tài sản của mình.", "Doanh nghiệp tư nhân và hộ sản xuất kinh doanh đều có tư cách pháp nhân.", "Không được huy động vốn bằng cách phát hành chứng khoán."], "answer": 3, "explanation": "Cả doanh nghiệp tư nhân và hộ kinh doanh đều không có tư cách pháp nhân, chịu trách nhiệm vô hạn và không được phát hành chứng khoán để huy động vốn.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 16, "question": "Việc thanh toán bằng thẻ tín dụng mang lại lợi ích nào sau đây cho cá nhân?", "options": ["Tạo điều kiện thúc đẩy tăng trưởng và phát triển kinh tế đất nước.", "Được hoàn lại một khoản tiền nhỏ theo giá trị hóa đơn mỗi khi mua sắm.", "Tạo điều kiện để phát triển thương mại điện tử, thanh toán hóa đơn điện tử.", "Được mua hàng với giá rẻ hơn giá niêm yết trên thị trường."], "answer": 1, "explanation": "Cá nhân dùng thẻ tín dụng thường nhận được ưu đãi hoàn tiền (cashback) hoặc tích điểm theo giá trị hóa đơn mua sắm.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 17, "passage": "Hiện nay, VinFast cung cấp đa dạng loại xe từ xe máy, ô tô đến xe bus. Trong đó công ty chia ra thành hai dòng chính là xe chạy bằng xăng và xe chạy bằng điện. Mô hình chuỗi cung ứng của VinFast tập trung đầu tư vào quy trình sản xuất ô tô bài bản. Toàn bộ việc sản xuất được đồng bộ, khép kín với 6 nhà xưởng: xưởng dập, xưởng sơn, xưởng hàn thân vỏ, xưởng động cơ, xưởng lắp ráp và xưởng phụ trợ. Máy móc sản xuất của từng phân xưởng cũng được nhập khẩu hoàn toàn từ Châu Âu. Về kênh phân phối, VinFast hoạt động chính trong nước qua hai kênh bán trực tiếp tại Website và bán hàng tại điểm showroom của mình khắp các tỉnh thành. Tập đoàn cũng tận dụng hệ sinh thái chung một cách hiệu quả bằng cách trưng bày xe tại trung tâm thương mại, khu vực bất động sản của Vin. Tại thị trường quốc tế, hiện VinFast tham gia chuỗi cung ứng ở Châu Âu và Châu Mỹ. Ví dụ, trong năm 2022, công ty dự kiến sẽ mở thêm showroom tại những thị trường tiêu thụ xe điện lớn nhất của Mỹ là Los Angeles, San Diego và San Francisco.", "question": "Khi VinFast sản xuất và phân phối hàng hóa qua hai kênh bán trực tiếp tại Website và bán hàng tại điểm showroom của mình khắp các tỉnh thành là đang thực hiện hoạt động kinh tế với vai trò của chủ thể nào?", "options": ["Trung gian.", "Tiêu dùng.", "Sản xuất.", "Nhà nước."], "answer": 2, "explanation": "VinFast trực tiếp sản xuất và đưa sản phẩm của chính mình đến tay người tiêu dùng nên đóng vai trò là chủ thể sản xuất.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 18, "passage": "Đọc thông tin về VinFast ở Câu 17.", "question": "Xét về mặt không gian, công ty VinFast tham gia vào các thị trường nào dưới đây?", "options": ["Thị trường cạnh tranh hoàn hảo và không hoàn hảo.", "Thị trường trong nước và quốc tế.", "Thị trường tiêu thụ sản xuất.", "Thị trường xe điện và xe xăng."], "answer": 1, "explanation": "VinFast vừa phân phối tại các tỉnh thành trong nước vừa mở rộng sang Châu Âu và Châu Mỹ (thị trường quốc tế).", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 19, "passage": "Từ một cơ sở gốm sứ gia đình, ông M quyết định thành lập công ty trách nhiệm hữu hạn một thành viên AM chuyên sản xuất, kinh doanh sản phẩm gốm sứ với 30 lao động thường xuyên, đa phần là nữ, doanh thu mỗi năm đạt trung bình 8 tỉ đồng. Sản phẩm của công ty chủ yếu là các vật dụng gia đình truyền thống như bát, đĩa, ấm chén, bình hoa,... công ty đang nghiên cứu phát triển theo hướng đa dạng hóa và nâng cao chất lượng sản phẩm để mở rộng thị trường, tăng doanh thu và lợi nhuận.", "question": "Công ty AM thuộc mô hình sản xuất kinh doanh nào sau đây?", "options": ["Hợp tác xã.", "Doanh nghiệp.", "Hộ sản xuất kinh doanh.", "Công ty hợp danh."], "answer": 1, "explanation": "Công ty trách nhiệm hữu hạn một thành viên là một loại hình thuộc mô hình doanh nghiệp.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 20, "passage": "Đọc thông tin về công ty AM ở Câu 19.", "question": "Nếu ông M tăng vốn điều lệ bằng đóng góp của người khác thì phải chuyển đổi sang loại hình sản xuất, kinh doanh nào sau đây?", "options": ["Công ty trách nhiệm hữu hạn hai thành viên trở lên hoặc công ty cổ phần.", "Mô hình liên hiệp hợp tác xã sản xuất kinh doanh.", "Doanh nghiệp nhà nước.", "Mô hình hộ sản xuất kinh doanh."], "answer": 0, "explanation": "Khi có thêm thành viên/cổ đông góp vốn, công ty TNHH 1 thành viên phải chuyển đổi sang công ty TNHH 2 thành viên trở lên hoặc công ty cổ phần.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 21, "passage": "Thủ tướng Chính phủ đã ban hành Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026 về tín dụng đối với học sinh, sinh viên có hoàn cảnh gia đình khó khăn để học tập. Theo đó đối tượng vay là thành viên của hộ gia đình thuộc một trong các đối tượng: hộ nghèo, hộ cận nghèo, hộ có mức sống trung bình theo chuẩn quy định của pháp luật hoặc hộ gia đình có hoàn cảnh khó khăn do ảnh hưởng của đại dịch Covid-19 (có bố hoặc mẹ hoặc bố và mẹ mất do dịch Covid-19). Nguồn vốn thực hiện được ngân sách nhà nước hỗ trợ thông qua Ngân hàng chính sách xã hội và các ngân hàng thương mại được Nhà nước giao nhiệm vụ.", "question": "Nguồn vốn cho sinh viên vay ưu đãi được lấy từ ngân sách nhà nước, điều này thể hiện đặc điểm nào dưới đây của ngân sách nhà nước?", "options": ["Việc sử dụng ngân sách theo Luật ngân sách nhà nước.", "Nhà nước là chủ thể duy nhất có quyền quyết định.", "Ngân sách nhà nước hướng tới giải quyết các lợi ích chung.", "Ngân sách nhà nước mang tính pháp lý cao."], "answer": 2, "explanation": "Hỗ trợ học sinh, sinh viên khó khăn tiếp tục học tập thể hiện ngân sách nhà nước hướng tới giải quyết các lợi ích chung của xã hội.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 22, "passage": "Đọc thông tin về Quyết định số 50/2026/QĐ-TTg ở Câu 21.", "question": "Sinh viên vay vốn thông qua Ngân hàng chính sách xã hội hoặc ngân hàng thương mại được Nhà nước giao nhiệm vụ thuộc hình thức tín dụng nào sau đây?", "options": ["Tín dụng cá nhân.", "Tín dụng ngân hàng.", "Tín dụng thương mại.", "Tín dụng nhà nước."], "answer": 3, "explanation": "Chương trình cho vay ưu đãi sử dụng nguồn vốn từ ngân sách nhà nước thông qua Ngân hàng Chính sách xã hội là hình thức tín dụng nhà nước.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 23, "passage": "Đọc thông tin về Quyết định số 50/2026/QĐ-TTg ở Câu 21.", "question": "Nhận định nào dưới đây là đúng với nội dung thông tin trên?", "options": ["Sinh viên có hoàn cảnh khó khăn được xem xét vay vốn theo Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026.", "Bố mẹ của các sinh viên có hoàn cảnh khó khăn là đối tượng được vay theo Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026.", "Mọi sinh viên có nhu cầu vay vốn đều được xem xét theo Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026.", "Sinh viên đã được hưởng ưu đãi thuộc đối tượng theo Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026."], "answer": 0, "explanation": "Thông tin nêu rõ Quyết định 50/2026/QĐ-TTg quy định về tín dụng đối với học sinh, sinh viên có hoàn cảnh gia đình khó khăn để học tập.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 24, "passage": "Đọc thông tin về Quyết định số 50/2026/QĐ-TTg ở Câu 21.", "question": "Nội dung nào thể hiện đặc điểm của hình thức tín dụng theo Quyết định số 50/2026/QĐ-TTg ngày 02/11/2026?", "options": ["Thực hiện dưới hình thức qua thẻ tín dụng chi tiêu trước, trả nợ sau.", "Trả nợ bằng hình thức trả góp theo định kì với mức lãi suất thấp.", "Nguồn trả nợ là thu nhập của người vay, số tiền vay nhỏ, lãi suất cao.", "Cho vay không vì lợi nhuận, được chính phủ đảm bảo khả năng thanh toán."], "answer": 1, "explanation": "Tín dụng nhà nước dành cho sinh viên có mức lãi suất ưu đãi thấp và được trả nợ định kỳ sau khi ra trường.", "section": "bt2", "section_label": "Bài tập 2", "type": "mcq"}, {"num": 25, "type": "true_false", "passage": "Vụ hè thu năm 2024 xã H đã tiến hành thu phí sử dụng đất, phí thuỷ lợi, quỹ an ninh quốc phòng. Ngoài ra, để tăng thêm nguồn thu, xã H mở thêm hợp tác xã dịch vụ nông nghiệp. Số tiền thu từ học phí và lệ phí được xã H sử dụng để đầu tư cho xây dựng đường nông thôn liên xã; xây nhà tình nghĩa cho các hộ dân nghèo ở địa phương. Sau khi quyết toán, số tiền vẫn còn dư, Uỷ ban xã H đã quyết định dùng một phần số dư này gửi vào ngân hàng để lấy lãi bổ sung vào quỹ phúc lợi của xã; phần còn lại được sử dụng để phục vụ cho hoạt động liên hoan, khen thưởng cuối năm của xã.", "subquestions": [{"label": "a", "text": "Xã H là một đơn vị dự toán ngân sách nhà nước.", "answer": true, "explanation": "Đúng. Xã là cấp ngân sách địa phương trong hệ thống ngân sách nhà nước."}, {"label": "b", "text": "Xã H không được quyền thu chi tài chính từ hoạt động của hợp tác xã dịch vụ nông nghiệp.", "answer": true, "explanation": "Đúng. Hợp tác xã là tổ chức kinh tế tập thể độc lập, Ủy ban xã không trực tiếp kinh doanh hay thu chi tài chính của hợp tác xã."}, {"label": "c", "text": "Việc xã H sử dụng nguồn thu để chi như trên là hợp pháp.", "answer": false, "explanation": "Sai. Tiền kết dư ngân sách nhà nước không được tự ý gửi ngân hàng lấy lãi hay chi liên hoan cuối năm trái quy định Luật Ngân sách."}, {"label": "d", "text": "Nhân dân trong xã H được cung cấp thông tin, tham gia giám sát việc thu chi của ngân sách xã.", "answer": true, "explanation": "Đúng. Theo quy định công khai ngân sách, nhân dân có quyền được biết và giám sát thu chi ngân sách địa phương."}], "section": "bt2", "section_label": "Bài tập 2"}, {"num": 26, "type": "true_false", "passage": "Nhận thấy nhu cầu du lịch cộng đồng tăng cao, gia đình anh X gồm 5 thành viên đã vay ngân hàng 2 trăm triệu đồng để đầu tư kinh doanh bán hàng lưu niệm. Hoạt động kinh doanh của gia đình trên tiến triển thuận lợi giúp cải thiện điều kiện kinh tế và nộp thuế đúng quy định cho nhà nước. Để mở rộng hình thức kinh doanh hàng lưu niệm, gia đình anh X đã liên kết với các gia đình khác trong thôn thành lập Hợp tác xã Hồn Việt với mục đích tương trợ, giúp đỡ nhau trong việc sản xuất, kinh doanh hàng lưu niệm. Nhờ có sự hỗ trợ lẫn nhau mà các hộ gia đình đã làm ăn ngày một phát đạt, thu hút nhiều khách du lịch và thu được nhiều lợi nhuận và mô hình ngày càng phát triển.", "subquestions": [{"label": "a", "text": "Mô hình kinh doanh của gia đình anh X là loại hình doanh nghiệp.", "answer": false, "explanation": "Sai. Gia đình anh X kinh doanh theo mô hình hộ kinh doanh gia đình, chưa phải là doanh nghiệp."}, {"label": "b", "text": "Hợp tác xã Hồn Việt là mô hình kinh tế tập thể, sở hữu tập thể, các thành viên có vai trò, vị trí khác nhau.", "answer": false, "explanation": "Sai. Trong hợp tác xã, các thành viên bình đẳng về quyền và nghĩa vụ, không phân biệt vai trò, vị trí cao thấp."}, {"label": "c", "text": "Hoạt động kinh doanh này góp phần tạo ra dịch vụ du lịch đã đáp ứng theo yêu cầu của người tiêu dùng.", "answer": true, "explanation": "Đúng. Gia đình anh X và hợp tác xã đã nắm bắt nhu cầu du lịch cộng đồng để cung cấp hàng lưu niệm phù hợp."}, {"label": "d", "text": "Mô hình Hợp tác xã là mô hình kinh tế thể hiện tính kinh tế, chưa thể hiện được tính xã hội.", "answer": false, "explanation": "Sai. Hợp tác xã vừa mang tính kinh tế vừa mang tính xã hội sâu sắc (tương trợ, giúp đỡ lẫn nhau)."}], "section": "bt2", "section_label": "Bài tập 2"}, {"num": 27, "type": "true_false", "passage": "Ngày 25-5-2017, Chính phủ đã ban hành Nghị định số 68/2017NĐ-CP về Quản lí, phát triển cụm công nghiệp trong đó có việc đầu tư từ ngân sách nhà nước để xây dựng cơ sở hạ tầng kĩ thuật, thực hiện chính sách ưu đãi như miễn thuế đất, cho vay vốn tín dụng đầu tư của Nhà nước... cho các dự án đầu tư sản xuất, kinh doanh trong cụm công nghiệp nhằm di dời, sắp xếp, thu hút các chủ thể kinh tế vào đầu tư sản xuất, kinh doanh trong khu vực tập trung, góp phần chuyển dịch cơ cấu kinh tế, tạo việc làm và thu nhập ổn định cho một bộ phận lao động trên địa bàn.", "subquestions": [{"label": "a", "text": "Việc đầu tư từ nguồn ngân sách nhà nước để xây dựng cơ sở hạ tầng được coi như là động lực để phát triển kinh tế.", "answer": true, "explanation": "Đúng. Hạ tầng kỹ thuật hoàn thiện giúp thu hút đầu tư, chuyển dịch cơ cấu kinh tế và tạo việc làm."}, {"label": "b", "text": "Thông qua hoạt động đầu tư cơ sở hạ tầng để phát triển kinh tế đã góp phần thể hiện vai trò của chủ thể kinh tế nhà nước.", "answer": true, "explanation": "Đúng. Nhà nước dùng ngân sách và chính sách ưu đãi để dẫn dắt, kiến tạo môi trường phát triển."}, {"label": "c", "text": "Hoạt động đầu tư, hỗ trợ các doanh nghiệp từ ngân sách nhà nước cũng là gián tiếp góp phần tạo nguồn thu cho ngân sách nhà nước.", "answer": true, "explanation": "Đúng. Khi doanh nghiệp phát triển sẽ tạo ra giá trị, việc làm và đóng thuế trở lại cho ngân sách."}, {"label": "d", "text": "Thông qua hoạt động đầu tư cơ sở hạ tầng hỗ trợ các doanh nghiệp từ ngân sách nhà nước làm mất đi tính công bằng, cạnh tranh giữa các chủ thể kinh tế.", "answer": false, "explanation": "Sai. Chính sách này áp dụng chung cho các chủ thể đủ điều kiện vào cụm công nghiệp nhằm tạo môi trường phát triển bền vững."}], "section": "bt2", "section_label": "Bài tập 2"}, {"num": 28, "type": "true_false", "passage": "Trước tình hình khó khăn của nền kinh tế, Chính phủ đã có nhiều giải pháp nhằm hỗ trợ các doanh nghiệp. Năm 2020, tổng giá trị gói hỗ trợ cho doanh nghiệp và người dân khoảng 129.000 tỷ đồng; trong đó, số tiền thuế, phí, lệ phí và tiền thuê đất được gia hạn khoảng 97.500 tỷ đồng; số được miễn, giảm khoảng 31.500 tỷ đồng. Để đảm bảo nguồn vốn đầu tư các dự án hạ tầng trọng điểm, Chính phủ đã phát hành công phiếu, trái phiếu để huy động vốn, đảm bảo đủ nguồn lực cho các dự án hạ tầng trọng điểm quốc gia như đầu tư xây dựng hệ thống đường cao tốc, xây dựng Cảng hàng không quốc tế Long Thành. Năm 2022, với sự hỗ trợ của Nhà nước và sự nỗ lực từ doanh nghiệp, nền kinh tế đã phục hồi tốt, tổng mức thu ngân sách từ ngành thuế năm 2022 đạt khoảng 1.460.100 tỷ đồng.", "subquestions": [{"label": "a", "text": "Chính phủ phát hành trái phiếu huy động vốn phục vụ mục đích đầu tư xây dựng các công trình hạ tầng là hình thức tín dụng tiêu dùng.", "answer": false, "explanation": "Sai. Đây là hình thức tín dụng nhà nước, không phải tín dụng tiêu dùng."}, {"label": "b", "text": "Từ những số liệu trong thông tin trên, vai trò của tín dụng đã được thực hiện tốt.", "answer": true, "explanation": "Đúng. Nhờ huy động vốn qua công phiếu, trái phiếu, Nhà nước có đủ nguồn lực xây dựng hạ tầng trọng điểm và giúp kinh tế phục hồi."}, {"label": "c", "text": "Trong hoạt động phát hành công phiếu, trái phiếu chính phủ năm 2020, Nhà nước giữ vai trò là chủ thể vay tiền.", "answer": true, "explanation": "Đúng. Nhà nước phát hành trái phiếu để huy động (vay) vốn từ người dân và tổ chức."}, {"label": "d", "text": "Tín dụng là công cụ thực hiện điều tiết kinh tế - xã hội quan trọng của Nhà nước.", "answer": true, "explanation": "Đúng. Tín dụng nhà nước giúp điều tiết nguồn vốn vào các dự án trọng điểm, thúc đẩy tăng trưởng kinh tế."}], "section": "bt2", "section_label": "Bài tập 2"}, {"num": 29, "type": "true_false", "passage": "Ở nước ta, trái phiếu chính phủ do Bộ Tài chính phát hành dưới ba hình thức: tín phiếu kho bạc, trái phiếu kho bạc và công trái xây dựng Tổ quốc, là phương thức Nhà nước vay vốn cho ngân sách nhà nước, đầu tư xây dựng công trình quan trọng, thiết yếu, thực hiện những chương trình, dự án phục vụ sản xuất đời sống, tạo cơ sở vật chất, kĩ thuật cho đất nước. Người mua trái phiếu chính phủ được hưởng lãi suất vay hấp dẫn và ổn định hơn so với ngân hàng thương mại nên đây là kênh đầu tư an toàn đối với những ai đang có tiền nhàn rỗi.", "subquestions": [{"label": "a", "text": "Hình thức tín dụng trên thông tin là tín dụng Nhà nước.", "answer": true, "explanation": "Đúng. Phát hành trái phiếu chính phủ là hình thức đặc trưng của tín dụng Nhà nước."}, {"label": "b", "text": "Người mua trái phiếu chính phủ được hưởng lãi suất vay cao hơn ngân hàng thương mại.", "answer": false, "explanation": "Sai. Đoạn thông tin chỉ nêu lãi suất hấp dẫn, ổn định và an toàn chứ không khẳng định luôn cao hơn lãi suất ngân hàng thương mại."}, {"label": "c", "text": "Thông tin thể hiện tín dụng là công cụ điều tiết kinh tế - xã hội của Nhà nước.", "answer": true, "explanation": "Đúng. Nhà nước huy động vốn để đầu tư các công trình thiết yếu, phát triển cơ sở vật chất cho đất nước."}, {"label": "d", "text": "Tín dụng góp phần tăng lượng vốn đầu tư và hiệu quả đầu tư thông qua việc luân chuyển của những ai có nguồn vốn tạm thời nhàn rỗi.", "answer": true, "explanation": "Đúng. Tiền nhàn rỗi của người dân được luân chuyển thành vốn đầu tư công trình quốc gia."}], "section": "bt2", "section_label": "Bài tập 2"}, {"num": 30, "type": "true_false", "passage": "Gia đình chị A, anh T cùng hai đứa con nhỏ, thu nhập của hai vợ chồng chị là 20 triệu đồng một tháng. Vợ chồng chị mới mua một căn hộ trả góp, và dự tính trong 5 năm nữa sẽ trả hết số tiền mua nhà. Hàng ngày chị đều ghi chép các khoản thu chi của gia đình, cuối mỗi tháng vợ chồng chị đều tổng kết số tiền thu và số tiền chi trong một tháng. Với mục tiêu tiết kiệm chị đã cắt giảm những thứ chi tiêu không thiết yếu như giải trí, du lịch, đồng thời vẫn giữ các khoản chi thiết yếu. Nhờ kiên trì thực hiện mục tiêu tài chính mà gia đình chị đã trả hết số nợ mua nhà.", "subquestions": [{"label": "a", "text": "Gia đình chị A tính toán các khoản thu- chi của gia đình mình.", "answer": true, "explanation": "Đúng. Chị A ghi chép hàng ngày và tổng kết thu chi cuối mỗi tháng."}, {"label": "b", "text": "Kế hoạch tài chính của gia đình chị A là trung hạn.", "answer": false, "explanation": "Sai. Kế hoạch dự tính trong 5 năm là kế hoạch tài chính dài hạn."}, {"label": "c", "text": "Việc cắt giảm những chi tiêu không thiết yếu là cần thiết.", "answer": true, "explanation": "Đúng. Cắt giảm chi tiêu giải trí, du lịch giúp tích lũy tiền trả nợ mua nhà."}, {"label": "d", "text": "Để nhanh trả hết nợ, chị A nên cắt giảm tất cả những chi tiêu.", "answer": false, "explanation": "Sai. Cần giữ lại các khoản chi thiết yếu để đảm bảo đời sống gia đình."}], "section": "bt2", "section_label": "Bài tập 2"}, {"num": 1, "question": "Khi tiến hành phân bổ nguyên vật liệu của công ty tới các bộ phận khác nhau trong dây chuyền sản xuất, quá trình này gắn liền với hoạt động nào dưới đây của nền kinh tế xã hội ?", "options": ["sản xuất.", "tiêu dùng.", "trao đổi.", "phân phối."], "answer": 3, "explanation": "Phân phối là hoạt động phân chia các yếu tố sản xuất (nguyên vật liệu, vốn, lao động...) cho các ngành, các đơn vị sản xuất và phân chia sản phẩm cho các chủ thể.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 2, "question": "Trong các hoạt động của con người, hoạt động sản xuất đóng vai trò là hoạt động", "options": ["cơ bản nhất.", "ít quan trọng.", "thiết yếu nhất.", "bình thường nhất."], "answer": 0, "explanation": "Hoạt động sản xuất tạo ra của cải vật chất và dịch vụ, là hoạt động cơ bản nhất quyết định sự tồn tại và phát triển của xã hội.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 3, "question": "Trong nền kinh tế xã hội, hoạt động đóng vai trò cơ bản nhất, quyết định các hoạt động khác của đời sống xã hội là hoạt động", "options": ["sản xuất.", "tiêu dùng", "trao đổi.", "phân phối."], "answer": 0, "explanation": "Sản xuất là khâu mở đầu, tạo ra sản phẩm để phân phối, trao đổi và tiêu dùng, nên giữ vai trò cơ bản nhất và quyết định các hoạt động khác.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 4, "question": "Trong các hoạt động kinh tế, hoạt động nào đóng vai trò trung gian, kết nối người sản xuất với người tiêu dùng?", "options": ["Hoạt động sản xuất - tiêu thụ.", "Hoạt động vận chuyển - tiêu dùng.", "Hoạt động sản xuất - vận chuyển.", "Hoạt động phân phối - trao đổi."], "answer": 3, "explanation": "Phân phối - trao đổi đóng vai trò là cầu nối trung gian đưa sản phẩm từ người sản xuất đến tay người tiêu dùng.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 5, "question": "Một nền kinh tế bao gồm các hoạt động cơ bản nào?", "options": ["Sản xuất, kinh doanh, trao đổi, thu nhập.", "Sản xuất, kinh doanh, tiêu dùng, thu nhập.", "Sản xuất, phân phối – trao đổi, tiêu dùng.", "Sản xuất, kinh doanh, trao đổi, cạnh tranh."], "answer": 2, "explanation": "Bốn hoạt động kinh tế cơ bản trong đời sống xã hội gồm: sản xuất, phân phối, trao đổi và tiêu dùng (trong đó phân phối và trao đổi thường gắn liền thành khâu trung gian).", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 6, "question": "Trong nền kinh tế hàng hóa, chủ thể nào dưới đây tiến hành các hoạt động mua hàng rồi bán lại cho các đại lý?", "options": ["chủ thể sản xuất.", "chủ thể trung gian.", "chủ thể tiêu dùng.", "chủ thể nhà nước."], "answer": 1, "explanation": "Chủ thể trung gian là các thương nhân, đại lý, nhà phân phối thực hiện mua hàng từ nhà sản xuất và bán lại cho các đại lý hoặc người tiêu dùng.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 7, "question": "Nội dung nào dưới đây là vai trò của chủ thể tiêu dùng?", "options": ["Định hướng, tạo động lực cho sản xuất phát triển.", "Tạo ra sản phẩm phù hợp với nhu cầu của xã hội.", "Tiết kiệm năng lượng.", "Giúp nền kinh tế linh hoạt hơn."], "answer": 0, "explanation": "Nhu cầu và hành vi của chủ thể tiêu dùng định hướng cho người sản xuất biết cần làm ra sản phẩm gì, số lượng bao nhiêu, từ đó tạo động lực thúc đẩy sản xuất phát triển.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 8, "question": "Trong nền kinh tế, chủ thể nào đóng vai trò là cầu nối giữa chủ thể sản xuất và chủ thể tiêu dùng?", "options": ["Chủ thể trung gian.", "Nhà đầu tư chứng khoán.", "Chủ thể nhà nước.", "Chủ thể doanh nghiệp."], "answer": 0, "explanation": "Chủ thể trung gian kết nối cung và cầu, giúp hàng hóa lưu thông thuận lợi từ chủ thể sản xuất đến chủ thể tiêu dùng.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 9, "question": "Chủ thể nào đóng vai trò quan trọng trong việc tạo ra hàng hoá cho xã hội, phục vụ nhu cầu tiêu dùng?", "options": ["Chủ thể sản xuất.", "Doanh nghiệp Nhà nước.", "Chủ thể trung gian.", "Các điểm bán hàng."], "answer": 0, "explanation": "Chủ thể sản xuất trực tiếp sử dụng các yếu tố đầu vào để tạo ra hàng hóa, dịch vụ cung cấp cho xã hội.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 10, "question": "Mô hình kinh tế thị trường có sự điều tiết ở từng nước, từng giai đoạn có thể khác nhau tuỳ thuộc vào mức độ can thiệp của Chính phủ đối với thị trường, song tất cả các mô hình đều có điểm chung là không thể thiếu vai trò kinh tế của chủ thể nào?", "options": ["Chủ thể sản xuất.", "Chủ thể Nhà nước.", "Chủ thể tiêu dùng.", "Người sản xuất kinh doanh."], "answer": 1, "explanation": "Chủ thể Nhà nước giữ vai trò quản lý, điều tiết vĩ mô, khắc phục các khuyết tật của thị trường trong mọi mô hình kinh tế thị trường hiện đại.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 11, "question": "Những người sản xuất để cung cấp hàng hóa, dịch vụ ra thị trường đáp ứng nhu cầu tiêu dùng của xã hội được gọi là chủ thể", "options": ["phân phối.", "nhà nước.", "sản xuất.", "tiêu dùng."], "answer": 2, "explanation": "Chủ thể sản xuất là những người trực tiếp tạo ra và cung cấp hàng hóa, dịch vụ ra thị trường.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 12, "question": "Trong nền kinh tế hàng hóa, người tiến hành các hoạt động mua hàng hóa, dịch vụ để thỏa mãn các nhu cầu tiêu dùng cá nhân được gọi là", "options": ["chủ thể tiêu dùng.", "chủ thể nhà nước", "chủ thể sản xuất.", "chủ thể trung gian."], "answer": 0, "explanation": "Chủ thể tiêu dùng là người mua hàng hóa, dịch vụ để phục vụ nhu cầu sinh hoạt, tiêu dùng của cá nhân và hộ gia đình.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 13, "question": "Trong nền kinh tế hàng hóa, một trong những chức năng cơ bản của thị trường là chức năng", "options": ["biểu hiện bằng giá cả.", "đo lường giá trị hàng hóa.", "thừa nhận giá trị hàng hóa.", "làm trung gian trao đổi."], "answer": 2, "explanation": "Ba chức năng cơ bản của thị trường gồm: thừa nhận giá trị và giá trị sử dụng, cung cấp thông tin, và điều tiết kích thích hoặc hạn chế sản xuất và tiêu dùng.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 14, "question": "Một trong những quan hệ cơ bản của thị trường là quan hệ", "options": ["Cầu – cạnh tranh.", "Cầu – sản xuất.", "Cầu – nhà nước", "cung – cầu."], "answer": 3, "explanation": "Quan hệ cung – cầu là một trong những quan hệ cốt lõi vận hành thị trường, bên cạnh quan hệ hàng – tiền và cạnh tranh.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 15, "question": "Thị trường giúp người tiêu dùng điều chỉnh việc mua sao cho có lợi nhất là thể hiện chức năng nào sau đây?", "options": ["Thúc đẩy độc quyền.", "Tiền tệ thế giới.", "Cung cấp thông tin.", "Phương tiện cất trữ."], "answer": 2, "explanation": "Thông qua giá cả, chất lượng, số lượng hàng hóa, thị trường thực hiện chức năng cung cấp thông tin để người mua và người bán ra quyết định có lợi nhất.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 16, "question": "Theo phạm vi của quan hệ mua bán, thị trường được phân chia thành thị trường", "options": ["truyền thống và trực tuyến.", "trong nước và quốc tế.", "cung - cầu về hàng hóa.", "hoàn hảo và không hoàn hảo."], "answer": 1, "explanation": "Xét theo phạm vi không gian của quan hệ mua bán, thị trường chia thành thị trường trong nước và thị trường quốc tế.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 17, "question": "Khi người bán đem hàng hoá ra thị trường, hàng hoá nào thích hợp với nhu cầu của xã hội thì bán được, điều đó thể hiện chức năng nào của thị trường?", "options": ["Thừa nhận giá trị và giá trị sử dụng", "Kích thích sự sáng tạo của mỗi chủ thể kinh tế", "Gắn kết nền kinh tế quốc gia với nền kinh tế thế giới", "Gắn kết nền kinh tế thành một chỉnh thể"], "answer": 0, "explanation": "Hàng hóa bán được chứng tỏ thị trường đã thừa nhận giá trị và giá trị sử dụng của hàng hóa đó.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 18, "question": "Việc phân chia thị trường thành thị trường tư liệu sản xuất - thị trường tư liệu tiêu dùng dựa trên cơ sở nào?", "options": ["Tính chất của các mối quan hệ mua bán, trao đổi.", "Đối tượng mua bán, trao đổi.", "Phạm vi các quan hệ mua bán, trao đổi.", "Vai trò của các đối tượng mua bán, trao đổi."], "answer": 3, "explanation": "Căn cứ vào vai trò của các đối tượng mua bán, trao đổi trong quá trình tái sản xuất xã hội, thị trường chia thành thị trường tư liệu sản xuất và thị trường tư liệu tiêu dùng.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 19, "question": "Giá bán thực tế của hàng hoá do tác động qua lại giữa các chủ thể kinh tế trên thị trường tại một thời điểm, địa điểm nhất định được gọi là", "options": ["giá trị sử dụng.", "giá cả cá biệt.", "giá cả thị trường.", "giá trị thặng dư."], "answer": 2, "explanation": "Giá cả thị trường là giá bán thực tế của hàng hóa hình thành trên thị trường tại một thời điểm, địa điểm nhất định dưới tác động của cung – cầu và cạnh tranh.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 20, "question": "Hệ thống các quan hệ mang tính điều chỉnh tuân theo yêu cầu của các quy luật kinh tế được gọi là:", "options": ["Thị trường.", "Kinh tế thị trường.", "Cơ chế thị trường.", "Giá cả thị trường."], "answer": 2, "explanation": "Cơ chế thị trường là hệ thống các quan hệ kinh tế mang tính tự điều chỉnh tuân theo yêu cầu của các quy luật kinh tế như quy luật giá trị, cung – cầu, cạnh tranh.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 21, "question": "Trong sản xuất và kinh doanh hàng hóa, mặt tích cực của cơ chế thị trường thể hiện ở việc, các chủ thể kinh tế vì nhằm giành nhiều lợi nhuận về mình đã không ngừng", "options": ["đổi mới quản lý sản xuất.", "kích thích đầu cơ găm hàng.", "khai thác cạn kiệt tài nguyên.", "hủy hoại môi trường."], "answer": 0, "explanation": "Để tăng lợi nhuận hợp pháp trong cạnh tranh, các chủ thể phải đổi mới quản lý sản xuất, tiết kiệm chi phí. Các phương án còn lại là mặt hạn chế của cơ chế thị trường.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 22, "question": "Nhận định nào dưới đây nói về nhược điểm của cơ chế thị trường.", "options": ["Khai thác tối đa mọi nguồn", "Làm cho môi trường bị suy thoái.", "Thúc đẩy phát triển kinh tế.", "Kích thích đổi mới công nghệ."], "answer": 1, "explanation": "Chạy theo lợi nhuận tối đa có thể khiến doanh nghiệp khai thác bừa bãi, xả thải gây suy thoái môi trường — đây là một nhược điểm của cơ chế thị trường.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 23, "question": "Trong sản xuất và kinh doanh hàng hóa, mặt tích cực của cơ chế thị trường thể hiện ở việc, các chủ thể kinh tế vì nhằm giành nhiều lợi nhuận về mình đã không ngừng", "options": ["chạy theo lợi nhuận làm hàng giả", "nâng cao năng suất lao động", "triệt tiêu động lực sản xuất kinh doanh.", "lạm dụng chất cấm."], "answer": 1, "explanation": "Nâng cao năng suất lao động giúp giảm giá thành, tăng sức cạnh tranh và lợi nhuận — đây là tác động tích cực của cơ chế thị trường.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 24, "question": "Một trong những tác động tích cực của cơ chế thị trường là", "options": ["tận diệt nguồn tài nguyên.", "chi đều mọi nguồn lợi nhuận.", "kích thích sản xuất phát triển.", "phân bổ mọi nguồn thu nhập."], "answer": 2, "explanation": "Cơ chế thị trường kích thích các chủ thể năng động, sáng tạo, cải tiến kỹ thuật và thúc đẩy sản xuất phát triển.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 25, "question": "Theo quy định của Luật ngân sách, Ngân sách nhà nước không gồm các khoản thu nào?", "options": ["Thu từ dầu thô.", "Thu nội địa.", "Thu từ đầu tư phát triển.", "Thu viện trợ."], "answer": 2, "explanation": "Theo Luật Ngân sách nhà nước, các khoản thu gồm thu nội địa, thu từ dầu thô, thu từ hoạt động xuất nhập khẩu và thu viện trợ; còn đầu tư phát triển là một khoản chi ngân sách.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 26, "question": "Ngân sách nhà nước do cơ quan nào quyết định để đảm bảo thực hiện các chức năng, nhiệm vụ của nhà nước?", "options": ["cơ quan nhà nước có thẩm quyền.", "Chủ tịch nước.", "cơ quan địa phương.", "Chính phủ."], "answer": 0, "explanation": "Ngân sách nhà nước do cơ quan nhà nước có thẩm quyền (như Quốc hội, Hội đồng nhân dân các cấp) quyết định dự toán và phê chuẩn.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 27, "question": "Theo quy định của Luật ngân sách thì ngân sách địa phương là các khoản thu và các khoản chi ngân sách nhà nước thuộc nhiệm vụ chi của cấp.", "options": ["tư nhân.", "trung ương.", "nhà nước.", "địa phương."], "answer": 3, "explanation": "Ngân sách địa phương là các khoản thu và khoản chi ngân sách nhà nước thuộc nhiệm vụ chi của cấp địa phương (tỉnh, huyện, xã).", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 28, "question": "Toàn bộ các khoản thu, chi của Nhà nước được dự toán và thực hiện trong một khoảng thời gian nhất định do cơ quan nhà nước có thẩm quyền quyết định để bảo đảm thực hiện các chức năng, nhiệm vụ của Nhà nước được gọi là", "options": ["kho bạc nhà nước.", "tiền tệ nhà nước.", "ngân sách nhà nước.", "tài chính nhà nước."], "answer": 2, "explanation": "Đây là định nghĩa chuẩn của Ngân sách nhà nước theo Luật Ngân sách nhà nước.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 29, "question": "Một trong những vai trò của ngân sách nhà nước đó là", "options": ["công cụ để Nhà nước điều tiết thị trường.", "tạo lập quỹ dự trữ quốc gia .", "công cụ để đẩy mạnh xuất khẩu.", "tạo lập quỹ phòng chống thiên tai"], "answer": 0, "explanation": "Ngân sách nhà nước là công cụ tài chính quan trọng giúp Nhà nước điều tiết thị trường, bình ổn giá cả và kiềm chế lạm phát.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 30, "question": "Một trong những vai trò cơ bản của ngân sách nhà nước là góp phần", "options": ["hoàn trả trực tiếp cho người dân.", "phân chia mọi nguồn thu nhập.", "duy trì hoạt động bộ máy nhà nước.", "chia đều sản phẩm thặng dư."], "answer": 2, "explanation": "Ngân sách nhà nước cung cấp nguồn tài chính để duy trì hoạt động của bộ máy quản lý nhà nước, quốc phòng, an ninh và các dịch vụ công.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 31, "question": "Một trong những đặc điểm của ngân sách nhà nước là ngân sách nhà nước", "options": ["có rất nhiều tiền bạc.", "ai cũng có quyền lấy.", "có tính pháp lý cao.", "phân chia cho mọi người."], "answer": 2, "explanation": "Ngân sách nhà nước được lập, thông qua, thực hiện và quyết toán theo đúng quy định của pháp luật (Luật Ngân sách nhà nước) nên mang tính pháp lý cao.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 32, "question": "Theo quy định của Luật ngân sách, hoạt động thu, chi của ngân sách nhà nước được thực hiện theo nguyên tắc", "options": ["thu nhưng không chi.", "không hoàn trả trực tiếp.", "chi nhưng không thu.", "hoàn trả trực tiếp."], "answer": 1, "explanation": "Ngân sách nhà nước hoạt động theo nguyên tắc không hoàn trả trực tiếp: người nộp thuế không nhận lại trực tiếp khoản tiền tương ứng cho riêng mình mà hưởng lợi gián tiếp qua các dịch vụ công.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 33, "question": "Những khoản thuộc tổng chi ngân sách là:", "options": ["chi đầu tư phát triển, dự phòng ngân sách nhà nước, chi thường xuyên.", "chi đầu tư phát triển, thuế, chi thường xuyên.", "chi đầu tư phát triển, thuế, chi viện trợ.", "chi đầu tư phát triển, thu viện trợ, chi thường xuyên."], "answer": 0, "explanation": "Tổng chi ngân sách nhà nước bao gồm chi đầu tư phát triển, chi thường xuyên, chi trả nợ lãi, chi viện trợ, chi bổ sung quỹ dự trữ tài chính và dự phòng ngân sách.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 34, "question": "Thuế là một khoản nộp ngân sách nhà nước có tính chất gì?", "options": ["Tự nguyện.", "Bắt buộc.", "Cưỡng chế.", "Không bắt buộc."], "answer": 1, "explanation": "Thuế là khoản nộp ngân sách nhà nước mang tính bắt buộc đối với các tổ chức, cá nhân theo quy định của pháp luật.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 35, "question": "Những người có thu nhập cao trong doanh nghiệp phải trích một khoản tiền từ phần thu nhập để nộp vào ngân sách nhà nước theo loại thuế gì?", "options": ["Thuế thu nhập cá nhân.", "Thuế giá trị gia tăng.", "Thuế tiêu thụ đặc biệt.", "Thuế nhập khẩu."], "answer": 0, "explanation": "Thuế thu nhập cá nhân là thuế trực thu đánh vào thu nhập của người lao động có mức thu nhập chịu thuế theo quy định.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 36, "question": "Loại thuế nhằm điều tiết việc sản xuất và tiêu dùng xã hội cũng như nhập khẩu hàng hoá được gọi là gì?", "options": ["Thuế giá trị gia tăng.", "Thuế thu nhập cá nhân.", "Thuế nhập khẩu.", "Thuế tiêu thụ đặc biệt."], "answer": 2, "explanation": "Thuế nhập khẩu đánh vào hàng hóa nhập khẩu qua biên giới nhằm điều tiết hoạt động xuất nhập khẩu, bảo hộ sản xuất trong nước và điều tiết tiêu dùng.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 37, "question": "Doanh nghiệp sản xuất ô tô A bán xe ô tô, trong quá trình vận hành, từ máy khói bụi từ xe ô tô gây ô nhiễm môi trường, vậy doanh nghiệp A phải đóng loại thuế gì?", "options": ["Thuế giá trị gia tăng.", "Thuế nhập khẩu.", "Thuế tiêu thụ đặc biệt.", "Thuế bảo vệ môi trường."], "answer": 3, "explanation": "Thuế bảo vệ môi trường là loại thuế gián thu đánh vào sản phẩm, hàng hóa khi sử dụng gây tác động xấu đến môi trường.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 38, "question": "Loại thuế nào sau đây không thuộc thuế trực thu?", "options": ["Thuế sử dụng đất nông nghiệp.", "Thuế sử dụng đất phi nông nghiệp.", "Thuế xuất khẩu, nhập khẩu.", "Thuế thu nhập doanh nghiệp."], "answer": 2, "explanation": "Thuế xuất khẩu, nhập khẩu là thuế gián thu (cộng vào giá hàng hóa); các loại thuế sử dụng đất và thuế thu nhập doanh nghiệp là thuế trực thu.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 39, "question": "Loại thuế điều tiết trực tiếp vào thu nhập hoặc tài sản của người nộp thuế gọi là gì?", "options": ["Thuế trực thu.", "Thuế tiêu thụ đặc biệt.", "Thuế giá trị gia tăng.", "Thuế gián thu."], "answer": 0, "explanation": "Thuế trực thu là loại thuế điều tiết trực tiếp vào thu nhập hoặc tài sản của người nộp thuế (người nộp thuế đồng thời là người chịu thuế).", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 40, "question": "Loại thuế được cộng vào giá bán hàng hóa, dịch vụ và do người tiêu dùng trả khi sử dụng sản phẩm đó được gọi là gì?", "options": ["Thuế bảo vệ môi trường.", "Thuế thu nhập doanh nghiệp.", "Thuế thu nhập cá nhân.", "Thuế giá trị gia tăng."], "answer": 3, "explanation": "Thuế giá trị gia tăng (VAT) là thuế gián thu tính trên giá trị tăng thêm của hàng hóa, dịch vụ, được cộng vào giá bán và do người tiêu dùng cuối cùng chi trả.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 41, "question": "Thuế là nguồn thu chính của", "options": ["các doanh nghiệp.", "các hộ kinh doanh.", "ngân sách gia đình.", "ngân sách nhà nước."], "answer": 3, "explanation": "Thuế là nguồn thu chủ yếu, ổn định nhất của ngân sách nhà nước.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 42, "question": "Một trong những vai trò của thuế biểu hiện ở việc, nhà nước sử dụng thuế là một trong những công cụ để", "options": ["điều tiết sản xuất.", "thu hồi vốn đầu tư.", "triệt tiêu sản xuất.", "phân bổ vốn đầu tư."], "answer": 0, "explanation": "Nhà nước sử dụng chính sách thuế (tăng, giảm, miễn thuế) để khuyến khích hoặc hạn chế ngành nghề, qua đó điều tiết sản xuất và thị trường.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 43, "question": "Một trong những vai trò của thuế biểu hiện ở việc, nhà nước sử dụng thuế là một trong những công cụ để", "options": ["đầu cơ tích trữ.", "gia tăng thất nghiệp.", "kiềm chế tăng trưởng.", "điều tiết thu nhập."], "answer": 3, "explanation": "Thông qua thuế thu nhập cá nhân hay thuế tiêu thụ đặc biệt, Nhà nước điều tiết thu nhập giữa các tầng lớp dân cư.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 44, "question": "Một trong những vai trò của thuế biểu hiện ở việc, nhà nước sử dụng thuế là một trong những công cụ để thực hiện", "options": ["đầu cơ tích trữ.", "công bằng xã hội.", "gia tăng lạm phát.", "thủ đoạn phi pháp."], "answer": 1, "explanation": "Thuế giúp điều tiết thu nhập từ người giàu sang người có thu nhập thấp thông qua các chính sách an sinh xã hội, góp phần thực hiện công bằng xã hội.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 45, "question": "Thuế trực thu là gì?", "options": ["Thuế điều tiết trực tiếp vào giá cả của hàng hoá trên thị trường.", "Thuế gián tiếp thông qua giá cả hàng hoá, dịch vụ.", "Thuế điều tiết trực tiếp vào thu nhập hoặc tài sản của người nộp thuế.", "Thuế tính trên giá trị của hàng hoá trên thị trường."], "answer": 2, "explanation": "Thuế trực thu là loại thuế điều tiết trực tiếp vào thu nhập hoặc tài sản của người nộp thuế.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 46, "question": "Thuế gián thu là gì?", "options": ["Thuế đánh vào thu nhập chịu thuế của doanh nghiệp.", "Thuế điều tiết gián tiếp thông qua giá cả hàng hoá, dịch vụ.", "Thuế thu được từ người có thu nhập cao.", "Thuế thu được từ khoản tiền mà người mua phải trả cho người bán."], "answer": 1, "explanation": "Thuế gián thu là loại thuế điều tiết gián tiếp thông qua giá cả hàng hóa, dịch vụ (người sản xuất/kinh doanh nộp hộ, người tiêu dùng chịu thuế).", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 47, "question": "Doanh nghiệp do một cá nhân làm chủ và tự chịu trách nhiệm bằng toàn bộ tài sản của mình về mọi hoạt động của doanh nghiệp là nội dung của khái niệm doanh nghiệp nào dưới đây?", "options": ["Liên minh hợp tác xã.", "Công ty cổ phần.", "Công ty hợp danh.", "Doanh nghiệp tư nhân."], "answer": 3, "explanation": "Theo Luật Doanh nghiệp, doanh nghiệp tư nhân do một cá nhân làm chủ và tự chịu trách nhiệm vô hạn bằng toàn bộ tài sản của mình.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 48, "question": "Mô hình kinh tế nào dưới đây dựa trên hình thức đồng sở hữu, do ít nhất 7 thành viên tự nguyện thành lập và hợp tác tương trợ lẫn nhau trong hoạt động sản xuất, kinh doanh?", "options": ["Hộ gia đình.", "Hộ kinh doanh.", "Hợp tác xã.", "Công ty hợp danh"], "answer": 2, "explanation": "Hợp tác xã là tổ chức kinh tế tập thể, đồng sở hữu, có tư cách pháp nhân, do ít nhất 7 thành viên tự nguyện thành lập và hợp tác tương trợ.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 49, "question": "Chủ thể mở hình hộ sản xuất kinh doanh là công dân Việt Nam, do một cá nhân hoặc một", "options": ["pháp nhân.", "tổng công ty.", "tập đoàn.", "nhóm người."], "answer": 3, "explanation": "Hộ kinh doanh do một cá nhân hoặc một nhóm người gồm các cá nhân là công dân Việt Nam (hoặc một hộ gia đình) làm chủ và đăng ký thành lập.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 50, "question": "Quá trình con người sử dụng sức lao động, vốn, kỹ thuật, tài nguyên thiên nhiên để tạo ra hàng hóa, dịch vụ cung cấp cho thị trường và thu được lợi nhuận được gọi là hoạt động", "options": ["lao động nghệ thuật.", "sản xuất kinh doanh.", "thực nghiệm khoa học.", "chính trị – xã hội."], "answer": 1, "explanation": "Hoạt động sản xuất kinh doanh là quá trình kết hợp các yếu tố đầu vào (sức lao động, vốn, kỹ thuật, tài nguyên) để tạo ra hàng hóa, dịch vụ cung cấp cho thị trường nhằm thu lợi nhuận.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 51, "question": "Loại hình doanh nghiệp có từ 2 đến 50 thành viên là loại hình doanh nghiệp nào dưới đây?", "options": ["Doanh nghiệp tư nhân.", "Công ty cổ phần.", "Công ty trách nhiệm hữu hạn một thành viên.", "Công ty trách nhiệm hữu hạn hai thành viên trở lên."], "answer": 3, "explanation": "Công ty TNHH hai thành viên trở lên là doanh nghiệp có từ 02 đến 50 thành viên là tổ chức, cá nhân.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 52, "question": "Có thể nhận biết sự chênh lệch giữa chi phí sử dụng tiền mặt và mua tín dụng bằng cách nào?", "options": ["Tính lãi suất cho vay.", "Mua tín dụng bằng số tiền tương ứng.", "Không có sự chênh lệch đáng kể.", "Tính lãi suất cho vay và khoản vay."], "answer": 3, "explanation": "Tính toán lãi suất cho vay và tổng giá trị khoản vay phải trả giúp nhận biết rõ phần chi phí chênh lệch so với thanh toán bằng tiền mặt.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 53, "question": "Tín dụng là khái niệm thể hiện quan hệ kinh tế giữa chủ thể sở hữu (người cho vay) và chủ thể sử dụng nguồn vốn nhàn rỗi (người vay), theo nguyên tắc hoàn trả có kỳ hạn", "options": ["đủ số vốn ban đầu.", "nguyên phần lãi phải trả.", "nguyên phần gốc ban đầu.", "cả vốn gốc và lãi."], "answer": 3, "explanation": "Đặc điểm cơ bản của tín dụng là sự chuyển nhượng tạm thời quyền sử dụng vốn và hoàn trả có kỳ hạn cả vốn gốc lẫn tiền lãi.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 54, "question": "Cho vay tín chấp dựa vào đặc điểm nào của người vay?", "options": ["Là công chức, viên chức nhà nước.", "Uy tín của người vay và có tài sản đảm bảo.", "Uy tín của người vay và không cần tài sản đảm bảo.", "Có tài sản đảm bảo."], "answer": 2, "explanation": "Cho vay tín chấp dựa hoàn toàn vào uy tín, thu nhập và khả năng trả nợ của người vay mà không cần tài sản đảm bảo.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 55, "question": "Hình thức tín dụng nào trong đó người cho vay là các tổ chức tín dụng và người vay là người tiêu dùng nhằm tạo điều kiện để thỏa mãn các nhu cầu về mua sắm hàng hóa", "options": ["tiêu dùng.", "tư nhân.", "nhà nước.", "thương mại."], "answer": 0, "explanation": "Tín dụng tiêu dùng là hình thức tín dụng giữa tổ chức tín dụng với cá nhân/người tiêu dùng để phục vụ nhu cầu mua sắm, sinh hoạt.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 56, "question": "Quan hệ tín dụng bằng tiền giữa một bên là ngân hàng với một bên là các chủ thể kinh tế dựa trên nguyên tắc thỏa thuận và có hoàn trả được gọi là dịch vụ tín dụng", "options": ["doanh nghiệp.", "cá nhân.", "ngân hàng.", "tiêu dùng."], "answer": 2, "explanation": "Tín dụng ngân hàng là quan hệ tín dụng bằng tiền giữa ngân hàng với các chủ thể kinh tế khác trên nguyên tắc thỏa thuận và có hoàn trả.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 57, "question": "Hình thức tín dụng trong đó người cho vay dựa vào uy tín của người vay, không cần tài sản bảo đảm là hình thức tín dụng nào dưới đây?", "options": ["Cho vay thế chấp.", "Cho vay tín chấp.", "Tín dụng đen.", "Cho vay trả góp."], "answer": 1, "explanation": "Cho vay tín chấp dựa vào uy tín cá nhân của người vay, không yêu cầu tài sản thế chấp hay bảo đảm.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 58, "question": "Người mua tham gia mua trái phiếu chính phủ để được hưởng lãi suất vay thuộc dịch vụ tín dụng nào?", "options": ["Tín dụng tiêu dùng.", "Tín dụng thương mại.", "Tín dụng ngân hàng.", "Tín dụng nhà nước."], "answer": 3, "explanation": "Phát hành trái phiếu chính phủ, công trái để huy động vốn là hình thức của tín dụng nhà nước.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 59, "question": "Bản kế hoạch thu chi giúp quản lí tiền bạc của cá nhân bao gồm các quyết định về hoạt động tài chính như thu nhập, chi tiêu, tiết kiệm, đầu tư,... để thực hiện những mục tiêu tài chính của cá nhân được gọi là", "options": ["Kế hoạch tài chính gia đình.", "Kế hoạch tài chính doanh nghiệp.", "Kế hoạch phân bổ ngân sách.", "Kế hoạch tài chính cá nhân."], "answer": 3, "explanation": "Đây là khái niệm của Kế hoạch tài chính cá nhân.", "section": "bt3", "section_label": "Bài tập 3", "type": "mcq"}, {"num": 64, "type": "true_false", "passage": "Ngân sách nhà nước là một kế hoạch tài chính cần được Quốc hội biểu quyết thông qua trước khi thi hành. Ngân sách nhà nước còn là kế hoạch tài chính của toàn thể quốc gia được trao cho Chính phủ tổ chức thực hiện, được Quốc hội thông qua và giám sát trực tiếp. Ngân sách nhà nước được xem là nguồn tài chính lớn của quốc gia, là một quỹ tiền tệ tập trung của Nhà nước, phù hợp cho các hoạt động chi đầu tư phát triển xây dựng cơ sở hạ tầng, đảm bảo vì lợi ích chung của toàn xã hội như: trợ cấp cho nhân dân các vùng bị thiên tai, dịch bệnh, tài trợ cho các doanh nghiệp trong nước bằng biện pháp trợ giá nhằm phục hồi một số ngành sản xuất quan trọng nào đó của đất nước. Bên cạnh đó, ngân sách nhà nước cũng phản ánh mối tương quan giữa quyền lập pháp và quyền hành pháp trong quá trình xây dựng và thực hiện ngân sách.", "subquestions": [{"label": "a", "text": "Việc triển khai thu và chi ngân sách nhà nước do chính phủ chịu trách nhiệm thực hiện.", "answer": true, "explanation": "Đúng. Theo đoạn thông tin, ngân sách nhà nước được trao cho Chính phủ tổ chức thực hiện."}, {"label": "b", "text": "Vai trò của ngân sách nhà nước được thực hiện thông qua chi phát triển doanh nghiệp tư nhân.", "answer": false, "explanation": "Sai. Đoạn thông tin nêu ngân sách nhà nước chi vì lợi ích chung của toàn xã hội và trợ giá phục hồi một số ngành sản xuất quan trọng, không phải chi để phát triển riêng doanh nghiệp tư nhân."}, {"label": "c", "text": "Quốc hội là chủ thể có thẩm quyền quyết định các vấn đề liên quan đến thu và chi ngân sách.", "answer": true, "explanation": "Đúng. Ngân sách nhà nước cần được Quốc hội biểu quyết thông qua trước khi thi hành và giám sát trực tiếp."}, {"label": "d", "text": "Ngân sách nhà nước là bản dự trù thu chi tài chính của Nhà nước trong một khoảng thời gian nhất định.", "answer": true, "explanation": "Đúng. Đây là bản chất và kế hoạch tài chính của Nhà nước theo quy định."}], "section": "bt3", "section_label": "Bài tập 3"}];
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let currentFilter = "all";
+    let userAnswers = {}; // key -> number (for mcq) or {0: bool, ...} (for true_false)
+    let isSubmitted = false;
+    let showAllAnswers = false;
+
+    const quizListEl = document.getElementById("quizList");
+    const resultBanner = document.getElementById("resultBanner");
+    const scoreBig = document.getElementById("scoreBig");
+    const scoreDetail = document.getElementById("scoreDetail");
+    const toggleAnswersBtn = document.getElementById("toggleAnswersBtn");
+
+    function getKey(q) {
+      return `${q.section}_${q.num}`;
+    }
+
+    function getFiltered() {
+      if (currentFilter === "all") return ALL_QUESTIONS;
+      return ALL_QUESTIONS.filter(q => q.section === currentFilter);
+    }
+
+    function render() {
+      const list = getFiltered();
+      quizListEl.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const key = getKey(q);
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `<span class="q-badge">${q.section_label} • Câu ${q.num}</span><span>#${idx + 1} / ${list.length}</span>`;
+        card.appendChild(meta);
+
+        if (q.passage) {
+          const pas = document.createElement("div");
+          pas.className = "q-passage";
+          pas.textContent = q.passage;
+          card.appendChild(pas);
+        }
+
+        if (q.type === "true_false") {
+          const qText = document.createElement("div");
+          qText.className = "q-text";
+          qText.textContent = "Đọc thông tin trên và chọn Đúng hoặc Sai cho mỗi ý sau:";
+          card.appendChild(qText);
+
+          const ansObj = userAnswers[key] || {};
+          q.subquestions.forEach((sub, sIdx) => {
+            const item = document.createElement("div");
+            item.className = "tf-item";
+
+            const userVal = ansObj[sIdx];
+            if (isSubmitted || showAllAnswers) {
+              if (userVal !== undefined) {
+                item.classList.add(userVal === sub.answer ? "correct" : "wrong");
+              } else if (showAllAnswers) {
+                item.classList.add("correct");
+              }
+            }
+
+            const t = document.createElement("div");
+            t.className = "tf-text";
+            t.innerHTML = `<strong>${sub.label})</strong> ${sub.text}`;
+            item.appendChild(t);
+
+            const btns = document.createElement("div");
+            btns.className = "tf-btns";
+
+            [true, false].forEach(val => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "tf-btn" + (userVal === val ? " active" : "");
+              btn.textContent = val ? "Đúng" : "Sai";
+              btn.disabled = isSubmitted;
+              btn.addEventListener("click", () => {
+                if (isSubmitted) return;
+                if (!userAnswers[key]) userAnswers[key] = {};
+                userAnswers[key][sIdx] = val;
+                render();
+              });
+              btns.appendChild(btn);
+            });
+            item.appendChild(btns);
+
+            const exp = document.createElement("div");
+            exp.className = "tf-exp" + ((isSubmitted || showAllAnswers) ? " show" : "");
+            exp.innerHTML = `<strong>Đáp án: ${sub.answer ? "Đúng" : "Sai"}.</strong> ${sub.explanation || ""}`;
+            item.appendChild(exp);
+
+            card.appendChild(item);
+          });
+        } else {
+          const qText = document.createElement("div");
+          qText.className = "q-text";
+          qText.textContent = q.question;
+          card.appendChild(qText);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+          const chosen = userAnswers[key];
+
+          q.options.forEach((opt, oIdx) => {
+            const lbl = document.createElement("label");
+            lbl.className = "opt-label";
+
+            if (chosen === oIdx) lbl.classList.add("selected");
+            if (isSubmitted || showAllAnswers) {
+              if (oIdx === q.answer) {
+                lbl.classList.add("correct");
+              } else if (chosen === oIdx && chosen !== q.answer) {
+                lbl.classList.add("wrong");
+              }
+            }
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `q_${key}`;
+            radio.checked = chosen === oIdx;
+            radio.disabled = isSubmitted;
+            radio.addEventListener("change", () => {
+              if (isSubmitted) return;
+              userAnswers[key] = oIdx;
+              render();
+            });
+
+            const span = document.createElement("span");
+            span.innerHTML = `<strong>${LETTERS[oIdx]}.</strong> ${opt}`;
+
+            lbl.appendChild(radio);
+            lbl.appendChild(span);
+            optsDiv.appendChild(lbl);
+          });
+          card.appendChild(optsDiv);
+
+          if (q.explanation) {
+            const exp = document.createElement("div");
+            exp.className = "explanation" + ((isSubmitted || showAllAnswers) ? " show" : "");
+            exp.innerHTML = `<strong>Đáp án đúng: ${LETTERS[q.answer]}.</strong> ${q.explanation}`;
+            card.appendChild(exp);
+          }
+        }
+
+        quizListEl.appendChild(card);
+      });
+    }
+
+    function gradeQuiz() {
+      const list = getFiltered();
+      let earned = 0;
+      let fullCorrect = 0;
+
+      list.forEach(q => {
+        const key = getKey(q);
+        if (q.type === "true_false") {
+          const ansObj = userAnswers[key] || {};
+          let rightSub = 0;
+          q.subquestions.forEach((sub, sIdx) => {
+            if (ansObj[sIdx] === sub.answer) rightSub++;
+          });
+          if (rightSub === 4) {
+            earned += 1;
+            fullCorrect++;
+          } else if (rightSub === 3) {
+            earned += 0.5;
+          } else if (rightSub === 2) {
+            earned += 0.25;
+          } else if (rightSub === 1) {
+            earned += 0.1;
+          }
+        } else {
+          if (userAnswers[key] === q.answer) {
+            earned += 1;
+            fullCorrect++;
+          }
+        }
+      });
+
+      const score10 = list.length > 0 ? (earned / list.length) * 10 : 0;
+      scoreBig.textContent = `${score10.toFixed(2)} / 10 điểm`;
+      scoreDetail.textContent = `Đúng hoàn toàn ${fullCorrect} / ${list.length} câu (tổng điểm quy đổi: ${earned.toFixed(2)}/${list.length}).`;
+      resultBanner.classList.add("show");
+      isSubmitted = true;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        resultBanner.classList.remove("show");
+        isSubmitted = false;
+        render();
+      });
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", gradeQuiz);
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const list = getFiltered();
+      list.forEach(q => delete userAnswers[getKey(q)]);
+      isSubmitted = false;
+      resultBanner.classList.remove("show");
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    toggleAnswersBtn.addEventListener("click", () => {
+      showAllAnswers = !showAllAnswers;
+      toggleAnswersBtn.textContent = showAllAnswers ? "Ẩn đáp án" : "Hiện đáp án";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
