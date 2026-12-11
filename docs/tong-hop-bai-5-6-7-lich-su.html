@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BÀI 5 + 6 + 7 - Lịch sử (55 câu) | Luyện tập trắc nghiệm</title>
+  <style>
+    :root {
+      --primary: #0f9d58;
+      --primary-dark: #0b8043;
+      --primary-light: #e6f4ea;
+      --danger: #d93025;
+      --danger-light: #fce8e6;
+      --blue: #1a73e8;
+      --blue-light: #e8f0fe;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breadcrumb span.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .exam-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exam-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timer-badge {
+      background: var(--blue-light);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static !important;
+      }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      position: sticky;
+      top: 72px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .score-box {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .score-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .score-value span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stats-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 5px 0;
+      color: var(--muted);
+    }
+
+    .stat-row strong {
+      color: var(--text);
+    }
+
+    .palette-header {
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 14px 0 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .q-btn {
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .q-btn.answered {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .q-btn.correct {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .q-btn.wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-retry {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-retry:hover {
+      background: #b3261e;
+    }
+
+    .btn-shuffle {
+      background: #f1f3f4;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-shuffle:hover {
+      background: #e8eaed;
+    }
+
+    .filter-bar {
+      display: none;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar.visible {
+      display: flex;
+    }
+
+    .filter-chip {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .filter-chip.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      transition: border-color 0.2s;
+    }
+
+    .q-card.card-correct {
+      border-color: var(--primary);
+    }
+
+    .q-card.card-wrong {
+      border-color: var(--danger);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      color: var(--blue);
+    }
+
+    .card-correct .q-num {
+      color: var(--primary);
+    }
+
+    .card-wrong .q-num {
+      color: var(--danger);
+    }
+
+    .lesson-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f3f4;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+
+    .option-item:hover:not(.disabled) {
+      border-color: var(--blue);
+      background: #f8fbff;
+    }
+
+    .option-item.selected {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .option-item.opt-correct {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-item.opt-wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+    }
+
+    .option-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1e293b;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-badge {
+      background: var(--blue);
+    }
+
+    .option-item.opt-correct .option-badge {
+      background: var(--primary);
+    }
+
+    .option-item.opt-wrong .option-badge {
+      background: var(--danger);
+    }
+
+    .option-text {
+      font-size: 14.5px;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .status-tag {
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    .status-tag.tag-correct {
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .status-tag.tag-wrong {
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .modal h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-actions .btn {
+      width: auto;
+      padding: 8px 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="exam-title-bar">
+      <div class="breadcrumb">
+        <span>Trang chủ</span> &rsaquo; <span>Bài tập</span> &rsaquo; <span class="active" id="modeBreadcrumb">Làm bài</span>
+      </div>
+      <div class="exam-title">TỔNG HỢP BÀI 5 + 6 + 7 - LỊCH SỬ (55 CÂU)</div>
+    </div>
+    <div class="timer-badge" id="timerBadge">⏱ 00:00</div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <div class="score-box">
+        <div class="score-value" id="scoreDisplay">-- <span>Điểm</span></div>
+      </div>
+
+      <div class="stats-title">Thống kê</div>
+      <div class="stat-row">
+        <span>Đã chọn đáp án</span>
+        <strong id="statAnswered">0 / 55</strong>
+      </div>
+      <div class="stat-row">
+        <span>Số câu đúng</span>
+        <strong id="statCorrect">-</strong>
+      </div>
+      <div class="stat-row">
+        <span>Số câu sai &amp; bỏ qua</span>
+        <strong id="statWrong">-</strong>
+      </div>
+      <div class="stat-row">
+        <span>Số câu hỏi</span>
+        <strong>55</strong>
+      </div>
+      <div class="stat-row">
+        <span>Điểm số</span>
+        <strong id="statScore">-</strong>
+      </div>
+
+      <div class="palette-header">Tổng số câu hỏi : 55</div>
+      <div class="question-grid" id="questionGrid"></div>
+
+      <div class="action-buttons" id="actionButtons">
+        <button class="btn btn-submit" id="btnSubmit">Nộp bài &amp; Chấm điểm</button>
+        <button class="btn btn-shuffle" id="btnShuffle">Trộn câu hỏi &amp; đáp án</button>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-chip active" data-filter="all">Tất cả (55)</button>
+        <button class="filter-chip" data-filter="correct" id="chipCorrect">Đúng (0)</button>
+        <button class="filter-chip" data-filter="wrong" id="chipWrong">Sai (0)</button>
+      </div>
+    </aside>
+
+    <section class="questions-list" id="questionsList"></section>
+  </main>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h3>Xác nhận nộp bài?</h3>
+      <p id="confirmText">Bạn đã hoàn thành 0/55 câu hỏi. Bạn có chắc chắn muốn nộp bài ngay bây giờ?</p>
+      <div class="modal-actions">
+        <button class="btn btn-shuffle" id="btnCancelSubmit">Làm tiếp</button>
+        <button class="btn btn-submit" id="btnConfirmSubmit">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const POINT_PER_QUESTION = 10 / 55;
+    const POINT_LABEL = (POINT_PER_QUESTION).toFixed(2).replace(".", ",");
+
+    const RAW_QUESTIONS = [
+      // BÀI 5 (Câu 1 - 20)
+      {
+        lesson: "Bài 5",
+        question: "Một trong những cống hiến lớn có giá trị đến nay của cư dân La Mã là",
+        options: [
+          "Đền thờ Pác-tê-nông.",
+          "Bảng chữ cái gồm 26 chữ.",
+          "Đấu trường La Mã.",
+          "Giấy, thuốc súng, la bàn."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 5",
+        question: "Văn hóa Phục hưng đã đề cao vấn đề nào dưới đây?",
+        options: [
+          "Giá trị nhân bản, nhân văn.",
+          "Giá trị nhân bản và tự do.",
+          "Khoa học, nhân văn.",
+          "Độc lập và tự do."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 5",
+        question: "Điều kiện nào đóng vai trò chủ yếu dẫn đến sự ra đời của phong trào Văn hóa Phục hưng?",
+        options: [
+          "Quan hệ sản xuất phong kiến bị phá vỡ.",
+          "Nhiều phát minh kĩ thuật.",
+          "Sự ra đời của giai cấp tư sản.",
+          "Sự lớn mạnh của thành thị trung đại."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 5",
+        question: "Phong trào Văn hóa Phục hưng (thế kỉ XIV - XVII) đã đạt được những thành tựu rực rỡ về mọi mặt, đặc biệt là lĩnh vực nào?",
+        options: [
+          "Chính trị và lịch sử.",
+          "Văn học, nghệ thuật.",
+          "Khoa học tự nhiên.",
+          "Kinh tế và văn hóa."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 5",
+        question: "Thời đại Văn hóa Phục hưng đã chứng kiến sự tiến bộ vượt bậc của lĩnh vực nào?",
+        options: [
+          "Văn học, nghệ thuật.",
+          "Khoa học - kĩ thuật.",
+          "Khoa học xã hội và nhân văn.",
+          "Tư tưởng văn hóa."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 5",
+        question: "Chữ Quốc ngữ của Việt Nam hiện nay có nguồn gốc từ",
+        options: [
+          "Hệ chữ cái Hy Lạp.",
+          "Chữ Phạn của Ấn Độ",
+          "Chữ tượng hình Trung Hoa.",
+          "Hệ chữ cái La Mã."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 5",
+        question: "Trong thời Phục hưng đã xuất hiện rất nhiều nhà văn hoá, khoa học thiên tài được mệnh danh là những người như thế nào?",
+        options: [
+          "Xuất chúng.",
+          "Khổng lồ.",
+          "Thông minh.",
+          "Vĩ đại."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 5",
+        question: "Cơ sở tư tưởng chính thống của giai cấp phong kiến ở châu Âu thời trung đại là giáo lí của đạo nào?",
+        options: [
+          "Đạo Hồi.",
+          "Đạo Phật.",
+          "Đạo Ki-tô.",
+          "Đạo Nho."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 5",
+        question: "“Quê hương” của nền văn minh thời Phục hưng là ở đâu?",
+        options: [
+          "Pháp.",
+          "Hy Lạp.",
+          "Anh.",
+          "I-ta-li-a."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 5",
+        question: "Về văn học, người Hy Lạp cổ đại đã sáng tạo ra những tác phẩm nổi tiếng nào?",
+        options: [
+          "Bộ sử thi Ô-đi-xê.",
+          "Hai bộ sử thi I-li-át và Ô-đi-xê.",
+          "Bộ sử thi I-li-át.",
+          "Nhiều vở kịch của tác giả Ê-sin."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 5",
+        question: "Qua những tác phẩm văn học, nghệ thuật thời Phục hưng, giai cấp tư sản đã nghiêm khắc lên án",
+        options: [
+          "Vua quan phong kiến.",
+          "Trật tự phong kiến.",
+          "Giai cấp tư sản.",
+          "Giai cấp chủ nô."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 5",
+        question: "Văn hóa Phục hưng (thế kỉ XIV - XVII) có nghĩa là khôi phục lại ...",
+        options: [
+          "Văn hóa Hy Lạp - La Mã và sáng tạo nền văn hoá mới của giai cấp tư sản.",
+          "Toàn bộ nền văn hoá cổ đại, sáng tạo nền văn hóa mới của giai cấp tư sản.",
+          "Đặc trưng văn hoá châu Âu, sáng tạo nền văn hóa mới của giai cấp tư sản.",
+          "Nền văn hoá phong kiến và sáng tạo nền văn hóa mới của giai cấp tư sản."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 5",
+        question: "Mục đích chính của giai cấp tư sản khi khởi xướng phong trào Văn hoá Phục hưng là gì?",
+        options: [
+          "Khôi phục những giá trị văn hoá đã bị chế độ phong kiến vùi dập.",
+          "Xây dựng nền văn hóa mới của giai cấp tư sản chống lại quan điểm giáo hội Ki-tô.",
+          "Đề cao giá trị con người, các quyền tự do cá nhân và tri thức khoa học - kĩ thuật.",
+          "Khôi phục tinh hoa văn hoá của Hy Lạp, La Mã cổ đại."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 5",
+        question: "Đâu là nhân vật lịch sử có đóng góp lớn trong lĩnh vực Văn học Hy lạp - La Mã?",
+        options: [
+          "Hi-pó-crat.",
+          "A-rít-xtốt.",
+          "Hê-rô-đốt.",
+          "Hô-me."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 5",
+        question: "Ý nào sau đây không phản ánh đúng ý nghĩa của văn minh thời Phục hưng?",
+        options: [
+          "Đề cao quyền độc lập của các dân tộc.",
+          "Đề cao giá trị nhân bản và tự do cá nhân.",
+          "Xây dựng thế giới quan tiến bộ của giai cấp tư sản.",
+          "Lên án nghiêm khắc Giáo hội Thiên Chúa giáo đương thời."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 5",
+        question: "Vì sao nói chữ viết là cống hiến lớn lao của La Mã cổ đại?",
+        options: [
+          "Có hệ thống chữ cái hoàn chỉnh, cùng với hệ chữ số La Mã.",
+          "Được tất cả các nước trên thế giới sử dụng đến ngày nay.",
+          "Kí hiệu ít, đơn giản, dễ biểu đạt ý nghĩa sự vật, hiện tượng.",
+          "Đơn giản, khoa học, khả năng ghép chữ linh hoạt, dễ phổ biến."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 5",
+        question: "Những tiến bộ trong cách tính lịch của người phương Tây so với phương Đông xuất phát từ đâu?",
+        options: [
+          "Việc tính lịch dựa theo sự chuyển động của Mặt Trời.",
+          "Cách tính lịch dựa theo sự chuyển động của Mặt Trăng.",
+          "Việc đúc rút kinh nghiệm từ thực tiễn sản xuất.",
+          "Sự hiểu biết chính xác về Trái Đất và hệ Mặt Trời."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 5",
+        question: "Người La Mã sớm có hiểu biết chính xác về Trái Đất và hệ Mặt Trời là nhờ vào đâu?",
+        options: [
+          "Vào việc buôn bán giữa các thị quốc.",
+          "Việc họ thường giao thương bằng đường biển.",
+          "Vào việc canh tác nông nghiệp.",
+          "Sự phát triển của khoa học - kĩ thuật."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 5",
+        question: "Chữ Quốc ngữ của Việt Nam hiện nay có nguồn gốc từ đâu?",
+        options: [
+          "Hệ chữ cái La Mã.",
+          "Hệ chữ cái Hy Lạp.",
+          "Chữ Phạn của Ấn Độ.",
+          "Chữ tượng hình Trung Hoa."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 5",
+        question: "Vì sao hiện nay nhân loại tiếp tục duy trì Đại hội thể thao Olympic?",
+        options: [
+          "Để phát triển các môn thể thao điền kinh cơ bản.",
+          "Phát huy nguyên tắc bình đẳng của các dân tộc.",
+          "Để cao giá trị văn hoá và tinh thần của Hy Lạp.",
+          "Để cao tinh thần hoà bình, đoàn kết các dân tộc."
+        ],
+        answer: 3
+      },
+
+      // BÀI 6 (Câu 21 - 40)
+      {
+        lesson: "Bài 6",
+        question: "Nước nào sau đây đi tiên phong trong cuộc Cách mạng công nghiệp lần thứ nhất?",
+        options: [
+          "Đức.",
+          "Anh.",
+          "Mỹ.",
+          "Pháp."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 6",
+        question: "Nhà bác học nào sau đây đã phát minh ra bóng đèn điện?",
+        options: [
+          "Thô-mát Ê-đi-xơn.",
+          "Ghê-nóc Xi-môn Ôm.",
+          "K. Len-xơ.",
+          "Mai-cơn Pha-ra-đây."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 6",
+        question: "Ai là người đã chế tạo ra đầu máy xe lửa?",
+        options: [
+          "Giêm Oát.",
+          "Xti-phen-xơn.",
+          "Giôn Bác-bơ.",
+          "Bin-ghết."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 6",
+        question: "Giêm Oát là người đã phát minh ra cái gì?",
+        options: [
+          "Máy dệt.",
+          "Đầu máy xe lửa.",
+          "Máy hơi nước.",
+          "Con thoi bay."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 6",
+        question: "Phát minh tiêu biểu của cuộc Cách mạng công nghiệp lần thứ hai là gì?",
+        options: [
+          "Xe lửa.",
+          "Xe hơi.",
+          "Động cơ chạy bằng xăng dầu.",
+          "Điện và động cơ điện."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 6",
+        question: "Một trong những phát minh quan trọng trong lĩnh vực thông tin liên lạc vào giữa thế kỉ XIX là gì?",
+        options: [
+          "Máy fax.",
+          "Điện thoại di động.",
+          "Máy điện tín.",
+          "Điện thoại cố định."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 6",
+        question: "Năm 1903, phát minh nào ra đời có ý nghĩa quan trọng trong lĩnh vực giao thông vận tải?",
+        options: [
+          "Tàu thuỷ.",
+          "Tàu hoả.",
+          "Máy bay.",
+          "Ô tô."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 6",
+        question: "Nguồn năng lượng nào được phát hiện trong cuộc Cách mạng công nghiệp lần thứ hai, được mệnh danh là “nguồn năng lượng của người nghèo”?",
+        options: [
+          "Mặt Trời.",
+          "Dầu hoả.",
+          "Điện.",
+          "Nước."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 6",
+        question: "Trong giai đoạn cuối thế kỉ XIX - đầu thế kỉ XX, nhiều nguồn năng lượng được phát hiện và đưa vào sử dụng, ngoại trừ nguồn năng lượng nào?",
+        options: [
+          "Than đá.",
+          "Hạt nhân.",
+          "Điện.",
+          "Dầu mỏ."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 6",
+        question: "Việc sử dụng động cơ đốt trong đã tạo ra khả năng phát triển ngành nào?",
+        options: [
+          "Chế tạo máy bay.",
+          "Khai thác mỏ.",
+          "Chế tạo ô tô.",
+          "Giao thông vận tải."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 6",
+        question: "Phát minh quan trọng nhất của cuộc Cách mạng công nghiệp lần thứ nhất là gì?",
+        options: [
+          "Đầu máy xe lửa.",
+          "Bóng đèn điện.",
+          "Máy dệt Gien-ny.",
+          "Máy hơi nước."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 6",
+        question: "Nguồn năng lượng bắt đầu được sử dụng từ cuộc Cách mạng công nghiệp lần thứ hai là gì?",
+        options: [
+          "Dầu mỏ.",
+          "Điện.",
+          "Than đá.",
+          "Thuỷ điện."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 6",
+        question: "Những thành tựu cơ bản của cuộc Cách mạng công nghiệp lần thứ hai là gì?",
+        options: [
+          "Máy hơi nước, điện thoại, điện, ô tô.",
+          "Điện, điện thoại, ô tô, máy bay.",
+          "Ô tô, máy bay, máy tính, Internet.",
+          "Điện thoại, điện, ô tô, tàu hoả."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 6",
+        question: "Cuộc cách mạng công nghiệp lần thứ nhất trên thế giới được bắt đầu trong lĩnh vực nào dưới đây?",
+        options: [
+          "Luyện thép.",
+          "Ngành dệt.",
+          "Công nghiệp luyện kim.",
+          "Giao thông vận tải."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 6",
+        question: "Một trong những ý nghĩa tích cực của việc Giêm Oát phát minh ra máy hơi nước (1784) là gì?",
+        options: [
+          "Quá trình lao động ngày càng được xã hội hoá cao.",
+          "Khởi đầu quá trình công nghiệp hoá ở nước Anh.",
+          "Phát minh mở đầu cho cuộc cách mạng công nghiệp.",
+          "Điều kiện lao động của công nhân được cải thiện."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 6",
+        question: "Nội dung nào dưới đây không phải ý nghĩa việc phát minh ra máy hơi nước của Giêm Oát (1784)?",
+        options: [
+          "Lao động chân tay dần được thay thế bằng máy móc.",
+          "Khởi đầu quá trình công nghiệp hoá ở nước Anh.",
+          "Làm giảm sức lao động cơ bắp của con người.",
+          "Quá trình lao động ngày càng được xã hội hoá cao."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 6",
+        question: "Điểm khác biệt giữa phát minh máy hơi nước của Giêm Oát (1784) so với những phát minh, sáng chế trong ngành dệt và kéo sợi thế kỉ XVIII - XIX là gì?",
+        options: [
+          "Làm tăng năng suất lao động.",
+          "Được áp dụng trong sản xuất.",
+          "Giảm sức lao động cơ bắp của con người.",
+          "Hoạt động không phụ thuộc điều kiện tự nhiên."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 6",
+        question: "Điều kiện cần và đủ để nước Anh tiến hành cuộc cách mạng Công nghiệp là gì?",
+        options: [
+          "Vốn tư bản, nhân công, thuộc địa.",
+          "Sự phát triển kĩ thuật, nhân công.",
+          "nhân công, sự phát triển kĩ thuật, thuộc địa.",
+          "Vốn, nhân công, sự phát triển kĩ thuật."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 6",
+        question: "Một trong những hệ quả xã hội của cuộc Cách mạng công nghiệp lần thứ nhất là gì?",
+        options: [
+          "Quá trình lao động ngày càng được xã hội hoá cao.",
+          "Nhiều thành thị đông dân xuất hiện.",
+          "Hình thành hai giai cấp tư sản và vô sản.",
+          "Đời sống giai cấp công nhân ngày càng cơ cực."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 6",
+        question: "Một trong những ý nghĩa của các cuộc cách mạng công nghiệp thời kì cận đại là gì?",
+        options: [
+          "Sản lượng công nghiệp tăng lên nhanh chóng.",
+          "Hình thành lối sống, tác phong công nghiệp.",
+          "Hình thành hai giai cấp tư sản và vô sản.",
+          "Thúc đẩy giao lưu, kết nối văn hoá toàn cầu."
+        ],
+        answer: 0
+      },
+
+      // BÀI 7 (Câu 41 - 55)
+      {
+        lesson: "Bài 7",
+        question: "Cách mạng công nghiệp thời kỳ cận đại không có những tác động nào sau đây?",
+        options: [
+          "Thúc đẩy toàn cầu hoá, tự động hoá, thương mại điện tử, tự do thông tin.",
+          "Gây ô nhiễm môi trường, bóc lột phụ nữ, trẻ em, xâm chiếm thuộc địa.",
+          "Hình thành và phát triển các trung tâm công nghiệp, thành thị.",
+          "Thúc đẩy sự phát triển kinh tế, nâng cao năng suất lao động."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 7",
+        question: "Cuộc cách mạng công nghiệp lần thứ ba diễn ra vào thời gian nào",
+        options: [
+          "Cuối thế kỷ XX",
+          "Nửa sau thế kỷ XX",
+          "Nửa đầu thế kỷ XX",
+          "Đầu thế kỷ XXI"
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 7",
+        question: "Cuộc cách mạng công nghiệp lần thứ tư bắt đầu",
+        options: [
+          "Từ khi Chiến tranh lạnh kết thúc (1991).",
+          "Từ sau Chiến tranh thế giới thứ hai (1945).",
+          "Từ sau cuộc khủng hoảng năng lượng thế giới (1973).",
+          "Từ đầu thế kỉ XXI."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Khoa học trở thành lực lượng sản xuất trực tiếp là đặc điểm của cuộc Cách mạng công nghiệp lần thứ mấy?",
+        options: [
+          "Lần thứ hai.",
+          "Lần thứ tư.",
+          "Lần thứ nhất.",
+          "Lần thứ ba."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Cách mạng công nghiệp lần thứ ba khởi đầu từ nước nào",
+        options: [
+          "Pháp",
+          "Đức",
+          "Anh",
+          "Mỹ"
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Máy tính nào được coi là cha đẻ của máy tính hiện đại.",
+        options: [
+          "Eniac",
+          "Lenovo",
+          "Sam Sung",
+          "Apple."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 7",
+        question: "Ý nào sau đây là bối cảnh lịch sử tác động đến cuộc Cách mạng công nghiệp lần thứ ba?",
+        options: [
+          "Chiến tranh thế giới thứ hai đặt ra nhu cầu phát minh các loại vũ khí mới.",
+          "Chủ nghĩa tư bản chuyển từ tự do cạnh tranh sang chủ nghĩa độc quyền.",
+          "Toàn cầu hóa diễn ra mạnh mẽ, đem lại những cơ hội và thách thức cho các nước.",
+          "Giai cấp tư sản lên cầm quyền sau các cuộc cách mạng tư sản."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 7",
+        question: "Ý nào không phản ánh đúng bối cảnh lịch sử dẫn đến cuộc cách mạng công nghiệp lần thứ ba",
+        options: [
+          "Sự vơi cạn các nguồn tài nguyên",
+          "Những tiến bộ khoa học, kĩ thuật",
+          "Cuộc chạy đua vũ trang giữa các cường quốc",
+          "Xu thế toàn cầu hóa"
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Đặc điểm lớn nhất của cuộc cách mạng khoa học - kĩ thuật sau chiến tranh thế giới thứ hai là",
+        options: [
+          "Mọi phát minh đều bắt nguồn từ sản xuất",
+          "Sự bùng nổ của các lĩnh vực khoa học-công nghệ",
+          "Khoa học trở thành lực lượng sản xuất trực tiếp",
+          "Kĩ thuật trở thành lực lượng sản xuất"
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 7",
+        question: "Người đầu tiên đặt chân lên mặt trăng thuộc quốc gia nào",
+        options: [
+          "Nga",
+          "Việt Nam",
+          "Liên Xô",
+          "Mỹ"
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Trong hai cuộc cách mạng công nghiệp 1.0 và cách mạng công nghiệp 2.0, giai cấp nào được hình thành",
+        options: [
+          "Tư sản và quý tộc cũ",
+          "Tư sản và vô sản",
+          "Tư sản và quý tộc mới",
+          "Tư sản và tiểu tư sản"
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 7",
+        question: "Thành tựu nào sau đây của cách mạng công nghiệp lần thứ ba làm nâng cao sức mạnh trí óc cho con người",
+        options: [
+          "Đưa con người lên mặt trăng",
+          "Công nghệ thông tin ra đời",
+          "Máy tính điện tử",
+          "Sinh sản vô tính"
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 7",
+        question: "Thành tựu nào sau đây của cách mạng công nghiệp thời kỳ hiện đại đã góp phần giải quyết vấn đề lương thực cho con người",
+        options: [
+          "Trí tuệ nhân tạo",
+          "Công nghệ thông tin",
+          "Máy hơi nước",
+          "Cuộc cách mạng xanh"
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Những thành tựu chính của cách mạng công nghiệp lần thứ ba là",
+        options: [
+          "Máy tính, máy hơi nước, máy cắt vải, công nghệ thông tin",
+          "Máy cày, Internet, công nghệ thông tin, thiết bị điện tử",
+          "Máy dệt, vũ khí hạt nhân, công nghệ thông tin, thiết bị điện tử",
+          "Máy tính, Internet, công nghệ thông tin, thiết bị điện tử"
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Những thành tựu chính của cách mạng công nghiệp lần thứ tư là",
+        options: [
+          "Phát minh điện, máy tính, robot, người máy.",
+          "Công nghệ sinh học, kỹ thuật số, công nghệ liên ngành, đa ngành.",
+          "Chinh phục vũ trụ, công nghệ vật liệu, công nghệ gen",
+          "Chế biến nông sản, công nghiệp xanh, công nghệ liên ngành, đa ngành"
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 7",
+        question: "Những yếu tố cốt lõi của kĩ thuật số trong cuộc Cách mạng công nghiệp lần thứ tư là gì?",
+        options: [
+          "Trí tuệ nhân tạo (AI), Internet kết nối vạn vật (IoT), Dữ liệu lớn (Big Data).",
+          "Trí tuệ nhân tạo (AI), Internet kết nối vạn vật (IoT), công nghệ sinh học.",
+          "Internet kết nối vạn vật (IoT), công nghệ sinh học, công nghệ liên ngành, đa ngành.",
+          "Kĩ thuật số, công nghệ sinh học, công nghệ liên ngành, đa ngành."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 7",
+        question: "Chinh phục vũ trụ, công nghệ vật liệu, công nghệ sinh học là thành tựu của cuộc cách mạng công nghiệp lần thứ mấy",
+        options: [
+          "Lần thứ hai",
+          "Lần thứ tư",
+          "Lần thứ nhất",
+          "Lần thứ ba"
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Hậu quả tiêu cực mà Cách mạng khoa học - kĩ thuật mang lại cho nhân loại bao gồm những gì?",
+        options: [
+          "Đưa nhân loại bước sang một nền văn minh mới.",
+          "Làm thay đổi cơ bản các nhân tố sản xuất.",
+          "Kinh tế thế giới có tính quốc tế hoá cao, thị trường thế giới đang hình thành.",
+          "Sản xuất vũ khí huỷ diệt, ô nhiễm môi trường, bệnh tật, tai nạn giao thông."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Robot Sô-phi-a là thành tựu của cuộc cách mạng công nghiệp",
+        options: [
+          "Lần thứ nhất và thứ ba",
+          "Lần thứ nhất và thứ hai",
+          "Lần thứ hai và thứ tư",
+          "Lần thứ ba và thứ tư"
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Máy in 3D, xe tự lái, điện toán đám mây là thành tựu của cuộc cách mạng nào",
+        options: [
+          "2.0",
+          "1.0",
+          "4.0",
+          "3.0"
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 7",
+        question: "Một trong những ý nghĩa của các cuộc cách mạng công nghiệp thời kì hiện đại là gì?",
+        options: [
+          "Khởi đầu quá trình công nghiệp hoá.",
+          "Chuyển nền sản xuất thủ công sang cơ khí hoá.",
+          "Đưa nhân loại sang nền văn minh thông tin.",
+          "Máy móc dần thay thế sức lao động của con người."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 7",
+        question: "Cuộc Cách mạng công nghiệp lần thứ ba và thứ tư tác động lớn đến xã hội, thể hiện ở sự xuất hiện của",
+        options: [
+          "Toàn cầu hoá.",
+          "Giai cấp công nhân hiện đại.",
+          "Công nghệ thông tin.",
+          "Internet."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 7",
+        question: "Trong các phát minh sau, phát minh nào không phải là thành tựu tiêu biểu của Cách mạng công nghiệp lần thứ tư?",
+        options: [
+          "Dữ liệu lớn.",
+          "Điện toán đám mây.",
+          "Internet.",
+          "Trí tuệ nhân tạo."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 7",
+        question: "Ai là người đã phát minh chiếc ô tô đầu tiên trên thế giới",
+        options: [
+          "Ê-đi-Xơn",
+          "Xi-Môn Ôm",
+          "Các Ben",
+          "Mai-cơn Pha-ra-đây"
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 7",
+        question: "Nhận định nào sau đây không phản ánh đúng tác động của các cuộc cách mạng công nghiệp thời kì hiện đại đối với xã hội và văn hoá?",
+        options: [
+          "Thách thức với văn hoá các dân tộc trên thế giới trong thời đại công nghiệp 4.0, hiện nay là sự phát sinh tình trạng văn hoá “lai căng”.",
+          "Thách thức với văn hoá các dân tộc trên thế giới trong thời đại công nghiệp 4.0 hiện nay là nguy cơ đánh mất văn hoá truyền thống.",
+          "Các cuộc cách mạng công nghiệp thời kì hiện đại đòi hỏi chất lượng nguồn nhân lực ở trình độ cao hơn so với các cuộc cách mạng trước đó.",
+          "So với trước đây, cuộc đấu tranh của công nhân hiện đại mang tính chất kinh tế - xã hội nhiều hơn."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 7",
+        question: "Thành tựu nổi bật của các cuộc cách mạng công nghiệp thời hiện đại là các ngành nào?",
+        options: [
+          "Toán học, vật lí học, hoá học, sinh học.",
+          "Công nghệ thông tin, công nghệ sinh học, công nghệ vật liệu mới.",
+          "Công nghệ vũ trụ, năng lượng nguyên tử, năng lượng hạt nhân.",
+          "Điện tử, viễn thông, giao thông vận tải."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 7",
+        question: "Máy tính cá nhân đầu tiên do ai phát minh?",
+        options: [
+          "Pôn A-len và Bin Gết.",
+          "Bin Gết.",
+          "Prét-pơ Éc-cơ.",
+          "Stíp Gióp."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 7",
+        question: "Ai là người đã phát minh ra mạng lưới toàn cầu (WWW)?",
+        options: [
+          "Giôn Su-li-van.",
+          "Stíp Gióp.",
+          "Bin Gết.",
+          "Tim Béc-nơ Li."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Cuộc Cách mạng công nghiệp lần thứ ba sử dụng điện tử và công nghệ thông tin để tự động hoá sản xuất nên còn được gọi là gì?",
+        options: [
+          "Cách mạng cơ khí hoá.",
+          "Cách mạng điện tử.",
+          "Cách mạng số.",
+          "Cách mạng tự động hoá."
+        ],
+        answer: 2
+      },
+      {
+        lesson: "Bài 7",
+        question: "Đâu là những tác động tích cực của toàn cầu hoá?",
+        options: [
+          "Làm cho mọi mặt của cuộc sống con người kém an toàn.",
+          "Tạo ra nguy cơ đánh mất bản sắc dân tộc và độc lập tự chủ của các quốc gia.",
+          "Làm trầm trọng thêm bất công xã hội và phân hoá giàu nghèo.",
+          "Nâng cao tính cạnh tranh và hiệu quả của nền kinh tế."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Nội dung nào sau đây không phải là trụ cột của toàn cầu hoá?",
+        options: [
+          "Mạng lưới giáo dục toàn cầu.",
+          "Mạng lưới thông tin toàn cầu.",
+          "Mạng lưới và hệ thống siêu thị toàn cầu.",
+          "Mạng lưới và hệ thống tài chính toàn cầu."
+        ],
+        answer: 0
+      },
+      {
+        lesson: "Bài 7",
+        question: "Một trong những điểm giống nhau về bối cảnh lịch sử tác động đến cuộc Cách mạng công nghiệp lần thứ ba và lần thứ tư là gì?",
+        options: [
+          "Mâu thuẫn giữa chủ nghĩa tư bản và chủ nghĩa xã hội ngày càng gay gắt.",
+          "Toàn cầu hoá diễn ra mạnh mẽ, đem lại những cơ hội và thách thức cho các nước.",
+          "Khủng hoảng tài chính, suy thoái kinh tế toàn cầu đặt ra yêu cầu mới.",
+          "Nhu cầu đời sống vật chất, tinh thần của con người ngày càng cao."
+        ],
+        answer: 3
+      },
+      {
+        lesson: "Bài 7",
+        question: "Nguồn gốc sâu xa của các cuộc cách mạng công nghiệp thời kì hiện đại là gì?",
+        options: [
+          "Do tác động của khủng hoảng tài chính.",
+          "Do những đòi hỏi của cuộc sống của sản xuất.",
+          "Do tác động của toàn cầu hoá.",
+          "Do yêu cầu của cuộc chạy đua vũ trang giữa các nước tư bản."
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 7",
+        question: "Cuộc cách mạng công nghiệp thời kì hiện đại đã",
+        options: [
+          "Đưa nhân loại tiến đến tự động hóa trong mọi lĩnh vực",
+          "Đưa nhân loại sang nền văn minh thông tin",
+          "Giúp con người tạo ra nhiều của cải",
+          "Giúp con người đoàn kết, gắn bó hơn"
+        ],
+        answer: 1
+      },
+      {
+        lesson: "Bài 7",
+        question: "Thành tựu tiêu biểu mà nhân loại đạt được trong Cách mạng công nghiệp lần thứ ba chủ yếu thuộc các lĩnh vực nào?",
+        options: [
+          "Giao thông vận tải - thông tin liên lạc.",
+          "Công cụ sản xuất mới, năng lượng.",
+          "Chinh phục vũ trụ, công nghệ thông tin.",
+          "Khoa học cơ bản và khoa học ứng dụng."
+        ],
+        answer: 3
+      }
+    ].map((item, index) => ({ ...item, id: index + 1 }));
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let questions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let secondsElapsed = 0;
+    let timerInterval = null;
+    let currentFilter = "all";
+
+    function cloneDefaultQuestions() {
+      return RAW_QUESTIONS.map((q) => ({
+        ...q,
+        options: [...q.options]
+      }));
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function createShuffledQuestions() {
+      const shuffledQs = shuffleArray(RAW_QUESTIONS);
+      return shuffledQs.map((q) => {
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const shuffledOpts = shuffleArray(indexedOptions);
+        return {
+          id: q.id,
+          lesson: q.lesson,
+          question: q.question,
+          options: shuffledOpts.map((o) => o.text),
+          answer: shuffledOpts.findIndex((o) => o.isCorrect)
+        };
+      });
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsElapsed = 0;
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        updateTimerText();
+      }, 1000);
+    }
+
+    function updateTimerText() {
+      const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+      const secs = String(secondsElapsed % 60).padStart(2, "0");
+      document.getElementById("timerBadge").textContent = `⏱ ${mins}:${secs}`;
+    }
+
+    function initQuiz(shuffled = false) {
+      questions = shuffled ? createShuffledQuestions() : cloneDefaultQuestions();
+      userAnswers = {};
+      isSubmitted = false;
+      currentFilter = "all";
+
+      document.getElementById("modeBreadcrumb").textContent = "Làm bài";
+      document.getElementById("scoreDisplay").innerHTML = `-- <span>Điểm</span>`;
+      document.getElementById("statCorrect").textContent = "-";
+      document.getElementById("statWrong").textContent = "-";
+      document.getElementById("statScore").textContent = "-";
+      document.getElementById("filterBar").classList.remove("visible");
+
+      document.getElementById("actionButtons").innerHTML = `
+        <button class="btn btn-submit" id="btnSubmit">Nộp bài &amp; Chấm điểm</button>
+        <button class="btn btn-shuffle" id="btnShuffle">Trộn câu hỏi &amp; đáp án</button>
+      `;
+
+      document.getElementById("btnSubmit").addEventListener("click", openConfirmModal);
+      document.getElementById("btnShuffle").addEventListener("click", () => initQuiz(true));
+
+      updateAnsweredCount();
+      renderPalette();
+      renderQuestions();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateAnsweredCount() {
+      const count = Object.keys(userAnswers).length;
+      document.getElementById("statAnswered").textContent = `${count} / ${questions.length}`;
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("questionGrid");
+      grid.innerHTML = "";
+      questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "q-btn";
+        btn.textContent = idx + 1;
+        btn.id = `palette-${idx}`;
+
+        if (isSubmitted) {
+          if (userAnswers[idx] === q.answer) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("wrong");
+          }
+        } else if (userAnswers[idx] !== undefined) {
+          btn.classList.add("answered");
+        }
+
+        btn.addEventListener("click", () => {
+          const card = document.getElementById(`q-card-${idx}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("questionsList");
+      list.innerHTML = "";
+
+      questions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === q.answer;
+
+        if (isSubmitted) {
+          if (currentFilter === "correct" && !isCorrect) return;
+          if (currentFilter === "wrong" && isCorrect) return;
+        }
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `q-card-${idx}`;
+
+        let pointLabel = `(Điểm số: ${POINT_LABEL})`;
+        if (isSubmitted) {
+          card.classList.add(isCorrect ? "card-correct" : "card-wrong");
+          pointLabel = isCorrect ? `(Điểm số: ${POINT_LABEL} / ${POINT_LABEL})` : `(Điểm số: 0 / ${POINT_LABEL})`;
+        }
+
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          let optClass = "option-item";
+          let statusBadge = "";
+
+          if (!isSubmitted) {
+            if (chosen === optIdx) optClass += " selected";
+          } else {
+            optClass += " disabled";
+            if (optIdx === q.answer && chosen === optIdx) {
+              optClass += " opt-correct";
+              statusBadge = `<span class="status-tag tag-correct">Đáp án học sinh chọn đúng</span>`;
+            } else if (optIdx === q.answer) {
+              optClass += " opt-correct";
+              statusBadge = `<span class="status-tag tag-correct">Đáp án đúng</span>`;
+            } else if (chosen === optIdx) {
+              optClass += " opt-wrong";
+              statusBadge = `<span class="status-tag tag-wrong">Đáp án học sinh chọn sai</span>`;
+            }
+          }
+
+          return `
+            <div class="${optClass}" data-q="${idx}" data-opt="${optIdx}">
+              ${statusBadge}
+              <div class="option-badge">${LETTERS[optIdx]}</div>
+              <div class="option-text">${optText}</div>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-num">Câu ${idx + 1} | #${q.id - 1} ${pointLabel}</div>
+            <span class="lesson-tag">${q.lesson}</span>
+          </div>
+          <div class="q-text">${q.question}</div>
+          <div class="options-list">${optionsHtml}</div>
+        `;
+
+        list.appendChild(card);
+      });
+
+      if (!isSubmitted) {
+        document.querySelectorAll(".option-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const qIdx = Number(el.dataset.q);
+            const optIdx = Number(el.dataset.opt);
+            userAnswers[qIdx] = optIdx;
+            updateAnsweredCount();
+            renderPalette();
+            renderQuestions();
+          });
+        });
+      }
+    }
+
+    function openConfirmModal() {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("confirmText").textContent =
+        `Bạn đã hoàn thành ${answeredCount}/${questions.length} câu hỏi. Bạn có chắc chắn muốn nộp bài và chấm điểm không?`;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+    }
+
+    function submitQuiz() {
+      closeConfirmModal();
+      clearInterval(timerInterval);
+      isSubmitted = true;
+
+      let correctCount = 0;
+      questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) correctCount++;
+      });
+
+      const wrongCount = questions.length - correctCount;
+      const rawScore = (correctCount / questions.length) * 10;
+      const score = Number.isInteger(rawScore) ? String(rawScore) : rawScore.toFixed(2);
+
+      document.getElementById("modeBreadcrumb").textContent = "Kết quả";
+      document.getElementById("scoreDisplay").innerHTML = `${score} <span>Điểm</span>`;
+      document.getElementById("statCorrect").textContent = correctCount;
+      document.getElementById("statWrong").textContent = wrongCount;
+      document.getElementById("statScore").textContent = score.replace(".", ",");
+
+      document.getElementById("chipCorrect").textContent = `Đúng (${correctCount})`;
+      document.getElementById("chipWrong").textContent = `Sai (${wrongCount})`;
+      document.getElementById("filterBar").classList.add("visible");
+
+      document.getElementById("actionButtons").innerHTML = `
+        <button class="btn btn-retry" id="btnRetryOrder">Làm lại đề (Thứ tự gốc: Bài 5 → 7)</button>
+        <button class="btn btn-shuffle" id="btnRetryShuffle">Làm lại (Trộn ngẫu nhiên 55 câu)</button>
+      `;
+
+      document.getElementById("btnRetryOrder").addEventListener("click", () => initQuiz(false));
+      document.getElementById("btnRetryShuffle").addEventListener("click", () => initQuiz(true));
+
+      renderPalette();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("btnCancelSubmit").addEventListener("click", closeConfirmModal);
+    document.getElementById("btnConfirmSubmit").addEventListener("click", submitQuiz);
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderQuestions();
+      });
+    });
+
+    initQuiz(false);
+  </script>
+</body>
+</html>
