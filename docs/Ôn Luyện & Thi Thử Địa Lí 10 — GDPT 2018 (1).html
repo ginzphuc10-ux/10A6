@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ôn Luyện & Thi Thử Địa Lí 10 — GDPT 2018</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --success: #22c55e;
+    --success-soft: rgba(34, 197, 94, 0.16);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  button, input, select { font-family: inherit; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .brand > div:last-child {
+    min-width: 0;
+    flex: 1;
+  }
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-pill.urgent {
+    background: var(--danger-soft);
+    color: var(--danger);
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .btn-success:hover { filter: brightness(0.95); }
+  .btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+  .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+  .btn-icon { width: 36px; height: 36px; padding: 0; }
+
+  /* Setup / Start Screen */
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
+  .setup-card {
+    max-width: 780px;
+    margin: 16px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .setup-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .setup-header h1 {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .setup-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .mode-option {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--surface-2);
+  }
+  .mode-option.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .mode-option h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mode-option p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .field select, .field input[type="text"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .toggle-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .toggle-item input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+  }
+
+  /* Workspace 2-column */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 18px;
+    align-items: start;
+  }
+  .workspace > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .q-card, .q-text, .opt-btn, .tf-statement {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 12px 10px 32px; }
+    .topbar { padding: 8px 10px; gap: 8px; }
+    .brand-title { font-size: 13.5px; }
+    .q-card { padding: 14px 12px; }
+    .tf-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .tf-choices { justify-content: flex-end; }
+    .search-box { width: 100%; min-width: 0; }
+    .short-input { max-width: 100%; width: 100%; }
+  }
+  @media (max-width: 960px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(340px, 90vw);
+      height: 100vh;
+      z-index: 100;
+      overflow-y: auto;
+      transition: right 0.25s ease;
+      border-radius: 0 !important;
+    }
+    .sidebar.open { right: 0; }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      z-index: 90;
+    }
+    .sidebar-backdrop.open { display: block; }
+  }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .search-box {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    min-width: 190px;
+  }
+
+  /* Question Cards */
+  .section-banner {
+    background: linear-gradient(135deg, var(--primary), #0284c7);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14.5px;
+    margin: 16px 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    scroll-margin-top: 76px;
+  }
+  .q-card.flagged {
+    border-left: 4px solid var(--warning);
+  }
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary);
+  }
+  .q-type-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .flag-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .flag-btn.active {
+    background: var(--warning-soft);
+    border-color: var(--warning);
+    color: var(--warning);
+    font-weight: 600;
+  }
+  .q-text {
+    font-size: 15.5px;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  /* MCQ Options */
+  .options-list {
+    display: grid;
+    gap: 8px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: all 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.selected .opt-letter {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .opt-btn.correct {
+    border-color: var(--success) !important;
+    background: var(--success-soft) !important;
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #fff;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger) !important;
+    background: var(--danger-soft) !important;
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--danger) !important;
+    border-color: var(--danger) !important;
+    color: #fff;
+  }
+
+  /* True/False Table */
+  .tf-list {
+    display: grid;
+    gap: 8px;
+  }
+  .tf-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+  .tf-row.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .tf-row.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .tf-statement {
+    font-size: 14px;
+    flex: 1;
+  }
+  .tf-choices {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .tf-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tf-btn.selected-true {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .tf-btn.selected-false {
+    background: #475569;
+    border-color: #475569;
+    color: #fff;
+  }
+
+  /* Short Answer & Data Tables */
+  .data-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 14px;
+  }
+  .data-table-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--surface);
+  }
+  .data-table th, .data-table td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: center;
+  }
+  .data-table tr:first-child td, .data-table th {
+    background: var(--primary-soft);
+    font-weight: 700;
+  }
+  .short-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .short-input {
+    flex: 1;
+    min-width: 180px;
+    max-width: 280px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .short-input.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .short-input.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .explain-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--primary);
+    font-size: 13.5px;
+  }
+
+  /* Sidebar Question Grid */
+  .sidebar {
+    position: sticky;
+    top: 72px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .sidebar-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #0ea5e9);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-bottom: 14px;
+  }
+  .grid-item {
+    height: 32px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+  }
+  .grid-item.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .grid-item.correct {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .grid-item.wrong {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+  .grid-item.flagged::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--warning);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Result Summary */
+  .result-banner {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .result-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .score-circle {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .score-num {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-box .lbl { font-size: 12px; color: var(--text-muted); }
+  .stat-box .val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+
+  .history-list {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .hidden { display: none !important; }
+  /* Lock Screen */
+  .lock-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lock-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .lock-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin: 0 auto 12px;
+  }
+  .lock-input-wrap {
+    position: relative;
+    margin: 16px 0 10px;
+  }
+  .lock-input {
+    width: 100%;
+    padding: 11px 42px 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+  }
+  .lock-input:focus { border-color: var(--primary); }
+  .lock-eye {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text-muted);
+  }
+  .lock-error {
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 20px;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+<div id="lockScreen" class="lock-overlay">
+  <div class="lock-card">
+    <div class="lock-icon">🔒</div>
+    <h2 style="font-size:19px; margin-bottom:4px;">Nhập mật khẩu truy cập</h2>
+    <p style="font-size:13.5px; color:var(--text-muted);">Ôn Luyện & Thi Thử Địa Lí 10 — GDPT 2018</p>
+    <div class="lock-input-wrap">
+      <input type="password" id="lockPassInput" class="lock-input" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') unlockApp()">
+      <button type="button" class="lock-eye" onclick="togglePassView()" title="Hiện/ẩn mật khẩu">👁️</button>
+    </div>
+    <div id="lockError" class="lock-error"></div>
+    <button class="btn btn-primary" style="width:100%; padding:11px; font-size:15px;" onclick="unlockApp()">🔓 Mở khóa</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">ĐL10</div>
+    <div>
+      <div class="brand-title">Địa Lí 10 — Ôn Luyện & Thi Thử (GDPT 2018)</div>
+      <div class="brand-sub" id="topbarSub">110 câu hỏi · Học kì I</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <div class="timer-pill hidden" id="timerPill">⏱ <span id="timerText">45:00</span></div>
+    <button class="btn btn-sm hidden" id="btnMobileGrid" onclick="toggleSidebar(true)">📋 Phiếu câu hỏi</button>
+    <button class="btn btn-icon" onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối">🌓</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- SETUP SCREEN -->
+  <section id="setupScreen" class="setup-card">
+    <div class="setup-header">
+      <h1>Đề Cương Ôn Tập Địa Lí 10 — Học Kì I</h1>
+      <p>Hệ thống làm bài thông minh chuẩn cấu trúc GDPT 2018 (Azota & Ôn Luyện)</p>
+      <div class="badge-row">
+        <span class="badge">Phần I: 80 câu Trắc nghiệm</span>
+        <span class="badge">Phần II: 10 câu Đúng / Sai (40 ý)</span>
+        <span class="badge">Phần III: 20 câu Trả lời ngắn</span>
+      </div>
+    </div>
+
+    <div class="mode-grid">
+      <div class="mode-option active" id="modePractice" onclick="selectMode('practice')">
+        <h3>📘 Chế độ Ôn Luyện</h3>
+        <p>Chọn đáp án hiện ngay kết quả Đúng/Sai và lời giải chi tiết từng câu.</p>
+      </div>
+      <div class="mode-option" id="modeExam" onclick="selectMode('exam')">
+        <h3>⏱️ Thi Thử (Kiểu Azota)</h3>
+        <p>Bấm giờ đếm ngược, nộp bài mới chấm điểm thang 10 và xem lại bài làm.</p>
+      </div>
+    </div>
+
+    <div class="config-grid">
+      <div class="field">
+        <label>Phạm vi câu hỏi</label>
+        <select id="scopeSelect">
+          <option value="all">Toàn bộ đề cương (110 câu)</option>
+          <option value="std_exam">Đề thi thử chuẩn GDPT 2018 (18 TN + 4 Đ/S + 6 TLN)</option>
+          <option value="p1">Chỉ Phần I — Trắc nghiệm (80 câu)</option>
+          <option value="p2">Chỉ Phần II — Đúng / Sai (10 câu)</option>
+          <option value="p3">Chỉ Phần III — Trả lời ngắn (20 câu)</option>
+        </select>
+      </div>
+      <div class="field" id="timeField">
+        <label>Thời gian làm bài</label>
+        <select id="timeSelect">
+          <option value="0">Không giới hạn</option>
+          <option value="45" selected>45 phút (Chuẩn kiểm tra)</option>
+          <option value="60">60 phút</option>
+          <option value="90">90 phút (Full 110 câu)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <label class="toggle-item">
+        <input type="checkbox" id="chkShuffleQ"> Trộn thứ tự câu hỏi trong từng phần
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" id="chkShuffleOpt"> Trộn đáp án A, B, C, D (khuyên dùng)
+      </label>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+      <button class="btn btn-primary" style="padding:12px 28px; font-size:15px;" onclick="startSession()">🚀 Bắt đầu làm bài</button>
+      <button class="btn hidden" id="btnResume" onclick="resumeSession()">▶ Tiếp tục bài đang làm dở</button>
+    </div>
+
+    <div class="history-list hidden" id="historyBox">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:14px;">📊 Lịch sử làm bài gần đây</strong>
+        <button class="btn btn-sm" onclick="clearHistory()">Xóa lịch sử</button>
+      </div>
+      <div id="historyItems"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ WORKSPACE -->
+  <section id="quizScreen" class="hidden">
+    <div id="resultBanner" class="result-banner hidden"></div>
+
+    <div class="workspace">
+      <div>
+        <div class="toolbar">
+          <div class="filter-pills">
+            <button class="pill active" onclick="setFilter('all', this)">Tất cả</button>
+            <button class="pill" onclick="setFilter('unanswered', this)">Chưa làm</button>
+            <button class="pill" onclick="setFilter('flagged', this)">Gắn cờ</button>
+            <button class="pill hidden" id="pillWrong" onclick="setFilter('wrong', this)">Câu sai</button>
+          </div>
+          <input type="text" class="search-box" id="searchInput" placeholder="🔍 Tìm từ khóa câu hỏi..." oninput="renderQuestions()">
+        </div>
+
+        <div id="questionsContainer"></div>
+      </div>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-title">
+          <span>Phiếu trả lời (<span id="progressText">0/0</span>)</span>
+          <button class="btn btn-sm hidden" id="btnCloseSidebar" onclick="toggleSidebar(false)">✕</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--primary)"></i> Đã làm</span>
+          <span><i class="dot" style="background:var(--success)"></i> Đúng</span>
+          <span><i class="dot" style="background:var(--danger)"></i> Sai</span>
+          <span><i class="dot" style="background:var(--warning)"></i> Gắn cờ</span>
+        </div>
+        <div class="q-grid" id="qGrid"></div>
+        <div style="display:grid; gap:8px;">
+          <button class="btn btn-success" id="btnSubmit" onclick="confirmSubmit()">✅ Nộp bài & Chấm điểm</button>
+          <button class="btn btn-primary hidden" id="btnRetryWrong" onclick="retryWrongQuestions()">🔁 Làm lại các câu sai</button>
+          <button class="btn" onclick="backToSetup()">⚙️ Quay lại cài đặt</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script>
+const RAW_DATA = {"mcq": [{"id": 1, "question": "Trái Đất tự quay quanh trục theo hướng từ", "options": {"A": "Tây sang Đông.", "B": "Đông sang Tây.", "C": "Bắc xuống Nam.", "D": "Nam lên Bắc."}, "answer": "A"}, {"id": 2, "question": "Hình dạng thực tế của Trái Đất là hình", "options": {"A": "cầu hơi dẹt ở hai cực.", "B": "tròn hoàn hảo.", "C": "nón.", "D": "lập phương."}, "answer": "A"}, {"id": 3, "question": "Vỏ Trái Đất và phần trên của lớp manti hợp thành", "options": {"A": "thạch quyển.", "B": "khí quyển.", "C": "thủy quyển.", "D": "sinh quyển."}, "answer": "A"}, {"id": 4, "question": "Nội lực là lực phát sinh từ", "options": {"A": "bên trong Trái Đất.", "B": "bức xạ Mặt Trời.", "C": "sức hút Mặt Trăng.", "D": "tác động của gió."}, "answer": "A"}, {"id": 5, "question": "Vận động uốn nếp sinh ra do tác động của lực theo phương", "options": {"A": "nằm ngang ở vùng đá dẻo.", "B": "thẳng đứng.", "C": "nằm ngang ở vùng đá cứng.", "D": "tự do."}, "answer": "A"}, {"id": 6, "question": "Ngoại lực là lực có nguồn gốc ở", "options": {"A": "bên ngoài, trên bề mặt Trái Đất.", "B": "bên trong lòng Trái Đất.", "C": "năng lượng trong lòng Đất gây ra.", "D": "tác động của gió."}, "answer": "A"}, {"id": 7, "question": "Hiện tượng đứt gãy sinh ra do tác động của lực theo phương", "options": {"A": "nằm ngang ở vùng đá dẻo.", "B": "thẳng đứng.", "C": "nằm ngang ở vùng đá cứng.", "D": "tự do."}, "answer": "C"}, {"id": 8, "question": "Quá trình ngoại lực gồm các quá trình chủ yếu nào?", "options": {"A": "Uốn nếp, đứt gãy, nâng lên.", "B": "Phong hóa, bóc mòn, vận chuyển, bồi tụ.", "C": "Động đất, núi lửa, uốn nếp.", "D": "Nâng lên, hạ xuống, đứt gãy."}, "answer": "B"}, {"id": 9, "question": "Hiện tượng núi lửa phun trào chủ yếu liên quan đến hoạt động của", "options": {"A": "ngoại lực.", "B": "nội lực.", "C": "thủy triều.", "D": "gió mùa."}, "answer": "B"}, {"id": 10, "question": "Tầng khí quyển tập trung khoảng 80% khối lượng không khí là tầng", "options": {"A": "đối lưu.", "B": "bình lưu.", "C": "giữa.", "D": "nhiệt."}, "answer": "A"}, {"id": 11, "question": "Nhiệt độ không khí trung bình năm giảm dần từ", "options": {"A": "Xích đạo về hai cực.", "B": "hai cực về Xích đạo.", "C": "Tây sang Đông.", "D": "Đông sang Tây."}, "answer": "A"}, {"id": 12, "question": "Đai khí áp thấp vòng cực nằm ở vĩ độ khoảng", "options": {"A": "0°.", "B": "30°B và 30°N.", "C": "60°B và 60°N.", "D": "90°B và 90°N."}, "answer": "C"}, {"id": 13, "question": "Gió Mậu dịch (Tín phong) thổi từ đai áp cao cận chí tuyến về đai áp thấp", "options": {"A": "Xích đạo.", "B": "ôn đới.", "C": "cực.", "D": "nhiệt đới."}, "answer": "A"}, {"id": 14, "question": "Khí quyển là", "options": {"A": "lớp nước bao phủ Trái Đất.", "B": "lớp không khí bao quanh Trái Đất.", "C": "lớp đất đá trên bề mặt Trái Đất.", "D": "lớp sinh vật sống trên Trái Đất."}, "answer": "B"}, {"id": 15, "question": "Gió là sự chuyển động của không khí", "options": {"A": "từ nơi áp thấp đến nơi áp cao.", "B": "từ nơi áp cao đến nơi áp thấp.", "C": "từ xích đạo đến cực.", "D": "từ cực đến xích đạo."}, "answer": "B"}, {"id": 16, "question": "Gió Tây ôn đới thổi chủ yếu từ", "options": {"A": "áp thấp xích đạo về áp cao cận chí tuyến.", "B": "áp cao cận chí tuyến về áp thấp vòng cực.", "C": "áp thấp ôn đới về áp cao cực.", "D": "áp cao cực về áp thấp ôn đới."}, "answer": "B"}, {"id": 17, "question": "Thủy quyển là lớp nước trên Trái Đất, bao gồm nước ở", "options": {"A": "biển và đại dương.", "B": "sông, hồ và nước ngầm.", "C": "khí quyển, biển, đại dương và trên lục địa.", "D": "biển, đại dương và sông ngòi."}, "answer": "C"}, {"id": 18, "question": "Hồ có nguồn gốc hình thành do hoạt động của núi lửa được gọi là", "options": {"A": "hồ núi lửa.", "B": "hồ băng hà.", "C": "hồ móng ngựa.", "D": "hồ kiến tạo."}, "answer": "A"}, {"id": 19, "question": "Bộ phận nào sau đây không thuộc nước trên lục địa?", "options": {"A": "Sông.", "B": "Hồ.", "C": "Nước ngầm.", "D": "Nước biển."}, "answer": "D"}, {"id": 20, "question": "Sông là dòng chảy thường xuyên, tương đối lớn trên bề mặt lục địa, được cung cấp nước chủ yếu từ", "options": {"A": "nước mưa, nước ngầm và băng tuyết tan.", "B": "nước biển.", "C": "nước thủy triều.", "D": "nước từ các đại dương."}, "answer": "A"}, {"id": 21, "question": "Hồ là một vùng trũng chứa nước trên bề mặt lục địa, không thông trực tiếp với", "options": {"A": "sông.", "B": "biển và đại dương.", "C": "nước ngầm.", "D": "các hồ khác."}, "answer": "B"}, {"id": 22, "question": "Nước ngầm là nước tồn tại", "options": {"A": "trong các tầng đất đá dưới bề mặt đất.", "B": "trên bề mặt đại dương.", "C": "trong các đám mây.", "D": "trên các dòng sông."}, "answer": "A"}, {"id": 23, "question": "Nguồn cung cấp nước chủ yếu cho sông ở vùng khí hậu ôn đới lạnh vào mùa xuân, hạ là", "options": {"A": "băng tuyết tan.", "B": "nước mưa.", "C": "nước biển.", "D": "nước thủy triều."}, "answer": "A"}, {"id": 24, "question": "Độ muối trung bình của nước biển và đại dương là khoảng", "options": {"A": "25‰.", "B": "30‰.", "C": "35‰.", "D": "40‰."}, "answer": "C"}, {"id": 25, "question": "Thành phần chủ yếu trong nước biển là", "options": {"A": "nước ngọt.", "B": "nước và các muối khoáng hòa tan.", "C": "nước và dầu mỏ.", "D": "nước và các chất hữu cơ."}, "answer": "B"}, {"id": 26, "question": "Nhiệt độ nước biển chịu ảnh hưởng chủ yếu của", "options": {"A": "bức xạ Mặt Trời.", "B": "hoạt động núi lửa.", "C": "hoạt động động đất.", "D": "địa hình đáy biển."}, "answer": "A"}, {"id": 27, "question": "Nguyên nhân chủ yếu sinh ra sóng biển là", "options": {"A": "gió.", "B": "thủy triều.", "C": "dòng biển.", "D": "động đất trên đất liền."}, "answer": "A"}, {"id": 28, "question": "Sóng thần thường được hình thành do", "options": {"A": "gió thổi mạnh trên mặt biển.", "B": "động đất, núi lửa hoặc sạt lở dưới đáy biển.", "C": "thủy triều lên xuống.", "D": "mưa lớn kéo dài."}, "answer": "B"}, {"id": 29, "question": "Thủy triều là hiện tượng là?", "options": {"A": "nước biển chuyển động thành từng đợt.", "B": "nước biển dâng lên và hạ xuống theo chu kì.", "C": "nước biển chuyển động theo phương ngang.", "D": "nhiệt độ nước biển thay đổi theo mùa."}, "answer": "B"}, {"id": 30, "question": "Triều cường thường xuất hiện vào thời điểm", "options": {"A": "trăng bán nguyệt.", "B": "trăng non và trăng tròn.", "C": "ngày không có Mặt Trăng.", "D": "ngày có gió yếu."}, "answer": "C"}, {"id": 31, "question": "Nhân tố nào ảnh hưởng trực tiếp đến quá trình phong hóa đá và hình thành đất?", "options": {"A": "Khí hậu.", "B": "Dân số", "C": "Giao thông", "D": "Hoạt động thương mại."}, "answer": "A"}, {"id": 32, "question": "Sinh vật đóng vai trò chủ đạo trong việc cung cấp chất hữu cơ cho đất là", "options": {"A": "thực vật.", "B": "động vật.", "C": "vi sinh vật.", "D": "nấm."}, "answer": "A"}, {"id": 33, "question": "Nhân tố nào sau đây ảnh hưởng trực tiếp đến sự phân bố đất theo đai cao?", "options": {"A": "Địa hình.", "B": "Đá mẹ.", "C": "Thời gian.", "D": "Sinh vật."}, "answer": "A"}, {"id": 34, "question": "Thành phần nào sau đây không thuộc các thành phần cơ bản của đất?", "options": {"A": "Chất khoáng.", "B": "Chất hữu cơ.", "C": "Nước và không khí.", "D": "Dung nham nóng chảy."}, "answer": "D"}, {"id": 35, "question": "Giới hạn dưới của sinh quyển trên lục địa kéo dài đến hết", "options": {"A": "đáy lớp vỏ phong hóa.", "B": "tâm Trái Đất.", "C": "đáy tầng bình lưu.", "D": "mực nước biển."}, "answer": "A"}, {"id": 36, "question": "Đất được hình thành và phát triển trong khoảng thời gian dài dưới tác động của", "options": {"A": "một nhân tố duy nhất.", "B": "nhiều nhân tố tự nhiên và hoạt động của con người.", "C": "riêng hoạt động của sinh vật.", "D": "riêng hoạt động của khí hậu."}, "answer": "B"}, {"id": 37, "question": "Sinh quyển là gì?", "options": {"A": "Lớp vỏ Trái Đất chỉ bao gồm đất và đá.", "B": "Toàn bộ sinh vật sinh sống trên Trái Đất cùng môi trường sống của chúng.", "C": "Lớp không khí bao quanh Trái Đất.", "D": "Lớp nước trên bề mặt Trái Đất."}, "answer": "B"}, {"id": 38, "question": "Những yếu tố khí hậu ảnh hưởng trực tiếp đến sự phát triển và phân bố sinh vật là", "options": {"A": "địa hình và đất.", "B": "dân cư và lao động.", "C": "nhiệt độ, nước, độ ẩm và ánh sáng.", "D": "khoáng sản và địa chất."}, "answer": "C"}, {"id": 39, "question": "Rừng nhiệt đới ẩm thường phân bố chủ yếu ở", "options": {"A": "vùng cực.", "B": "khu vực quanh xích đạo và vùng nhiệt đới ẩm.", "C": "vùng hoang mạc.", "D": "khu vực có khí hậu lạnh quanh năm."}, "answer": "B"}, {"id": 40, "question": "Vỏ đại dương thường mỏng hơn vỏ lục địa vì", "options": {"A": "được cấu tạo chủ yếu từ các loại đá trầm tích.", "B": "có thành phần và cấu trúc khác với vỏ lục địa.", "C": "luôn chịu tác động của sóng biển.", "D": "nằm ở độ cao thấp hơn mực nước biển."}, "answer": "B"}, {"id": 41, "question": "Nguyên nhân chủ yếu làm xuất hiện ngày và đêm luân phiên trên Trái Đất là", "options": {"A": "Trái Đất chuyển động quanh Mặt Trời.", "B": "Trái Đất có dạng hình cầu và tự quay quanh trục.", "C": "Mặt Trời chuyển động quanh Trái Đất.", "D": "trục Trái Đất nghiêng và không đổi hướng."}, "answer": "B"}, {"id": 42, "question": "Đâu không phải là hệ quả của chuyển động tự quay quanh trục của Trái Đất?", "options": {"A": "Sự luân phiên ngày đêm.", "B": "Sự hình thành các mùa.", "C": "Giờ trên Trái Đất và đường chuyển ngày quốc tế.", "D": "Giờ địa phương."}, "answer": "B"}, {"id": 43, "question": "Nguyên nhân chủ yếu tạo ra các mùa trong năm là", "options": {"A": "Trái Đất tự quay quanh trục.", "B": "Trái Đất chuyển động quanh Mặt Trời, trục nghiêng và giữ nguyên hướng nghiêng.", "C": "Mặt Trời thay đổi kích thước theo năm.", "D": "khoảng cách từ Trái Đất đến Mặt Trời luôn thay đổi."}, "answer": "B"}, {"id": 44, "question": "Tác động của nội lực thường làm cho địa hình", "options": {"A": "trở nên bằng phẳng hoàn toàn.", "B": "được nâng lên, hạ xuống hoặc biến dạng.", "C": "chỉ bị bào mòn.", "D": "chỉ được bồi tụ."}, "answer": "B"}, {"id": 45, "question": "Đâu không phải là kết quả tác động của ngoại lực đến địa hình?", "options": {"A": "Trở nên bằng phẳng hơn.", "B": "Được nâng lên, hạ xuống hoặc biến dạng.", "C": "Bị bào mòn.", "D": "Được bồi tụ."}, "answer": "B"}, {"id": 46, "question": "Tại sao nhiệt độ không khí lại giảm dần khi lên cao trong tầng đối lưu?", "options": {"A": "Do càng lên cao mật độ không khí càng thưa và xa bề mặt đất được bức xạ nhiệt.", "B": "Do gần Mặt Trời hơn.", "C": "Do áp cao đè nén.", "D": "Do gió thổi mạnh hơn."}, "answer": "A"}, {"id": 47, "question": "Vào mùa hạ, ở Việt Nam xuất hiện hiện tượng hiệu ứng phơn khô nóng ở duyên hải miền Trung chủ yếu do", "options": {"A": "gió mùa Tây Nam gặp dãy Trường Sơn bị biến tính khi vượt sườn.", "B": "gió Tín phong Bắc bán cầu.", "C": "ảnh hưởng của áp cao Xi-bia.", "D": "dòng biển lạnh ven bờ."}, "answer": "A"}, {"id": 48, "question": "Giải thích vì sao biên độ nhiệt ngày đêm ở hoang mạc lại rất lớn?", "options": {"A": "Do bề mặt cát khô ráo, thiếu mây che phủ nên hấp thụ và tỏa nhiệt cực nhanh.", "B": "Do nằm xa đại dương.", "C": "Do góc nhập xạ thay đổi lớn.", "D": "Do không có cây cối che chắn gió."}, "answer": "A"}, {"id": 49, "question": "Sự gặp nhau giữa dòng biển nóng và dòng biển lạnh thường tạo điều kiện thuận lợi cho", "options": {"A": "phát triển các ngư trường lớn.", "B": "hình thành núi cao.", "C": "giảm nguồn thức ăn của sinh vật biển.", "D": "làm mất hoàn toàn sóng biển."}, "answer": "A"}, {"id": 50, "question": "Vì sao khu vực có dòng biển lạnh thường có lượng mưa thấp?", "options": {"A": "Không khí trên dòng biển lạnh thường ít được cung cấp hơi nước, ổn định hơn.", "B": "Dòng biển lạnh làm tăng lượng bốc hơi.", "C": "Dòng biển lạnh làm tăng nhiệt độ không khí.", "D": "Dòng biển lạnh làm tăng lượng nước sông."}, "answer": "A"}, {"id": 51, "question": "Tại sao sông ngòi ở vùng Xích đạo có lượng nước lớn?", "options": {"A": "Do tuyết và băng tan khi nhiệt độ tăng vào mùa xuân.", "B": "Do mưa lớn quanh năm.", "C": "Do nước ngầm phun trào.", "D": "Do thủy điện xả lũ."}, "answer": "B"}, {"id": 52, "question": "Vì sao chế độ nước sông ở vùng khí hậu nhiệt đới gió mùa thường có sự phân hóa rõ rệt giữa mùa lũ và mùa cạn?", "options": {"A": "Do địa hình bằng phẳng.", "B": "Do lượng mưa phân bố theo mùa.", "C": "Do nhiệt độ luôn thấp.", "D": "Do nước ngầm không tồn tại."}, "answer": "B"}, {"id": 53, "question": "Khi Mặt Trời, Mặt Trăng và Trái Đất nằm gần như trên một đường thẳng, thủy triều thường có biên độ", "options": {"A": "nhỏ nhất.", "B": "lớn nhất.", "C": "không thay đổi.", "D": "bằng không."}, "answer": "B"}, {"id": 54, "question": "Vai trò quan trọng của rừng đối với chế độ nước sông là", "options": {"A": "làm tăng lượng nước biển.", "B": "điều hòa dòng chảy, hạn chế lũ và xói mòn đất.", "C": "làm giảm hoàn toàn lượng mưa.", "D": "ngăn chặn quá trình bốc hơi."}, "answer": "B"}, {"id": 55, "question": "Vì sao độ muối của nước biển ở vùng nhiệt đới khô hạn thường cao?", "options": {"A": "Vì lượng mưa lớn.", "B": "Vì bốc hơi mạnh, lượng mưa ít.", "C": "Vì có nhiều sông lớn đổ vào.", "D": "Vì nhiệt độ nước biển thấp."}, "answer": "B"}, {"id": 56, "question": "Vì sao độ muối của nước biển ở vùng cửa sông thường thấp hơn vùng biển khơi?", "options": {"A": "Do nước sông bổ sung một lượng lớn nước ngọt.", "B": "Do nước biển ở cửa sông luôn lạnh hơn.", "C": "Do sóng biển yếu hơn.", "D": "Do thủy triều không hoạt động."}, "answer": "A"}, {"id": 57, "question": "Nhiệt độ nước biển giảm dần theo chiều sâu chủ yếu do", "options": {"A": "ánh sáng Mặt Trời khó truyền xuống các tầng nước sâu.", "B": "nước biển ở tầng sâu luôn chuyển động nhanh.", "C": "độ muối tăng mạnh theo chiều sâu.", "D": "sóng biển không hoạt động ở tầng sâu."}, "answer": "A"}, {"id": 58, "question": "Vì sao thủy triều có biên độ nhỏ nhất (triều kém) khi Mặt Trăng, Trái Đất và Mặt Trời ở vị trí vuông góc với nhau?", "options": {"A": "Vì sức hút của Mặt Trăng và Mặt Trời triệt tiêu lẫn nhau một phần.", "B": "Vì Trái Đất ngừng tự quay quanh trục.", "C": "Vì gió thổi yếu trên bề mặt đại dương.", "D": "Vì nhiệt độ nước biển giảm mạnh."}, "answer": "A"}, {"id": 59, "question": "Vì sao sóng biển thường mạnh hơn khi gió thổi mạnh và kéo dài?", "options": {"A": "Vì gió truyền năng lượng cho mặt nước biển.", "B": "Vì nhiệt độ nước biển tăng nhanh.", "C": "Vì độ muối nước biển giảm.", "D": "Vì thủy triều ngừng hoạt động."}, "answer": "A"}, {"id": 60, "question": "Vì sao đất ở vùng nhiệt đới ẩm thường có quá trình phong hóa hóa học diễn ra mạnh?", "options": {"A": "Vì nhiệt độ cao và độ ẩm lớn.", "B": "Vì nhiệt độ thấp và ít mưa.", "C": "Vì không có sinh vật.", "D": "Vì địa hình luôn bằng phẳng."}, "answer": "A"}, {"id": 61, "question": "Vì sao đá mẹ có ảnh hưởng đến thành phần khoáng vật của đất?", "options": {"A": "Vì đá mẹ cung cấp vật chất vô cơ cho quá trình hình thành đất.", "B": "Vì đá mẹ tạo ra toàn bộ chất hữu cơ trong đất.", "C": "Vì đá mẹ quyết định lượng mưa.", "D": "Vì đá mẹ quyết định độ cao địa hình."}, "answer": "A"}, {"id": 62, "question": "Vì sao đất ở sườn dốc thường dễ bị xói mòn hơn đất ở địa hình bằng phẳng?", "options": {"A": "Vì nước chảy tràn trên sườn dốc nhanh, dễ cuốn trôi lớp đất mặt.", "B": "Vì sườn dốc luôn có lượng mưa thấp.", "C": "Vì sườn dốc không có sinh vật.", "D": "Vì sườn dốc không chịu tác động của trọng lực."}, "answer": "A"}, {"id": 63, "question": "Vai trò của vi sinh vật trong quá trình hình thành đất là", "options": {"A": "phân giải chất hữu cơ, góp phần tạo mùn và giải phóng chất dinh dưỡng.", "B": "làm mất hoàn toàn chất dinh dưỡng.", "C": "ngăn cản phong hóa đá.", "D": "làm đất không có độ ẩm."}, "answer": "A"}, {"id": 64, "question": "Địa hình có ảnh hưởng đến sự phân bố đất theo độ cao chủ yếu do", "options": {"A": "khí hậu và thảm thực vật thay đổi theo độ cao.", "B": "đá mẹ biến mất hoàn toàn khi lên cao.", "C": "trọng lực không còn tác động.", "D": "lượng muối trong đất luôn tăng theo độ cao."}, "answer": "A"}, {"id": 65, "question": "Một học sinh quan sát thấy vào mùa hè, ngày dài hơn đêm ở Việt Nam. Nguyên nhân chủ yếu là", "options": {"A": "Việt Nam nằm ở bán cầu Bắc và bán cầu Bắc ngả về phía Mặt Trời.", "B": "Trái Đất gần Mặt Trời hơn vào mùa hè.", "C": "Trái Đất quay nhanh hơn vào mùa hè.", "D": "Mặt Trời phát sáng mạnh hơn vào mùa hè."}, "answer": "A"}, {"id": 66, "question": "Khi xảy ra động đất mạnh ở khu vực ranh giới hai mảng kiến tạo, biện pháp nào sau đây giúp giảm thiểu thiệt hại?", "options": {"A": "Xây dựng nhà ở trên nền đất yếu.", "B": "Không cần xây dựng phương án sơ tán.", "C": "Xây dựng công trình theo tiêu chuẩn kháng chấn và chuẩn bị phương án ứng phó.", "D": "Tập trung dân cư đông hơn tại khu vực có nguy cơ."}, "answer": "C"}, {"id": 67, "question": "Một khu vực có các lớp đá bị uốn cong thành nếp lồi và nếp lõm. Đây là kết quả chủ yếu của", "options": {"A": "quá trình bồi tụ.", "B": "lực nén ép của nội lực.", "C": "quá trình phong hóa.", "D": "hoạt động của dòng chảy."}, "answer": "B"}, {"id": 68, "question": "Một khu vực nằm gần nơi hai mảng kiến tạo trượt ngang qua nhau. Hiện tượng địa chất nào có khả năng xảy ra cao?", "options": {"A": "Động đất.", "B": "Bồi tụ phù sa.", "C": "Hình thành đồng bằng châu thổ.", "D": "Phong hóa sinh học."}, "answer": "A"}, {"id": 69, "question": "Biết nhiệt độ chân núi sườn đón gió (0 m) là 30°C, đỉnh núi cao 2.000 m. Cứ lên cao 100 m nhiệt độ giảm 0,6°C, nhiệt độ trên đỉnh núi là bao nhiêu?", "options": {"A": "18°C.", "B": "20°C.", "C": "22°C.", "D": "12°C."}, "answer": "A"}, {"id": 70, "question": "Một hồ chứa có dung tích 120 triệu m³. Trong mùa khô, hồ cung cấp 3 triệu m³ nước mỗi ngày. Sau 20 ngày, lượng nước đã cung cấp là", "options": {"A": "30 triệu m³.", "B": "40 triệu m³.", "C": "60 triệu m³.", "D": "90 triệu m³."}, "answer": "C"}, {"id": 71, "question": "Một con sông có lưu lượng mùa lũ là 900 m³/s, mùa cạn là 300 m³/s. Lưu lượng mùa lũ gấp bao nhiêu lần mùa cạn?", "options": {"A": "2 lần.", "B": "3 lần.", "C": "4 lần.", "D": "5 lần."}, "answer": "B"}, {"id": 72, "question": "Một khu vực có lượng mưa trung bình năm là 2.000 mm, lượng bốc hơi là 800 mm. Lượng nước còn lại theo cân bằng mưa – bốc hơi là", "options": {"A": "800 mm.", "B": "1.000 mm.", "C": "1.200 mm.", "D": "2.800 mm."}, "answer": "C"}, {"id": 73, "question": "Một mẫu nước biển có khối lượng 1.000 g, chứa 35 g muối hòa tan. Độ muối của mẫu nước biển là", "options": {"A": "25‰.", "B": "30‰.", "C": "35‰.", "D": "40‰."}, "answer": "C"}, {"id": 74, "question": "Một ngọn núi có độ cao 2.500 m, nhiệt độ ở chân núi (500 m) là 28°C. Cứ lên cao 100 m, nhiệt độ giảm trung bình 0,6°C. Nhiệt độ ở đỉnh núi là bao nhiêu?", "options": {"A": "12°C.", "B": "14°C.", "C": "16°C.", "D": "18°C."}, "answer": "C"}, {"id": 75, "question": "Một khu đất có diện tích 2 ha. Nếu mỗi ha cần 10 tấn phân hữu cơ thì tổng lượng phân cần sử dụng là", "options": {"A": "10 tấn.", "B": "15 tấn.", "C": "20 tấn.", "D": "25 tấn."}, "answer": "C"}, {"id": 76, "question": "Một thửa ruộng có diện tích 20 ha, mỗi ha bón 5 tấn phân hữu cơ. Tổng lượng phân cần dùng là", "options": {"A": "50 tấn.", "B": "100 tấn.", "C": "150 tấn.", "D": "200 tấn."}, "answer": "B"}, {"id": 77, "question": "Một khu đất có diện tích 3 ha, lượng phân bón được sử dụng là 9 tấn. Lượng phân bón trung bình trên mỗi ha là", "options": {"A": "2 tấn/ha.", "B": "3 tấn/ha.", "C": "4 tấn/ha.", "D": "5 tấn/ha."}, "answer": "B"}, {"id": 78, "question": "Một khu vực có 80 ha đất bị xói mòn. Sau khi thực hiện các biện pháp bảo vệ, diện tích đất bị xói mòn giảm còn 50 ha. Diện tích đất được hạn chế xói mòn là", "options": {"A": "20 ha.", "B": "25 ha.", "C": "30 ha.", "D": "35 ha."}, "answer": "C"}, {"id": 79, "question": "Một trang trại có diện tích 12 ha. Nếu 30% diện tích được trồng cây che phủ đất thì diện tích trồng cây che phủ là", "options": {"A": "2,6 ha.", "B": "3,6 ha.", "C": "4,6 ha.", "D": "5,6 ha."}, "answer": "B"}, {"id": 80, "question": "Một khu vực có 200 ha đất canh tác, trong đó 30 ha bị thoái hóa. Tỉ lệ diện tích đất bị thoái hóa là", "options": {"A": "10%.", "B": "15%.", "C": "20%.", "D": "25%."}, "answer": "B"}], "tf": [{"id": 81, "question": "Trái Đất tự quay quanh trục sinh ra nhiều hệ quả địa lí quan trọng.", "items": [{"label": "a", "text": "Lực Cô-ri-ô-lit làm vật thể chuyển động ở bán cầu Bắc lệch về bên phải.", "answer": true}, {"label": "b", "text": "Trái Đất tự quay theo hướng từ Đông sang Tây.", "answer": false}, {"label": "c", "text": "Giờ địa phương giống nhau tại các điểm cùng kinh tuyến.", "answer": true}, {"label": "d", "text": "Bề mặt Trái Đất chia làm 24 múi giờ.", "answer": true}]}, {"id": 82, "question": "Vận động kiến tạo tạo nên sự thay đổi bề mặt Trái Đất.", "items": [{"label": "a", "text": "Uốn nếp xảy ra ở vùng đá cứng.", "answer": false}, {"label": "b", "text": "Đứt gãy sinh ra địa hào, địa lũy.", "answer": true}, {"label": "c", "text": "Nội lực có xu hướng san bằng địa hình gồ ghề.", "answer": false}, {"label": "d", "text": "Động đất, núi lửa gắn liền với hoạt động của nội lực.", "answer": true}]}, {"id": 83, "question": "Quá trình phong hóa gồm ba hình thức chủ yếu: phong hóa lí học, phong hóa hóa học và phong hóa sinh học.", "items": [{"label": "a", "text": "Phong hóa lí học là quá trình phá vỡ đá thành các khối, mảnh nhỏ.", "answer": true}, {"label": "b", "text": "Phong hóa hóa học làm biến đổi thành phần và tính chất lí học của đá.", "answer": false}, {"label": "c", "text": "Phong hóa sinh học không có sự tham gia của thực vật.", "answer": false}, {"label": "d", "text": "Nước, nhiệt độ và sinh vật là những nhân tố tham gia vào quá trình phong hóa.", "answer": true}]}, {"id": 84, "question": "Đất là lớp vật chất tơi xốp nằm trên bề mặt lục địa, được hình thành do quá trình phong hóa đá và các quá trình khác.", "items": [{"label": "a", "text": "Đất gồm các thành phần khoáng vật, chất hữu cơ, nước và không khí.", "answer": true}, {"label": "b", "text": "Đất chỉ được hình thành từ quá trình phong hóa đá, không chịu tác động của sinh vật.", "answer": false}, {"label": "c", "text": "Độ phì của đất là khả năng cung cấp nước, chất dinh dưỡng và các điều kiện cần thiết cho thực vật sinh trưởng.", "answer": true}, {"label": "d", "text": "Thành phần khoáng vật chiếm tỉ lệ lớn trong đất.", "answer": true}]}, {"id": 85, "question": "Một khối không khí ẩm di chuyển từ biển vào đất liền và gặp dãy núi:", "items": [{"label": "a", "text": "Không khí ẩm bị đẩy lên cao ở sườn đón gió.", "answer": true}, {"label": "b", "text": "Khi lên cao, không khí thường lạnh đi.", "answer": true}, {"label": "c", "text": "Sườn khuất gió luôn có lượng mưa lớn hơn sườn đón gió.", "answer": false}, {"label": "d", "text": "Địa hình góp phần tạo ra sự khác biệt về lượng mưa giữa hai sườn núi.", "answer": true}]}, {"id": 86, "question": "Sóng biển, thủy triều và dòng biển là những hình thức vận động chủ yếu của nước biển và đại dương.", "items": [{"label": "a", "text": "Sóng biển chủ yếu được hình thành do tác động của gió trên mặt nước.", "answer": true}, {"label": "b", "text": "Thủy triều là hiện tượng nước biển dâng lên và hạ xuống theo chu kì, chủ yếu do sức hút của Mặt Trăng và Mặt Trời.", "answer": true}, {"label": "c", "text": "Dòng biển nóng thường xuất phát từ vùng vĩ độ cao và chảy về vùng xích đạo.", "answer": false}, {"label": "d", "text": "Các dòng biển nóng và lạnh có ảnh hưởng đến khí hậu của những vùng ven biển mà chúng đi qua.", "answer": true}]}, {"id": 87, "question": "Về tác động của con người đến nguồn nước:", "items": [{"label": "a", "text": "Xây dựng hồ chứa có thể góp phần điều tiết dòng chảy.", "answer": true}, {"label": "b", "text": "Xả chất thải chưa xử lí vào sông có thể không gây ô nhiễm nước.", "answer": false}, {"label": "c", "text": "Bảo vệ rừng đầu nguồn góp phần bảo vệ nguồn nước.", "answer": true}, {"label": "d", "text": "Khai thác nước ngầm quá mức luôn làm tăng trữ lượng nước ngầm.", "answer": false}]}, {"id": 88, "question": "Sự phân bố sinh vật trên Trái Đất chịu ảnh hưởng của nhiều nhân tố tự nhiên và hoạt động của con người.", "items": [{"label": "a", "text": "Nhiệt độ và độ ẩm là những nhân tố khí hậu có ảnh hưởng lớn đến sự phân bố sinh vật.", "answer": true}, {"label": "b", "text": "Đất là môi trường sống và nguồn cung cấp chất dinh dưỡng cho nhiều loài sinh vật.", "answer": true}, {"label": "c", "text": "Địa hình không ảnh hưởng đến sự phân bố sinh vật trên Trái Đất.", "answer": false}, {"label": "d", "text": "Con người có thể làm thay đổi sự phân bố và thành phần các loài sinh vật.", "answer": true}]}, {"id": 89, "question": "Một địa phương có diện tích rừng tự nhiên bị thu hẹp do khai thác và chuyển đổi mục đích sử dụng đất.", "items": [{"label": "a", "text": "Mất rừng có thể làm suy giảm nơi cư trú của sinh vật.", "answer": true}, {"label": "b", "text": "Đa dạng sinh học có nguy cơ suy giảm.", "answer": true}, {"label": "c", "text": "Phục hồi rừng có thể góp phần cải thiện hệ sinh thái.", "answer": true}, {"label": "d", "text": "Khai thác rừng không kiểm soát luôn làm tăng đa dạng sinh học.", "answer": false}]}, {"id": 90, "question": "Một khu vực ven biển nhiệt đới có khí hậu nóng ẩm, lượng mưa lớn. Những năm gần đây, diện tích rừng ngập mặn bị thu hẹp do khai thác; đất bị xói mòn, hệ sinh thái ven biển suy giảm đa dạng sinh học.", "items": [{"label": "a", "text": "Khí hậu nóng ẩm tạo điều kiện thuận lợi cho nhiều loài sinh vật sinh trưởng và phát triển.", "answer": true}, {"label": "b", "text": "Việc chặt phá rừng làm giảm khả năng giữ đất, góp phần gia tăng xói mòn và rửa trôi đất.", "answer": true}, {"label": "c", "text": "Khai thác thủy sản quá mức không ảnh hưởng đến cân bằng sinh thái biển.", "answer": false}, {"label": "d", "text": "Bảo vệ rừng ngập mặn và khai thác tài nguyên biển hợp lí góp phần bảo vệ môi trường và duy trì đa dạng sinh học.", "answer": true}]}], "short": [{"id": 91, "question": "Tại Luân Đôn (nước Anh) thuộc múi giờ số 0 đang là 12 giờ 00 phút. Hỏi tại Hà Nội (Việt Nam) thuộc múi giờ số 7 đang là mấy giờ cùng ngày?", "table": null, "table_title": null, "answer": "19", "explanation": "Chênh lệch 7 múi giờ => 12 + 7 = 19 giờ."}, {"id": 92, "question": "Căn cứ vào bảng số liệu sau, hãy tính biên độ nhiệt trung bình tại Huế năm 2022 (đơn vị: °C).", "table": [["Địa điểm", "Tháng 1", "Tháng 7"], ["Huế", "19,4", "29,4"]], "table_title": "Nhiệt độ trung bình tháng 1 và tháng 7 tại Huế năm 2022 (°C)", "answer": "10", "explanation": "Biên độ nhiệt năm = 29,4 − 19,4 = 10°C."}, {"id": 93, "question": "Tại trạm khí tượng Hà Nội, nhiệt độ trung bình tháng 1 (thấp nhất) là 16,4°C và tháng 7 (cao nhất) là 28,9°C. Biên độ nhiệt độ trung bình giữa tháng có nhiệt độ cao nhát và thấp nhất của Hà Nội là bao nhiêu °C? (làm tròn đến chữ số thập phân thứ nhất).", "table": null, "table_title": null, "answer": "12,5", "explanation": "Biên độ nhiệt năm = 28,9 − 16,4 = 12,5°C."}, {"id": 94, "question": "Căn cứ vào bảng độ ẩm không khí trung bình các tháng tại trạm quan trắc Huế năm 2023, hãy cho biết chênh lệch giữa tháng cao nhất và thấp nhất là bao nhiêu %?", "table": [["Tháng", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], ["Độ ẩm", "93", "91", "87", "86", "82", "79", "77", "75", "87", "93", "91", "94"]], "table_title": "Độ ẩm không khí trung bình các tháng tại Huế năm 2023 (%)", "answer": "19", "explanation": "Tháng 12 cao nhất (94%), tháng 8 thấp nhất (75%). Chênh lệch = 94 − 75 = 19%."}, {"id": 95, "question": "Ở độ cao mực nước biển (0 m), trạm khí tượng A đo được nhiệt độ 30°C. Theo quy luật giảm nhiệt trong tầng đối lưu (giảm 0,6°C/100 m), một khinh khí cầu bay lên độ cao 3.000 m sẽ ghi nhận nhiệt độ bao nhiêu °C?", "table": null, "table_title": null, "answer": "12", "explanation": "T = 30 − (3.000 / 100 × 0,6) = 30 − 18 = 12°C."}, {"id": 96, "question": "Căn cứ vào bảng số liệu nhiệt độ trung bình tháng năm 2023 tại Hà Nội, hãy tính nhiệt độ trung bình các tháng nóng (từ tháng 4 đến tháng 10) năm 2023 ở trạm Hà Nội (°C, làm tròn đến một chữ số thập phân).", "table": [["Tháng", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], ["Nhiệt độ", "18,2", "20,7", "22,7", "25,5", "29,5", "30,4", "31,5", "29,8", "29,1", "27,8", "24,4", "19,8"]], "table_title": "Nhiệt độ trung bình tháng năm 2023 tại trạm Hà Nội (°C)", "answer": "29,1", "explanation": "TB = (25,5 + 29,5 + 30,4 + 31,5 + 29,8 + 29,1 + 27,8) / 7 = 203,6 / 7 ≈ 29,1°C."}, {"id": 97, "question": "Năm 2023, tổng diện tích rừng nước ta là 14,9 triệu ha, trong đó diện tích rừng tự nhiên là 10,1 triệu ha. Tỉ lệ diện tích rừng tự nhiên chiếm bao nhiêu %? (làm tròn đến một chữ số thập phân).", "table": null, "table_title": null, "answer": "67,8", "explanation": "(10,1 × 100) / 14,9 ≈ 67,8%."}, {"id": 98, "question": "Tổng lượng nước trong thủy quyển ước tính 1.386 triệu km³. Trong đó nước ngọt chiếm 2,5%. Thể tích nước ngọt trên Trái Đất là bao nhiêu triệu km³? (làm tròn đến một chữ số thập phân).", "table": null, "table_title": null, "answer": "34,7", "explanation": "1.386 × 2,5% = 34,65 ≈ 34,7 triệu km³."}, {"id": 99, "question": "Trạm thủy văn ghi nhận lưu lượng nước sông trung bình năm là 850 m³/s. Tổng lượng dòng chảy trong cả năm (365 ngày) đổ ra biển là bao nhiêu tỉ m³? (làm tròn đến một chữ số thập phân).", "table": null, "table_title": null, "answer": "26,8", "explanation": "850 × 86.400 × 365 = 26.805.600.000 m³ ≈ 26,8 tỉ m³."}, {"id": 100, "question": "Một hồ nước mặn nhân tạo có độ muối là 32‰. Bơm vào hồ 5.000 tấn nước biển đó. Khối lượng muối hòa tan có trong lượng nước biển này là bao nhiêu tấn?", "table": null, "table_title": null, "answer": "160", "explanation": "5.000 × 32‰ = 160 tấn."}, {"id": 101, "question": "Khối khí bốc lên từ chân núi sườn đón gió (độ cao 0 m, nhiệt độ 28°C) lên đỉnh núi cao 3.000 m (giảm 0,6°C/100 m). Nhiệt độ tại đỉnh núi là bao nhiêu °C?  (làm tròn đến hàng đơn vị).", "table": null, "table_title": null, "answer": "10", "explanation": "28 − (3.000 / 100 × 0,6) = 10°C."}, {"id": 102, "question": "Từ đỉnh núi cao 3.000 m (10°C) vượt sang sườn khuất gió xuống chân núi ở độ cao 0 m (tăng 1,0°C/100 m), nhiệt độ tại chân núi sườn khuất gió là bao nhiêu °C? (làm tròn đến hàng đơn vị).", "table": null, "table_title": null, "answer": "40", "explanation": "10 + (3.000 / 100 × 1,0) = 40°C."}, {"id": 103, "question": "Một vùng có diện tích tự nhiên 200.000 km², diện tích rừng che phủ là 90.000 km². Tỉ lệ che phủ rừng đạt bao nhiêu %? (làm tròn đến hàng đơn vị).", "table": null, "table_title": null, "answer": "45", "explanation": "(90.000 / 200.000) × 100 = 45%."}, {"id": 104, "question": "Năm 2022, tổng diện tích đất tự nhiên của tỉnh B là 60.000 km², diện tích đất có rừng là 22.500 km². Tính tỉ lệ che phủ rừng của tỉnh B (%, làm tròn đến hàng đơn vị).", "table": null, "table_title": null, "answer": "38", "explanation": "(22.500 / 60.000) × 100 = 38%."}, {"id": 105, "question": "Sinh khối của rừng mưa nhiệt đới đạt khoảng 500 tấn/ha, thảo nguyên ôn đới đạt khoảng 25 tấn/ha. Sinh khối rừng mưa nhiệt đới gấp bao nhiêu lần thảo nguyên ôn đới? (làm tròn đến hàng đơn vị).", "table": null, "table_title": null, "answer": "20", "explanation": "500 / 25 = 20 lần."}, {"id": 106, "question": "Đỉnh Phan-xi-păng cao 3.143 m. Nếu chân núi (độ cao 343 m) có nhiệt độ 24,8°C thì nhiệt độ tại đỉnh núi là bao nhiêu °C? (làm tròn đến hàng đơn vị).", "table": null, "table_title": null, "answer": "8", "explanation": "24,8 − [(3.143 − 343) / 100 × 0,6] = 8,0°C."}, {"id": 107, "question": "Khối khí ẩm vượt dãy núi cao 2.000 m từ chân núi đón gió (200 m, nhiệt độ 27°C) sang chân núi khuất gió (200 m). Nhiệt độ tại chân núi khuất gió là bao nhiêu °C? (lên ẩm giảm 0,6°C/100 m; xuống khô tăng 1,0°C/100 m). (làm tròn đến một chữ số thập phân).", "table": null, "table_title": null, "answer": "34,2", "explanation": "Lên đỉnh: 27 − 18 × 0,6 = 16,2°C; xuống chân khuất gió: 16,2 + 18 × 1,0 = 34,2°C."}, {"id": 108, "question": "Trong 34,7 triệu km³ nước ngọt trên Trái Đất, các tảng băng chiếm 68,7%. Lượng nước ngọt dạng băng tuyết là bao nhiêu triệu km³? (làm tròn đến một chữ số thập phân).", "table": null, "table_title": null, "answer": "23,8", "explanation": "34,7 × 68,7% = 23,8389 ≈ 23,8 triệu km³."}, {"id": 109, "question": "Lưu vực sông M có diện tích 40.000 km², tổng lượng mưa trung bình năm 1.500 mm, hệ số dòng chảy 0,6. Tính tổng lượng dòng chảy năm của sông M (tỉ m³)? (làm tròn đến hàng đơn vị).", "table": null, "table_title": null, "answer": "36", "explanation": "Lượng mưa = 40.000 km² × 1,5 m = 60 tỉ m³; dòng chảy = 60 × 0,6 = 36 tỉ m³."}, {"id": 110, "question": "Một cơn sóng thần phát sinh cách bờ biển 1.200 km với vận tốc trung bình 750 km/h. Sau bao nhiêu phút sóng thần sẽ tới bờ biển? (làm tròn đến hàng đơn vị).", "table": null, "table_title": null, "answer": "96", "explanation": "t = 1.200 / 750 = 1,6 giờ = 96 phút."}]};
+
+let state = {
+  mode: 'practice', // 'practice' | 'exam'
+  scope: 'all',
+  timeLimitMin: 45,
+  secondsLeft: 0,
+  submitted: false,
+  filter: 'all',
+  questions: [], // normalized list
+  answers: {},   // key: qUid -> value (MCQ: 'A', TF: {a:true,...}, Short: '19')
+  flags: {},     // key: qUid -> bool
+  checkedPractice: {} // key: qUid -> bool (for short answer check button in practice mode)
+};
+
+let timerInterval = null;
+
+const APP_PASS = 'phucdepzai';
+
+function togglePassView() {
+  const inp = document.getElementById('lockPassInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function unlockApp() {
+  const val = (document.getElementById('lockPassInput').value || '').trim();
+  const err = document.getElementById('lockError');
+  if (val === APP_PASS) {
+    sessionStorage.setItem('geo10_unlocked', '1');
+    document.getElementById('lockScreen').classList.add('hidden');
+    err.textContent = '';
+  } else {
+    err.textContent = '❌ Mật khẩu không đúng, vui lòng thử lại!';
+    document.getElementById('lockPassInput').focus();
+  }
+}
+
+function init() {
+  const savedTheme = localStorage.getItem('geo10_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  if (sessionStorage.getItem('geo10_unlocked') === '1') {
+    document.getElementById('lockScreen').classList.add('hidden');
+  }
+  selectMode('practice');
+  checkSavedSession();
+  renderHistory();
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('geo10_theme', next);
+}
+
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+  document.getElementById('timeField').style.opacity = m === 'exam' ? '1' : '0.55';
+  if (m === 'practice') document.getElementById('timeSelect').value = '0';
+  else if (document.getElementById('timeSelect').value === '0') document.getElementById('timeSelect').value = '45';
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuestionList(scope, shuffleQ, shuffleOpt) {
+  let mcq = RAW_DATA.mcq.map(q => ({ ...q, type: 'mcq', uid: 'mcq_' + q.id }));
+  let tf = RAW_DATA.tf.map(q => ({ ...q, type: 'tf', uid: 'tf_' + q.id }));
+  let short = RAW_DATA.short.map(q => ({ ...q, type: 'short', uid: 'short_' + q.id }));
+
+  if (scope === 'std_exam') {
+    mcq = shuffleArr(mcq).slice(0, 18);
+    tf = shuffleArr(tf).slice(0, 4);
+    short = shuffleArr(short).slice(0, 6);
+  } else if (scope === 'p1') {
+    tf = []; short = [];
+  } else if (scope === 'p2') {
+    mcq = []; short = [];
+  } else if (scope === 'p3') {
+    mcq = []; tf = [];
+  }
+
+  if (shuffleQ) {
+    mcq = shuffleArr(mcq);
+    tf = shuffleArr(tf);
+    short = shuffleArr(short);
+  }
+
+  if (shuffleOpt) {
+    const letters = ['A', 'B', 'C', 'D'];
+    mcq = mcq.map(q => {
+      const entries = letters.map(l => ({ orig: l, text: q.options[l] }));
+      const mixed = shuffleArr(entries);
+      const newOpts = {};
+      let newAns = q.answer;
+      mixed.forEach((item, idx) => {
+        const l = letters[idx];
+        newOpts[l] = item.text;
+        if (item.orig === q.answer) newAns = l;
+      });
+      return { ...q, options: newOpts, answer: newAns };
+    });
+  }
+
+  return [...mcq, ...tf, ...short];
+}
+
+function startSession() {
+  const scope = document.getElementById('scopeSelect').value;
+  const shuffleQ = document.getElementById('chkShuffleQ').checked;
+  const shuffleOpt = document.getElementById('chkShuffleOpt').checked;
+  const timeMin = state.mode === 'exam' ? parseInt(document.getElementById('timeSelect').value || '0', 10) : 0;
+
+  state.scope = scope;
+  state.timeLimitMin = timeMin;
+  state.secondsLeft = timeMin * 60;
+  state.submitted = false;
+  state.filter = 'all';
+  state.questions = buildQuestionList(scope, shuffleQ, shuffleOpt);
+  state.answers = {};
+  state.flags = {};
+  state.checkedPractice = {};
+
+  enterWorkspace();
+}
+
+function resumeSession() {
+  const raw = localStorage.getItem('geo10_active_session');
+  if (!raw) return;
+  try {
+    state = JSON.parse(raw);
+    enterWorkspace();
+  } catch (e) {
+    alert('Không thể khôi phục phiên làm bài cũ.');
+  }
+}
+
+function enterWorkspace() {
+  document.getElementById('setupScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btnMobileGrid').classList.remove('hidden');
+  document.getElementById('btnCloseSidebar').classList.remove('hidden');
+  document.getElementById('topbarSub').textContent =
+    (state.mode === 'exam' ? 'Thi thử (Azota)' : 'Ôn luyện') + ` · ${state.questions.length} câu`;
+
+  document.getElementById('resultBanner').classList.toggle('hidden', !state.submitted);
+  document.getElementById('btnSubmit').classList.toggle('hidden', state.submitted);
+  document.getElementById('pillWrong').classList.toggle('hidden', !state.submitted && state.mode === 'exam');
+  document.getElementById('btnRetryWrong').classList.toggle('hidden', !state.submitted);
+
+  startTimer();
+  renderQuestions();
+  renderGrid();
+  saveActiveSession();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  const pill = document.getElementById('timerPill');
+  if (state.mode !== 'exam' || state.timeLimitMin <= 0 || state.submitted) {
+    pill.classList.add('hidden');
+    return;
+  }
+  pill.classList.remove('hidden');
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    state.secondsLeft--;
+    updateTimerUI();
+    if (state.secondsLeft % 5 === 0) saveActiveSession();
+    if (state.secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      alert('⏰ Đã hết thời gian làm bài! Hệ thống tự động nộp bài.');
+      submitExam();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const m = Math.floor(Math.max(0, state.secondsLeft) / 60);
+  const s = Math.max(0, state.secondsLeft) % 60;
+  document.getElementById('timerText').textContent =
+    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  document.getElementById('timerPill').classList.toggle('urgent', state.secondsLeft <= 120);
+}
+
+function saveActiveSession() {
+  localStorage.setItem('geo10_active_session', JSON.stringify(state));
+}
+
+function checkSavedSession() {
+  const raw = localStorage.getItem('geo10_active_session');
+  document.getElementById('btnResume').classList.toggle('hidden', !raw);
+}
+
+function normalizeNumStr(str) {
+  return String(str || '').trim().replace(/\s+/g, '').replace(/,/g, '.').toLowerCase();
+}
+
+function isQuestionAnswered(q) {
+  const ans = state.answers[q.uid];
+  if (q.type === 'mcq') return !!ans;
+  if (q.type === 'tf') return ans && Object.keys(ans).length === 4;
+  if (q.type === 'short') return ans !== undefined && String(ans).trim() !== '';
+  return false;
+}
+
+function isQuestionCorrect(q) {
+  const ans = state.answers[q.uid];
+  if (q.type === 'mcq') return ans === q.answer;
+  if (q.type === 'tf') {
+    if (!ans) return false;
+    return q.items.every(it => ans[it.label] === it.answer);
+  }
+  if (q.type === 'short') {
+    return normalizeNumStr(ans) === normalizeNumStr(q.answer);
+  }
+  return false;
+}
+
+function getTfScore(q) {
+  const ans = state.answers[q.uid] || {};
+  let right = 0;
+  q.items.forEach(it => {
+    if (ans[it.label] === it.answer) right++;
+  });
+  if (right === 1) return 0.1;
+  if (right === 2) return 0.25;
+  if (right === 3) return 0.5;
+  if (right === 4) return 1.0;
+  return 0;
+}
+
+function setFilter(f, btn) {
+  state.filter = f;
+  document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderQuestions();
+}
+
+function toggleFlag(uid) {
+  state.flags[uid] = !state.flags[uid];
+  saveActiveSession();
+  renderQuestions();
+  renderGrid();
+}
+
+function selectMcq(uid, letter) {
+  if (state.submitted) return;
+  if (state.mode === 'practice' && state.answers[uid]) return; // lock once answered in practice
+  state.answers[uid] = letter;
+  saveActiveSession();
+  renderQuestions();
+  renderGrid();
+}
+
+function selectTf(uid, label, val) {
+  if (state.submitted) return;
+  if (!state.answers[uid]) state.answers[uid] = {};
+  if (state.mode === 'practice' && state.answers[uid][label] !== undefined) return;
+  state.answers[uid][label] = val;
+  saveActiveSession();
+  renderQuestions();
+  renderGrid();
+}
+
+function inputShort(uid, val) {
+  if (state.submitted) return;
+  state.answers[uid] = val;
+  saveActiveSession();
+  renderGrid();
+}
+
+function checkShortPractice(uid) {
+  state.checkedPractice[uid] = true;
+  saveActiveSession();
+  renderQuestions();
+  renderGrid();
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  const keyword = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+  let html = '';
+  let lastType = '';
+  let visibleCount = 0;
+
+  state.questions.forEach((q, idx) => {
+    const answered = isQuestionAnswered(q);
+    const revealed = state.submitted || (state.mode === 'practice' && (q.type === 'mcq' ? answered : q.type === 'short' ? state.checkedPractice[q.uid] : false));
+
+    if (state.filter === 'unanswered' && answered) return;
+    if (state.filter === 'flagged' && !state.flags[q.uid]) return;
+    if (state.filter === 'wrong') {
+      if (q.type === 'tf') {
+        const ans = state.answers[q.uid] || {};
+        if (q.items.every(it => ans[it.label] === it.answer)) return;
+      } else if (isQuestionCorrect(q)) return;
+    }
+    if (keyword) {
+      const hay = (q.question + ' ' + JSON.stringify(q.options || q.items || '')).toLowerCase();
+      if (!hay.includes(keyword)) return;
+    }
+
+    if (q.type !== lastType) {
+      lastType = q.type;
+      const titleMap = {
+        mcq: 'PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN',
+        tf: 'PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI',
+        short: 'PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN'
+      };
+      html += `<div class="section-banner"><span>${titleMap[q.type]}</span></div>`;
+    }
+
+    visibleCount++;
+    const isFlag = !!state.flags[q.uid];
+    html += `<div class="q-card ${isFlag ? 'flagged' : ''}" id="card_${q.uid}">`;
+    html += `<div class="q-head">
+      <div class="q-num">
+        <span>Câu ${idx + 1}</span>
+        <span class="q-type-tag">Gốc: Câu ${q.id}</span>
+      </div>
+      <button class="flag-btn ${isFlag ? 'active' : ''}" onclick="toggleFlag('${q.uid}')">${isFlag ? '🚩 Đã gắn cờ' : '🏳️ Gắn cờ'}</button>
+    </div>`;
+    html += `<div class="q-text">${escHtml(q.question)}</div>`;
+
+    if (q.type === 'mcq') {
+      const userAns = state.answers[q.uid];
+      const showRes = state.submitted || (state.mode === 'practice' && !!userAns);
+      html += `<div class="options-list">`;
+      ['A', 'B', 'C', 'D'].forEach(l => {
+        let cls = 'opt-btn';
+        if (showRes) {
+          if (l === q.answer) cls += ' correct';
+          else if (userAns === l) cls += ' wrong';
+        } else if (userAns === l) {
+          cls += ' selected';
+        }
+        html += `<button class="${cls}" onclick="selectMcq('${q.uid}', '${l}')" ${showRes ? 'disabled' : ''}>
+          <span class="opt-letter">${l}</span>
+          <span>${escHtml(q.options[l])}</span>
+        </button>`;
+      });
+      html += `</div>`;
+      if (showRes && userAns !== q.answer) {
+        html += `<div class="explain-box">💡 Đáp án đúng: <strong>${q.answer}. ${escHtml(q.options[q.answer])}</strong></div>`;
+      }
+    } else if (q.type === 'tf') {
+      const userAns = state.answers[q.uid] || {};
+      html += `<div class="tf-list">`;
+      q.items.forEach(it => {
+        const picked = userAns[it.label];
+        const showItemRes = state.submitted || (state.mode === 'practice' && picked !== undefined);
+        let rowCls = 'tf-row';
+        if (showItemRes) rowCls += (picked === it.answer ? ' correct' : ' wrong');
+        html += `<div class="${rowCls}">
+          <div class="tf-statement"><strong>${it.label})</strong> ${escHtml(it.text)} ${showItemRes ? `<span style="margin-left:6px;font-weight:700;">(${it.answer ? 'Đúng' : 'Sai'})</span>` : ''}</div>
+          <div class="tf-choices">
+            <button class="tf-btn ${picked === true ? 'selected-true' : ''}" onclick="selectTf('${q.uid}','${it.label}',true)" ${showItemRes ? 'disabled' : ''}>Đúng</button>
+            <button class="tf-btn ${picked === false ? 'selected-false' : ''}" onclick="selectTf('${q.uid}','${it.label}',false)" ${showItemRes ? 'disabled' : ''}>Sai</button>
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+    } else if (q.type === 'short') {
+      if (q.table) {
+        html += `<div class="data-table-wrap">`;
+        if (q.table_title) html += `<div class="data-table-title">${escHtml(q.table_title)}</div>`;
+        html += `<table class="data-table">`;
+        q.table.forEach(row => {
+          html += `<tr>${row.map(c => `<td>${escHtml(c)}</td>`).join('')}</tr>`;
+        });
+        html += `</table></div>`;
+      }
+      const userAns = state.answers[q.uid] || '';
+      const showRes = state.submitted || (state.mode === 'practice' && state.checkedPractice[q.uid]);
+      const ok = normalizeNumStr(userAns) === normalizeNumStr(q.answer);
+      let inCls = 'short-input';
+      if (showRes) inCls += ok ? ' correct' : ' wrong';
+
+      html += `<div class="short-input-row">
+        <input type="text" class="${inCls}" value="${escAttr(userAns)}" placeholder="Nhập đáp số (vd: 29,1)..."
+          oninput="inputShort('${q.uid}', this.value)" ${showRes ? 'disabled' : ''}>
+        ${(state.mode === 'practice' && !showRes) ? `<button class="btn btn-primary btn-sm" onclick="checkShortPractice('${q.uid}')">Kiểm tra</button>` : ''}
+      </div>`;
+      if (showRes) {
+        html += `<div class="explain-box">
+          <div>${ok ? '✅ Chính xác!' : `❌ Chưa đúng. Đáp án: <strong>${escHtml(q.answer)}</strong>`}</div>
+          ${q.explanation ? `<div style="margin-top:4px; color:var(--text-muted)">📝 <strong>Lời giải:</strong> ${escHtml(q.explanation)}</div>` : ''}
+        </div>`;
+      }
+    }
+
+    html += `</div>`;
+  });
+
+  if (visibleCount === 0) {
+    html = `<div class="q-card" style="text-align:center; color:var(--text-muted); padding:32px;">Không có câu hỏi nào phù hợp bộ lọc hiện tại.</div>`;
+  }
+  container.innerHTML = html;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('qGrid');
+  let answeredCount = 0;
+  let html = '';
+
+  state.questions.forEach((q, idx) => {
+    const ans = isQuestionAnswered(q);
+    if (ans) answeredCount++;
+
+    let cls = 'grid-item';
+    if (state.flags[q.uid]) cls += ' flagged';
+    if (state.submitted) {
+      cls += isQuestionCorrect(q) ? ' correct' : ' wrong';
+    } else if (state.mode === 'practice') {
+      if (q.type === 'mcq' && ans) cls += isQuestionCorrect(q) ? ' correct' : ' wrong';
+      else if (q.type === 'short' && state.checkedPractice[q.uid]) cls += isQuestionCorrect(q) ? ' correct' : ' wrong';
+      else if (ans) cls += ' answered';
+    } else if (ans) {
+      cls += ' answered';
+    }
+
+    html += `<button class="${cls}" onclick="jumpTo('${q.uid}')">${idx + 1}</button>`;
+  });
+
+  grid.innerHTML = html;
+  const total = state.questions.length;
+  document.getElementById('progressText').textContent = `${answeredCount}/${total}`;
+  document.getElementById('progressFill').style.width = total ? `${(answeredCount / total) * 100}%` : '0%';
+}
+
+function jumpTo(uid) {
+  toggleSidebar(false);
+  const el = document.getElementById('card_' + uid);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('sidebarBackdrop').classList.toggle('open', open);
+}
+
+function confirmSubmit() {
+  const unanswered = state.questions.filter(q => !isQuestionAnswered(q)).length;
+  const msg = unanswered > 0
+    ? `Bạn còn ${unanswered} câu chưa hoàn thành. Bạn có chắc chắn muốn nộp bài?`
+    : 'Bạn đã hoàn thành tất cả câu hỏi. Xác nhận nộp bài?';
+  if (confirm(msg)) submitExam();
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  state.submitted = true;
+  saveActiveSession();
+
+  let mcqRight = 0, mcqTotal = 0;
+  let tfScoreSum = 0, tfTotal = 0;
+  let shortRight = 0, shortTotal = 0;
+
+  state.questions.forEach(q => {
+    if (q.type === 'mcq') { mcqTotal++; if (isQuestionCorrect(q)) mcqRight++; }
+    if (q.type === 'tf') { tfTotal++; tfScoreSum += getTfScore(q); }
+    if (q.type === 'short') { shortTotal++; if (isQuestionCorrect(q)) shortRight++; }
+  });
+
+  // Thang 10 chuẩn GDPT 2018 nếu là đề thi chuẩn hoặc tính tỉ lệ quy đổi thang 10
+  const maxPoints = mcqTotal * 0.25 + tfTotal * 1.0 + shortTotal * 0.5;
+  const earnedPoints = mcqRight * 0.25 + tfScoreSum + shortRight * 0.5;
+  const score10 = maxPoints > 0 ? ((earnedPoints / maxPoints) * 10).toFixed(2) : '0.00';
+
+  const banner = document.getElementById('resultBanner');
+  banner.innerHTML = `
+    <div class="result-top">
+      <div>
+        <div style="font-size:13px; color:var(--text-muted); font-weight:600;">KẾT QUẢ BÀI LÀM</div>
+        <div class="score-circle">
+          <span class="score-num">${score10}</span>
+          <span style="color:var(--text-muted); font-weight:700;">/ 10 điểm</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="retryWrongQuestions()">🔁 Làm lại câu sai</button>
+        <button class="btn" onclick="startSession()">🔄 Làm đề mới</button>
+      </div>
+    </div>
+    <div class="stat-cards">
+      ${mcqTotal ? `<div class="stat-box"><div class="lbl">Phần I (Trắc nghiệm)</div><div class="val">${mcqRight}/${mcqTotal} câu</div></div>` : ''}
+      ${tfTotal ? `<div class="stat-box"><div class="lbl">Phần II (Đúng/Sai)</div><div class="val">${tfScoreSum.toFixed(2)}/${tfTotal} điểm</div></div>` : ''}
+      ${shortTotal ? `<div class="stat-box"><div class="lbl">Phần III (Trả lời ngắn)</div><div class="val">${shortRight}/${shortTotal} câu</div></div>` : ''}
+    </div>
+  `;
+  banner.classList.remove('hidden');
+  document.getElementById('btnSubmit').classList.add('hidden');
+  document.getElementById('pillWrong').classList.remove('hidden');
+  document.getElementById('btnRetryWrong').classList.remove('hidden');
+  document.getElementById('timerPill').classList.add('hidden');
+
+  saveHistory(score10, state.questions.length);
+  renderQuestions();
+  renderGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function retryWrongQuestions() {
+  const wrongQs = state.questions.filter(q => !isQuestionCorrect(q));
+  if (wrongQs.length === 0) {
+    alert('🎉 Tuyệt vời! Bạn không có câu nào làm sai.');
+    return;
+  }
+  state.mode = 'practice';
+  state.submitted = false;
+  state.filter = 'all';
+  state.questions = wrongQs;
+  state.answers = {};
+  state.flags = {};
+  state.checkedPractice = {};
+  enterWorkspace();
+}
+
+function backToSetup() {
+  clearInterval(timerInterval);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('setupScreen').classList.remove('hidden');
+  document.getElementById('timerPill').classList.add('hidden');
+  document.getElementById('btnMobileGrid').classList.add('hidden');
+  document.getElementById('topbarSub').textContent = '110 câu hỏi · Học kì I';
+  checkSavedSession();
+  renderHistory();
+}
+
+function saveHistory(score, count) {
+  const hist = JSON.parse(localStorage.getItem('geo10_history') || '[]');
+  hist.unshift({
+    date: new Date().toLocaleString('vi-VN'),
+    mode: state.mode === 'exam' ? 'Thi thử' : 'Ôn luyện',
+    count: count,
+    score: score
+  });
+  localStorage.setItem('geo10_history', JSON.stringify(hist.slice(0, 8)));
+}
+
+function renderHistory() {
+  const hist = JSON.parse(localStorage.getItem('geo10_history') || '[]');
+  const box = document.getElementById('historyBox');
+  const list = document.getElementById('historyItems');
+  if (!hist.length) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  list.innerHTML = hist.map(h => `
+    <div class="history-item">
+      <span><strong>${h.mode}</strong> (${h.count} câu) · <span style="color:var(--text-muted)">${h.date}</span></span>
+      <strong style="color:var(--primary)">${h.score} đ</strong>
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  localStorage.removeItem('geo10_history');
+  renderHistory();
+}
+
+function escHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function escAttr(str) {
+  return escHtml(str).replace(/'/g, '&#39;');
+}
+
+init();
+</script>
+</body>
+</html>
