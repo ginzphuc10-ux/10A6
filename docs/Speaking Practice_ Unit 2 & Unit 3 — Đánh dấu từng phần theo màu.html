@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speaking Practice: Unit 2 & Unit 3 — Đánh dấu từng phần theo màu</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+
+      /* 4-part highlight colors */
+      --p1-bg: #dbeafe;
+      --p1-border: #3b82f6;
+      --p1-text: #1e40af;
+
+      --p2-bg: #dcfce7;
+      --p2-border: #22c55e;
+      --p2-text: #166534;
+
+      --p3-bg: #fef3c7;
+      --p3-border: #f59e0b;
+      --p3-text: #92400e;
+
+      --p4-bg: #f3e8ff;
+      --p4-border: #a855f7;
+      --p4-text: #6b21a8;
+
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      line-height: 1.3;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .sticky-controls {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1 1 150px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .unit-filter {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .unit-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .unit-pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .legend-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 2px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .legend-item:active {
+      transform: scale(0.97);
+    }
+
+    .legend-item.off {
+      opacity: 0.42;
+      filter: grayscale(0.4);
+    }
+
+    .legend-item.brush-active {
+      outline: 2px solid #0f172a;
+      outline-offset: 1px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .l-p1 { background: var(--p1-bg); color: var(--p1-text); border-color: var(--p1-border); }
+    .l-p1 .swatch { background: var(--p1-border); }
+
+    .l-p2 { background: var(--p2-bg); color: var(--p2-text); border-color: var(--p2-border); }
+    .l-p2 .swatch { background: var(--p2-border); }
+
+    .l-p3 { background: var(--p3-bg); color: var(--p3-text); border-color: var(--p3-border); }
+    .l-p3 .swatch { background: var(--p3-border); }
+
+    .l-p4 { background: var(--p4-bg); color: var(--p4-text); border-color: var(--p4-border); }
+    .l-p4 .swatch { background: var(--p4-border); }
+
+    .l-eraser { background: #f1f5f9; color: #334155; border-color: #94a3b8; }
+    .l-eraser .swatch { background: #94a3b8; }
+
+    .helper-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .unit-section {
+      margin-bottom: 22px;
+    }
+
+    .unit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 18px 0 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+
+    .q-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .speak-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .answer-box {
+      font-size: 1.02rem;
+      line-height: 1.9;
+      margin-bottom: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .vi-box {
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: #334155;
+      padding: 8px 12px;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .seg {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s ease;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .seg.p1 { background: var(--p1-bg); color: var(--p1-text); border-bottom-color: var(--p1-border); }
+    .seg.p2 { background: var(--p2-bg); color: var(--p2-text); border-bottom-color: var(--p2-border); }
+    .seg.p3 { background: var(--p3-bg); color: var(--p3-text); border-bottom-color: var(--p3-border); }
+    .seg.p4 { background: var(--p4-bg); color: var(--p4-text); border-bottom-color: var(--p4-border); }
+
+    .seg.hidden-part {
+      background: #e2e8f0 !important;
+      color: transparent !important;
+      border-bottom-color: #94a3b8 !important;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .seg.hidden-part:hover {
+      opacity: 0.85;
+    }
+
+    /* Interactive marker mode */
+    .seg-btn {
+      cursor: pointer;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px dashed #94a3b8;
+      background: #fff;
+      color: var(--text);
+      margin: 0 2px;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .seg-btn.mark-p1 { background: var(--p1-bg); color: var(--p1-text); border: 1px solid var(--p1-border); }
+    .seg-btn.mark-p2 { background: var(--p2-bg); color: var(--p2-text); border: 1px solid var(--p2-border); }
+    .seg-btn.mark-p3 { background: var(--p3-bg); color: var(--p3-text); border: 1px solid var(--p3-border); }
+    .seg-btn.mark-p4 { background: var(--p4-bg); color: var(--p4-text); border: 1px solid var(--p4-border); }
+
+    .seg-btn.eval-ok {
+      outline: 2px solid var(--ok);
+    }
+
+    .seg-btn.eval-bad {
+      outline: 2px solid var(--bad);
+    }
+
+    .eval-note {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .eval-note.show {
+      display: block;
+    }
+
+    .eval-note.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+    }
+
+    .eval-note.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid #fecaca;
+    }
+
+    /* Quiz mode */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.94rem;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .opt-label:hover {
+      background: #f8fafc;
+    }
+
+    .opt-label input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt-label.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .opt-label.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+      color: #7f1d1d;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .score-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-weight: 700;
+      display: none;
+    }
+
+    .score-banner.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.15rem; }
+      .answer-box { font-size: 0.96rem; line-height: 1.85; }
+      .sticky-controls { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Speaking Practice: Unit 2 &amp; Unit 3</h1>
+      <p>Đánh dấu từng phần câu trả lời bằng 4 màu riêng biệt (Trả lời trực tiếp • Lý do • Ví dụ • Cảm xúc)</p>
+    </header>
+
+    <div class="sticky-controls">
+      <div class="mode-tabs">
+        <button class="tab-btn active" data-mode="study">1. Xem đánh dấu màu</button>
+        <button class="tab-btn" data-mode="marker">2. Tự tô màu từng phần</button>
+        <button class="tab-btn" data-mode="quiz">3. Trắc nghiệm ôn tập</button>
+      </div>
+
+      <div class="unit-filter">
+        <button class="unit-pill active" data-unit="all">Tất cả (10 câu)</button>
+        <button class="unit-pill" data-unit="2">Unit 2: Humans &amp; Environment</button>
+        <button class="unit-pill" data-unit="3">Unit 3: Music</button>
+      </div>
+
+      <!-- Legend for Study Mode -->
+      <div id="study-legend" class="legend-bar">
+        <span class="legend-item l-p1" data-part="p1"><span class="swatch"></span>Trả lời (Answer)</span>
+        <span class="legend-item l-p2" data-part="p2"><span class="swatch"></span>Lý do (Reason)</span>
+        <span class="legend-item l-p3" data-part="p3"><span class="swatch"></span>Ví dụ (Example)</span>
+        <span class="legend-item l-p4" data-part="p4"><span class="swatch"></span>Cảm xúc (Feeling)</span>
+      </div>
+
+      <!-- Brush Palette for Marker Mode -->
+      <div id="marker-palette" class="legend-bar hidden">
+        <span class="legend-item l-p1 brush-active" data-brush="p1"><span class="swatch"></span>Bút 1: Trả lời</span>
+        <span class="legend-item l-p2" data-brush="p2"><span class="swatch"></span>Bút 2: Lý do</span>
+        <span class="legend-item l-p3" data-brush="p3"><span class="swatch"></span>Bút 3: Ví dụ</span>
+        <span class="legend-item l-p4" data-brush="p4"><span class="swatch"></span>Bút 4: Cảm xúc</span>
+        <span class="legend-item l-eraser" data-brush="none"><span class="swatch"></span>Tẩy màu</span>
+      </div>
+
+      <div id="helper-text" class="helper-note">
+        Mẹo: Bấm vào từng nhãn màu ở trên để ẩn/hiện phần đó khi luyện nói thuộc lòng.
+      </div>
+    </div>
+
+    <main id="app-content"></main>
+  </div>
+
+  <script>
+    const DATA = [
+      // Unit 2
+      {
+        id: "u2-1",
+        unit: 2,
+        unitTitle: "Unit 2: Humans and the environment",
+        num: 1,
+        question: "Do you recycle at home?",
+        en: {
+          p1: "Yes, I recycle at home",
+          p2: "because it helps the environment,",
+          p3: "like separating plastic bottles,",
+          p4: "and I feel good doing it."
+        },
+        vi: {
+          p1: "Có, mình có tái chế ở nhà",
+          p2: "vì nó giúp môi trường,",
+          p3: "như tách chai nhựa,",
+          p4: "và mình thấy vui khi làm vậy."
+        }
+      },
+      {
+        id: "u2-2",
+        unit: 2,
+        unitTitle: "Unit 2: Humans and the environment",
+        num: 2,
+        question: "Do you turn off the lights when you leave a room?",
+        en: {
+          p1: "Yes, I often turn off the lights when I leave a room",
+          p2: "because it saves electricity,",
+          p3: "like in my bedroom,",
+          p4: "so I feel happy saving energy."
+        },
+        vi: {
+          p1: "Có, mình thường tắt đèn khi rời phòng",
+          p2: "vì nó tiết kiệm điện,",
+          p3: "như ở phòng ngủ,",
+          p4: "nên mình thấy vui khi tiết kiệm năng lượng."
+        }
+      },
+      {
+        id: "u2-3",
+        unit: 2,
+        unitTitle: "Unit 2: Humans and the environment",
+        num: 3,
+        question: "Why is living green important?",
+        en: {
+          p1: "I think living green is important",
+          p2: "because it reduces pollution,",
+          p3: "like planting trees,",
+          p4: "and I feel hopeful for our future."
+        },
+        vi: {
+          p1: "Mình nghĩ sống xanh quan trọng",
+          p2: "vì nó giảm ô nhiễm,",
+          p3: "như trồng cây,",
+          p4: "và mình thấy có hy vọng cho tương lai."
+        }
+      },
+      {
+        id: "u2-4",
+        unit: 2,
+        unitTitle: "Unit 2: Humans and the environment",
+        num: 4,
+        question: "How can you save electricity?",
+        en: {
+          p1: "I can save electricity by turning off devices when not using them",
+          p2: "because it avoids waste,",
+          p3: "like turning off the fan,",
+          p4: "and I feel satisfied."
+        },
+        vi: {
+          p1: "Mình có thể tiết kiệm điện bằng cách tắt thiết bị khi không dùng",
+          p2: "vì tránh lãng phí,",
+          p3: "như tắt quạt,",
+          p4: "và mình thấy hài lòng."
+        }
+      },
+      {
+        id: "u2-5",
+        unit: 2,
+        unitTitle: "Unit 2: Humans and the environment",
+        num: 5,
+        question: "Is living green easy or difficult? Why?",
+        en: {
+          p1: "I think it’s easy if we start small",
+          p2: "because habits take time,",
+          p3: "like bringing a reusable bottle,",
+          p4: "and I feel motivated."
+        },
+        vi: {
+          p1: "Mình nghĩ nó dễ nếu bắt đầu từ việc nhỏ",
+          p2: "vì thói quen cần thời gian,",
+          p3: "như mang bình nước dùng lại,",
+          p4: "và mình thấy có động lực."
+        }
+      },
+      // Unit 3
+      {
+        id: "u3-1",
+        unit: 3,
+        unitTitle: "Unit 3: Music",
+        num: 1,
+        question: "Do you like listening to music? Why/Why not?",
+        en: {
+          p1: "Yes, I like listening to music",
+          p2: "because it helps me relax,",
+          p3: "like listening after school,",
+          p4: "so I feel better."
+        },
+        vi: {
+          p1: "Có, mình thích nghe nhạc",
+          p2: "vì nó giúp thư giãn,",
+          p3: "như nghe sau giờ học,",
+          p4: "nên mình thấy khỏe hơn."
+        }
+      },
+      {
+        id: "u3-2",
+        unit: 3,
+        unitTitle: "Unit 3: Music",
+        num: 2,
+        question: "What kind of music do you like?",
+        en: {
+          p1: "I like pop music",
+          p2: "because it sounds good,",
+          p3: "like catchy pop songs,",
+          p4: "and I feel relaxed when listening."
+        },
+        vi: {
+          p1: "Mình thích nhạc pop",
+          p2: "vì nghe hay,",
+          p3: "như các bài pop bắt tai,",
+          p4: "và mình thấy thư giãn khi nghe."
+        }
+      },
+      {
+        id: "u3-3",
+        unit: 3,
+        unitTitle: "Unit 3: Music",
+        num: 3,
+        question: "Do you prefer English or Vietnamese songs?",
+        en: {
+          p1: "I like both",
+          p2: "because Vietnamese is easy to understand and English sounds cool,",
+          p3: "like listening to hits I know,",
+          p4: "and I feel happy."
+        },
+        vi: {
+          p1: "Mình thích cả hai",
+          p2: "vì nhạc Việt dễ hiểu còn nhạc Anh nghe ngầu,",
+          p3: "như nghe các bài quen thuộc,",
+          p4: "và mình thấy vui."
+        }
+      },
+      {
+        id: "u3-4",
+        unit: 3,
+        unitTitle: "Unit 3: Music",
+        num: 4,
+        question: "How does music make you feel?",
+        en: {
+          p1: "Music makes me feel relaxed",
+          p2: "because good tunes lift my mood,",
+          p3: "like listening in the morning,",
+          p4: "so I feel positive."
+        },
+        vi: {
+          p1: "Nhạc làm mình thấy thư giãn",
+          p2: "vì giai điệu hay nâng tâm trạng,",
+          p3: "như nghe buổi sáng,",
+          p4: "nên mình thấy tích cực."
+        }
+      },
+      {
+        id: "u3-5",
+        unit: 3,
+        unitTitle: "Unit 3: Music",
+        num: 5,
+        question: "Have you ever been to a music concert?",
+        en: {
+          p1: "No, I haven't been to a concert yet",
+          p2: "because I haven't had the chance,",
+          p3: "like just listening at home,",
+          p4: "though I feel excited to go someday."
+        },
+        vi: {
+          p1: "Chưa, mình chưa đi concert",
+          p2: "vì chưa có cơ hội,",
+          p3: "như chỉ nghe ở nhà,",
+          p4: "nhưng mình thấy háo hức nếu sau này được đi."
+        }
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        unit: 2,
+        q: "Trong câu \"Yes, I recycle at home because it helps the environment, like separating plastic bottles, and I feel good doing it.\", cụm nào là phần Lý do (Reason)?",
+        options: [
+          "Yes, I recycle at home",
+          "because it helps the environment,",
+          "like separating plastic bottles,",
+          "and I feel good doing it."
+        ],
+        answer: 1,
+        explain: "\"because it helps the environment,\" giải thích lý do vì sao bạn tái chế (bắt đầu bằng 'because')."
+      },
+      {
+        unit: 2,
+        q: "Ví dụ nào được dùng cho câu hỏi \"Why is living green important?\"?",
+        options: [
+          "separating plastic bottles",
+          "turning off the fan",
+          "planting trees",
+          "bringing a reusable bottle"
+        ],
+        answer: 2,
+        explain: "Câu trả lời mẫu dùng ví dụ \"like planting trees\" (như trồng cây)."
+      },
+      {
+        unit: 2,
+        q: "Cụm từ \"avoid waste\" trong câu 4 Unit 2 có nghĩa là gì?",
+        options: [
+          "Giảm ô nhiễm",
+          "Tránh lãng phí",
+          "Tái chế rác thải",
+          "Tiết kiệm thời gian"
+        ],
+        answer: 1,
+        explain: "\"because it avoids waste\" = vì nó tránh lãng phí."
+      },
+      {
+        unit: 2,
+        q: "Trong câu \"Is living green easy or difficult?\", cảm xúc kết câu được nêu là gì?",
+        options: [
+          "I feel satisfied.",
+          "I feel hopeful for our future.",
+          "I feel motivated.",
+          "I feel happy saving energy."
+        ],
+        answer: 2,
+        explain: "Phần cảm xúc cuối câu 5 Unit 2 là \"and I feel motivated.\" (và mình thấy có động lực)."
+      },
+      {
+        unit: 3,
+        q: "Vì sao bạn ấy thích cả nhạc Việt lẫn nhạc Anh ở câu 3 Unit 3?",
+        options: [
+          "Vì cả hai đều giúp thư giãn vào buổi sáng",
+          "Vì nhạc Việt dễ hiểu còn nhạc Anh nghe ngầu",
+          "Vì nhạc pop có giai điệu bắt tai",
+          "Vì chưa có cơ hội đi xem concert"
+        ],
+        answer: 1,
+        explain: "Phần lý do là \"because Vietnamese is easy to understand and English sounds cool\"."
+      },
+      {
+        unit: 3,
+        q: "Trong câu \"Music makes me feel relaxed because good tunes lift my mood, like listening in the morning, so I feel positive.\", cụm \"like listening in the morning,\" thuộc phần nào?",
+        options: [
+          "Trả lời trực tiếp (Answer)",
+          "Lý do (Reason)",
+          "Ví dụ (Example)",
+          "Cảm xúc (Feeling)"
+        ],
+        answer: 2,
+        explain: "Bắt đầu bằng \"like...\" để đưa ví dụ cụ thể (nghe vào buổi sáng)."
+      },
+      {
+        unit: 3,
+        q: "Cụm từ \"catchy pop songs\" trong câu 2 Unit 3 có nghĩa là gì?",
+        options: [
+          "Các bài hát pop buồn",
+          "Các bài pop bắt tai",
+          "Các buổi hòa nhạc pop",
+          "Các ca sĩ nhạc pop nổi tiếng"
+        ],
+        answer: 1,
+        explain: "\"catchy\" nghĩa là bắt tai, dễ nhớ giai điệu."
+      },
+      {
+        unit: 3,
+        q: "Câu 5 Unit 3 (Have you ever been to a music concert?) kết thúc bằng cảm xúc nào?",
+        options: [
+          "though I feel excited to go someday.",
+          "so I feel positive.",
+          "and I feel relaxed when listening.",
+          "so I feel better."
+        ],
+        answer: 0,
+        explain: "Dù chưa từng đi concert nhưng vẫn kết bằng cảm xúc tích cực: \"though I feel excited to go someday.\""
+      }
+    ];
+
+    const PART_LABELS = {
+      p1: "Trả lời trực tiếp",
+      p2: "Lý do",
+      p3: "Ví dụ",
+      p4: "Cảm xúc"
+    };
+
+    let currentMode = "study";
+    let currentUnit = "all";
+    let hiddenParts = new Set();
+    let activeBrush = "p1";
+    let userMarks = {}; // key: `${id}-${part}` -> "p1" | "p2" | "p3" | "p4" | "none"
+    let markerChecked = false;
+    let quizAnswers = {};
+    let quizSubmitted = false;
+
+    const appContent = document.getElementById("app-content");
+    const studyLegend = document.getElementById("study-legend");
+    const markerPalette = document.getElementById("marker-palette");
+    const helperText = document.getElementById("helper-text");
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt của bạn không hỗ trợ đọc giọng nói.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getFilteredData() {
+      if (currentUnit === "all") return DATA;
+      return DATA.filter(item => String(item.unit) === currentUnit);
+    }
+
+    function render() {
+      if (currentMode === "study") {
+        renderStudyMode();
+      } else if (currentMode === "marker") {
+        renderMarkerMode();
+      } else {
+        renderQuizMode();
+      }
+    }
+
+    function renderStudyMode() {
+      const items = getFilteredData();
+      let html = "";
+      let lastUnit = null;
+
+      items.forEach(item => {
+        if (item.unit !== lastUnit) {
+          html += `<div class="unit-section"><div class="unit-header">${item.unitTitle}</div>`;
+          lastUnit = item.unit;
+        }
+
+        const fullEn = `${item.en.p1} ${item.en.p2} ${item.en.p3} ${item.en.p4}`;
+        html += `
+          <div class="card">
+            <div class="q-top">
+              <div class="q-title"><span class="q-badge">Câu ${item.num}</span>${item.question}</div>
+              <button class="speak-btn" onclick="speakText(${JSON.stringify(fullEn).replace(/"/g, '&quot;')})">🔊 Nghe</button>
+            </div>
+            <div class="answer-box">
+              <span class="seg p1 ${hiddenParts.has('p1') ? 'hidden-part' : ''}" onclick="revealTemp(this)">"${item.en.p1}</span>
+              <span class="seg p2 ${hiddenParts.has('p2') ? 'hidden-part' : ''}" onclick="revealTemp(this)">${item.en.p2}</span>
+              <span class="seg p3 ${hiddenParts.has('p3') ? 'hidden-part' : ''}" onclick="revealTemp(this)">${item.en.p3}</span>
+              <span class="seg p4 ${hiddenParts.has('p4') ? 'hidden-part' : ''}" onclick="revealTemp(this)">${item.en.p4}"</span>
+            </div>
+            <div class="vi-box">
+              (<span class="seg p1 ${hiddenParts.has('p1') ? 'hidden-part' : ''}" onclick="revealTemp(this)">${item.vi.p1}</span>
+              <span class="seg p2 ${hiddenParts.has('p2') ? 'hidden-part' : ''}" onclick="revealTemp(this)">${item.vi.p2}</span>
+              <span class="seg p3 ${hiddenParts.has('p3') ? 'hidden-part' : ''}" onclick="revealTemp(this)">${item.vi.p3}</span>
+              <span class="seg p4 ${hiddenParts.has('p4') ? 'hidden-part' : ''}" onclick="revealTemp(this)">${item.vi.p4}</span>)
+            </div>
+          </div>
+        `;
+      });
+
+      if (items.length > 0) html += `</div>`;
+      appContent.innerHTML = html;
+    }
+
+    function revealTemp(el) {
+      if (el.classList.contains("hidden-part")) {
+        el.classList.remove("hidden-part");
+      }
+    }
+
+    function renderMarkerMode() {
+      const items = getFilteredData();
+      let html = "";
+      let lastUnit = null;
+      let totalSegs = 0;
+      let correctSegs = 0;
+
+      items.forEach(item => {
+        if (item.unit !== lastUnit) {
+          html += `<div class="unit-section"><div class="unit-header">${item.unitTitle}</div>`;
+          lastUnit = item.unit;
+        }
+
+        const parts = ["p1", "p2", "p3", "p4"];
+        let segsHtml = "";
+        let itemCorrect = 0;
+
+        parts.forEach(p => {
+          totalSegs++;
+          const key = `${item.id}-${p}`;
+          const chosen = userMarks[key] || "none";
+          let cls = "seg-btn";
+          if (chosen !== "none") cls += ` mark-${chosen}`;
+
+          if (markerChecked) {
+            if (chosen === p) {
+              cls += " eval-ok";
+              correctSegs++;
+              itemCorrect++;
+            } else {
+              cls += " eval-bad";
+            }
+          }
+
+          const prefix = p === "p1" ? '"' : "";
+          const suffix = p === "p4" ? '"' : "";
+          segsHtml += `<button type="button" class="${cls}" onclick="markSegment('${item.id}', '${p}')">${prefix}${item.en[p]}${suffix}</button> `;
+        });
+
+        let evalHtml = "";
+        if (markerChecked) {
+          const isAllOk = itemCorrect === 4;
+          evalHtml = `
+            <div class="eval-note show ${isAllOk ? 'ok' : 'bad'}">
+              ${isAllOk ? '✅ Chính xác cả 4 phần!' : `❌ Đúng ${itemCorrect}/4 phần. Thứ tự chuẩn: Xanh dương (Trả lời) → Xanh lá (Lý do) → Vàng (Ví dụ) → Tím (Cảm xúc).`}
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="card">
+            <div class="q-top">
+              <div class="q-title"><span class="q-badge">Câu ${item.num}</span>${item.question}</div>
+            </div>
+            <div class="answer-box">${segsHtml}</div>
+            ${evalHtml}
+          </div>
+        `;
+      });
+
+      if (items.length > 0) html += `</div>`;
+
+      html += `
+        <div class="action-bar">
+          <button class="btn-primary" onclick="checkMarkers()">Kiểm tra / Nộp bài</button>
+          <button class="btn-secondary" onclick="resetMarkers()">Làm lại</button>
+        </div>
+        <div class="score-banner ${markerChecked ? 'show' : ''}">
+          Kết quả tô màu: ${correctSegs} / ${totalSegs} cụm từ chính xác (${Math.round((correctSegs / Math.max(1, totalSegs)) * 100)}%).
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+    }
+
+    function markSegment(itemId, part) {
+      if (markerChecked) markerChecked = false;
+      const key = `${itemId}-${part}`;
+      userMarks[key] = activeBrush;
+      renderMarkerMode();
+    }
+
+    function checkMarkers() {
+      markerChecked = true;
+      renderMarkerMode();
+    }
+
+    function resetMarkers() {
+      userMarks = {};
+      markerChecked = false;
+      renderMarkerMode();
+    }
+
+    function renderQuizMode() {
+      const items = currentUnit === "all"
+        ? QUIZ_QUESTIONS
+        : QUIZ_QUESTIONS.filter(q => String(q.unit) === currentUnit);
+
+      let html = "";
+      let score = 0;
+
+      items.forEach((qItem, idx) => {
+        const chosen = quizAnswers[idx];
+        if (quizSubmitted && chosen === qItem.answer) score++;
+
+        let optsHtml = "";
+        qItem.options.forEach((opt, oIdx) => {
+          let cls = "opt-label";
+          if (quizSubmitted) {
+            if (oIdx === qItem.answer) cls += " correct";
+            else if (chosen === oIdx) cls += " wrong";
+          }
+          optsHtml += `
+            <label class="${cls}">
+              <input type="radio" name="q-${idx}" value="${oIdx}" ${chosen === oIdx ? "checked" : ""} ${quizSubmitted ? "disabled" : ""} onchange="selectQuiz(${idx}, ${oIdx})" />
+              <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+            </label>
+          `;
+        });
+
+        let explainHtml = "";
+        if (quizSubmitted) {
+          const isOk = chosen === qItem.answer;
+          explainHtml = `
+            <div class="eval-note show ${isOk ? 'ok' : 'bad'}">
+              ${isOk ? '✅ Chính xác!' : `❌ Đáp án đúng là ${String.fromCharCode(65 + qItem.answer)}.`} ${qItem.explain}
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="card">
+            <div class="q-title"><span class="q-badge">Unit ${qItem.unit} • Câu ${idx + 1}</span>${qItem.q}</div>
+            <div class="options-list">${optsHtml}</div>
+            ${explainHtml}
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="action-bar">
+          <button class="btn-primary" onclick="submitQuiz()">Nộp bài</button>
+          <button class="btn-secondary" onclick="resetQuiz()">Làm lại</button>
+        </div>
+        <div class="score-banner ${quizSubmitted ? 'show' : ''}">
+          Điểm của bạn: ${score} / ${items.length} câu đúng (${Math.round((score / Math.max(1, items.length)) * 100)}%).
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+    }
+
+    function selectQuiz(qIdx, oIdx) {
+      quizAnswers[qIdx] = oIdx;
+    }
+
+    function submitQuiz() {
+      quizSubmitted = true;
+      renderQuizMode();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      quizSubmitted = false;
+      renderQuizMode();
+    }
+
+    // Event listeners for mode tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+
+        if (currentMode === "study") {
+          studyLegend.classList.remove("hidden");
+          markerPalette.classList.add("hidden");
+          helperText.textContent = "Mẹo: Bấm vào từng nhãn màu ở trên để ẩn/hiện phần đó khi luyện nói thuộc lòng.";
+        } else if (currentMode === "marker") {
+          studyLegend.classList.add("hidden");
+          markerPalette.classList.remove("hidden");
+          helperText.textContent = "Chọn màu bút ở trên, rồi bấm vào từng cụm từ trong câu để tự đánh dấu đúng thành phần (Trả lời • Lý do • Ví dụ • Cảm xúc).";
+        } else {
+          studyLegend.classList.add("hidden");
+          markerPalette.classList.add("hidden");
+          helperText.textContent = "Chọn đáp án đúng cho từng câu hỏi và nhấn Nộp bài để xem điểm & giải thích.";
+        }
+        render();
+      });
+    });
+
+    // Event listeners for unit filter
+    document.querySelectorAll(".unit-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".unit-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentUnit = pill.dataset.unit;
+        quizAnswers = {};
+        quizSubmitted = false;
+        render();
+      });
+    });
+
+    // Event listeners for study legend toggles
+    document.querySelectorAll("#study-legend .legend-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const part = item.dataset.part;
+        if (hiddenParts.has(part)) {
+          hiddenParts.delete(part);
+          item.classList.remove("off");
+        } else {
+          hiddenParts.add(part);
+          item.classList.add("off");
+        }
+        renderStudyMode();
+      });
+    });
+
+    // Event listeners for marker brush selection
+    document.querySelectorAll("#marker-palette .legend-item").forEach(item => {
+      item.addEventListener("click", () => {
+        document.querySelectorAll("#marker-palette .legend-item").forEach(i => i.classList.remove("brush-active"));
+        item.classList.add("brush-active");
+        activeBrush = item.dataset.brush;
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
