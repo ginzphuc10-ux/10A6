@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ôn Tập Vật Lý 10 - 4 Chủ Đề (Tự Luyện & Thi Thử Azota)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-bg: #eff6ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    /* Math formatting */
+    .vec {
+      position: relative;
+      display: inline-block;
+      margin-top: 0.25em;
+    }
+    .vec::before {
+      content: "→";
+      position: absolute;
+      top: -0.68em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72em;
+      line-height: 1;
+      font-weight: 600;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.88em;
+      line-height: 1.15;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-sign {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 3px 0 2px;
+      display: inline-block;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: none;
+    }
+    .timer-pill.warning {
+      background: #ef4444;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+    .submit-top-btn {
+      background: #22c55e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .submit-top-btn:hover { background: #16a34a; }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Setup Screen */
+    .setup-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-width: 720px;
+      margin: 16px auto;
+    }
+    .setup-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .setup-header h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: var(--primary);
+    }
+    .setup-header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 18px 0 10px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+      text-align: left;
+    }
+    .mode-card.active {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .mode-card .mode-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mode-card .mode-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .topic-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .topic-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+    .topic-item.active {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+    .topic-item-title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .topic-item-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topic-badge {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .topic-item.active .topic-badge {
+      background: var(--primary-light);
+      color: #fff;
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .options-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .options-row select {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .start-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .start-btn:hover { background: var(--primary); }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-desktop {
+        display: none;
+      }
+    }
+
+    /* Result Banner */
+    .result-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #bfdbfe;
+      display: none;
+    }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .score-circle {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .score-big {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-light);
+      line-height: 1;
+    }
+    .score-max {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .result-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stat-pill.green { background: var(--green-bg); color: var(--green); }
+    .stat-pill.red { background: var(--red-bg); color: var(--red); }
+    .stat-pill.gray { background: #f1f5f9; color: #475569; }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .btn-secondary {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f8fafc; }
+    .btn-primary-sm {
+      background: var(--primary-light);
+      border: none;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Topic Divider */
+    .topic-banner {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topic-banner:first-child { margin-top: 0; }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      scroll-margin-top: 72px;
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .q-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      flex: 1;
+    }
+    .q-num {
+      font-weight: 800;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .q-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .flag-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .flag-btn.flagged {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .status-tag.correct { background: var(--green); color: #fff; }
+    .status-tag.wrong { background: var(--red); color: #fff; }
+    .status-tag.partial { background: var(--amber); color: #fff; }
+
+    /* Diagram SVG box */
+    .q-diagram {
+      margin: 10px 0 14px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    /* MCQ Options */
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      background: #fff;
+    }
+    .opt-item:hover { background: #f8fafc; }
+    .opt-item.selected {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+    .opt-item.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+    .opt-item.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+    .opt-item.missed-correct {
+      border: 1.5px dashed var(--amber);
+      background: var(--amber-bg);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt-item.selected .opt-letter {
+      background: var(--primary-light);
+      color: #fff;
+    }
+    .opt-item.correct .opt-letter {
+      background: var(--green);
+      color: #fff;
+    }
+    .opt-item.wrong .opt-letter {
+      background: var(--red);
+      color: #fff;
+    }
+    .opt-item.missed-correct .opt-letter {
+      background: var(--amber);
+      color: #fff;
+    }
+    .opt-content {
+      flex: 1;
+      font-size: 14.5px;
+    }
+    .opt-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .mini-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .mini-badge.chosen { background: #e0f2fe; color: #0369a1; }
+    .mini-badge.ok { background: var(--green); color: #fff; }
+    .mini-badge.no { background: var(--red); color: #fff; }
+    .mini-badge.ans { background: var(--green); color: #fff; }
+
+    /* True/False Sub-items (Chủ đề 4) */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tf-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #fafbfc;
+    }
+    .tf-stmt {
+      font-size: 14.5px;
+      margin-bottom: 9px;
+    }
+    .tf-stmt-key {
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .tf-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tf-btn {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tf-btn.selected {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+    .tf-btn.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .tf-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: var(--red);
+    }
+    .tf-btn.missed-correct {
+      border: 1.5px dashed var(--amber);
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+    .tf-explain {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border-left: 3px solid var(--primary-light);
+      display: none;
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 3.5px solid var(--primary-light);
+      font-size: 13.5px;
+      color: #334155;
+      display: none;
+    }
+    .explain-box strong {
+      color: var(--primary);
+    }
+
+    /* Sidebar / Question Palette (Azota style) */
+    .palette-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      position: sticky;
+      top: 68px;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+    }
+    .palette-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .palette-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .palette-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .p-cell {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p-cell.answered {
+      background: var(--primary-light);
+      border-color: var(--primary-light);
+      color: #fff;
+    }
+    .p-cell.correct {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .p-cell.wrong {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .p-cell.partial {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+    .p-cell.flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 1px solid #fff;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: #fff;
+      border-top: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .mobile-progress {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .mobile-drawer-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .close-x {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="backBtn" class="icon-btn hidden" onclick="goHome()">← Đổi chế độ</button>
+      <div class="topbar-title" id="topTitle">Ôn Tập Vật Lý 10 (4 Chủ Đề)</div>
+    </div>
+    <div class="topbar-right">
+      <div id="timerPill" class="timer-pill">45:00</div>
+      <button id="submitTopBtn" class="submit-top-btn" onclick="openSubmitConfirm()">Nộp bài</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Setup Screen -->
+    <section id="setupScreen" class="setup-card">
+      <div class="setup-header">
+        <h1>Ôn Tập Trắc Nghiệm Vật Lý 10</h1>
+        <p>Tổng hợp 4 chủ đề (89 câu) • Hỗ trợ Tự luyện tức thì &amp; Thi thử kiểu Azota</p>
+      </div>
+
+      <div class="section-label">1. Chọn chế độ học</div>
+      <div class="mode-grid">
+        <div class="mode-card active" data-mode="practice" onclick="selectMode('practice')">
+          <div class="mode-title">⚡ Tự luyện (Có đáp án ngay)</div>
+          <p class="mode-desc">Chọn đáp án xong sẽ hiện ngay kết quả đúng/sai và giải thích chi tiết từng câu, từng ý.</p>
+        </div>
+        <div class="mode-card" data-mode="exam" onclick="selectMode('exam')">
+          <div class="mode-title">📝 Thi thử (Giống Azota)</div>
+          <p class="mode-desc">Có đồng hồ đếm ngược, bảng câu hỏi cắm cờ xem lại, nộp bài mới chấm điểm &amp; xem chi tiết.</p>
+        </div>
+      </div>
+
+      <div class="section-label">2. Chọn chủ đề</div>
+      <div class="topic-list" id="topicList"></div>
+
+      <div class="options-row">
+        <label>
+          <input type="checkbox" id="shuffleCheck" />
+          Trộn thứ tự câu hỏi
+        </label>
+        <div id="examTimeBox" class="hidden" style="display:flex;align-items:center;gap:8px;">
+          <span>Thời gian thi:</span>
+          <select id="examMinutes">
+            <option value="15">15 phút</option>
+            <option value="30">30 phút</option>
+            <option value="45" selected>45 phút</option>
+            <option value="60">60 phút</option>
+            <option value="0">Không giới hạn</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="start-btn" onclick="startQuiz()">Bắt đầu ngay</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quizScreen" class="hidden">
+      <div id="resultCard" class="result-card">
+        <div class="result-top">
+          <div class="score-circle">
+            <span class="score-big" id="scoreBig">0.0</span>
+            <span class="score-max">/ 10 điểm</span>
+          </div>
+          <div class="result-stats" id="resultStats"></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-primary-sm" onclick="restartQuiz(false)">Làm lại toàn bộ</button>
+          <button class="btn-secondary" id="retryWrongBtn" onclick="restartQuiz(true)">Làm lại câu sai</button>
+          <button class="btn-secondary" onclick="goHome()">Đổi chế độ / Chủ đề</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div id="questionsContainer"></div>
+        <aside class="sidebar-desktop">
+          <div class="palette-card" id="desktopPalette"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Bar -->
+  <div id="mobileBar" class="mobile-bar">
+    <div class="mobile-progress" id="mobileProgress">Đã làm: 0/0</div>
+    <div style="display:flex;gap:8px;">
+      <button class="mobile-drawer-btn" onclick="openPaletteModal()">Danh sách câu</button>
+      <button id="mobileSubmitBtn" class="submit-top-btn" style="display:inline-block;" onclick="openSubmitConfirm()">Nộp bài</button>
+    </div>
+  </div>
+
+  <!-- Palette Modal (Mobile) -->
+  <div id="paletteModal" class="modal-backdrop" onclick="if(event.target===this) closePaletteModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Danh sách câu hỏi</h3>
+        <button class="close-x" onclick="closePaletteModal()">✕</button>
+      </div>
+      <div id="mobilePaletteBody"></div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="modal-backdrop" onclick="if(event.target===this) closeSubmitModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Xác nhận nộp bài</h3>
+        <button class="close-x" onclick="closeSubmitModal()">✕</button>
+      </div>
+      <p id="submitSummaryText" style="margin:0 0 16px;font-size:14.5px;color:#334155;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn-secondary" onclick="closeSubmitModal()">Làm tiếp</button>
+        <button class="btn-primary-sm" style="background:#16a34a;padding:9px 18px;" onclick="confirmSubmit()">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VEC = (s) => `<span class="vec">${s}</span>`;
+    const FRAC = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    const SQRT = (x) => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">${x}</span></span>`;
+
+    const DIAGRAM_C2_Q1 = `
+      <div class="q-diagram">
+        <svg viewBox="0 0 640 135" width="100%" style="max-width:600px;display:block;margin:0 auto;">
+          <!-- Hình 1 -->
+          <g transform="translate(10,10)">
+            <polyline points="0,20 75,20 75,95" fill="none" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="15" cy="14" r="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="22" y1="14" x2="62" y2="14" stroke="#0f172a" stroke-width="1.5"/>
+            <polygon points="62,11 69,14 62,17" fill="#0f172a"/>
+            <circle cx="75" cy="14" r="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="80" y1="20" x2="80" y2="75" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="77,73 80,81 83,73" fill="#0f172a"/>
+            <text x="45" y="115" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Hình 1</text>
+          </g>
+          <!-- Hình 2 -->
+          <g transform="translate(165,10)">
+            <polyline points="0,20 75,20 75,95" fill="none" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="15" cy="14" r="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="22" y1="14" x2="62" y2="14" stroke="#0f172a" stroke-width="1.5"/>
+            <polygon points="62,11 69,14 62,17" fill="#0f172a"/>
+            <circle cx="75" cy="14" r="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M 80 14 Q 112 18 115 76" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="112,73 115,82 118,73" fill="#0f172a"/>
+            <text x="55" y="115" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Hình 2</text>
+          </g>
+          <!-- Hình 3 -->
+          <g transform="translate(335,10)">
+            <polyline points="0,20 75,20 75,95" fill="none" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="15" cy="14" r="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="22" y1="14" x2="62" y2="14" stroke="#0f172a" stroke-width="1.5"/>
+            <polygon points="62,11 69,14 62,17" fill="#0f172a"/>
+            <circle cx="75" cy="14" r="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M 80 14 L 112 14 Q 124 35 124 76" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="121,73 124,82 127,73" fill="#0f172a"/>
+            <text x="55" y="115" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Hình 3</text>
+          </g>
+          <!-- Hình 4 -->
+          <g transform="translate(495,10)">
+            <polyline points="0,20 75,20 75,95" fill="none" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="15" cy="14" r="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="22" y1="14" x2="62" y2="14" stroke="#0f172a" stroke-width="1.5"/>
+            <polygon points="62,11 69,14 62,17" fill="#0f172a"/>
+            <circle cx="85" cy="14" r="5" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M 85 19 L 85 75" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="82,73 85,81 88,73" fill="#0f172a"/>
+            <text x="45" y="115" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Hình 4</text>
+          </g>
+        </svg>
+      </div>
+    `;
+
+    const TOPICS = [
+      { id: "all", name: "Tất cả 4 chủ đề", sub: "Tổng hợp 89 câu (Trắc nghiệm 4 lựa chọn + Đúng/Sai)" },
+      { id: "t1", name: "Chủ đề 1: Chuyển động biến đổi đều & Rơi tự do", sub: "29 câu (Câu 1–24 và 26–30; thiếu Câu 25 trong ảnh)" },
+      { id: "t2", name: "Chủ đề 2: Ném ngang & Tổng hợp, phân tích lực", sub: "25 câu (Câu 1–25)" },
+      { id: "t3", name: "Chủ đề 3: Ba định luật Newton", sub: "25 câu (Câu 1–25)" },
+      { id: "t4", name: "Chủ đề 4: Phần II - Trắc nghiệm Đúng / Sai", sub: "10 câu × 4 ý (Câu 1–10)" }
+    ];
+
+    const QUESTIONS = [
+      // ================= CHỦ ĐỀ 1 =================
+      { id: "t1-1", topic: "t1", origNum: 1, type: "mcq",
+        q: "Đặc điểm nào dưới đây <b>không phải</b> là đặc điểm của vật chuyển động rơi tự do?",
+        opts: [
+          "Công thức tính vận tốc: v = g.t<sup>2</sup>.",
+          "Chuyển động thẳng nhanh dần đều, không vận tốc đầu.",
+          "Chuyển động theo phương thẳng đứng, chiều từ trên xuống dưới.",
+          "Tại một vị trí xác định và ở gần mặt đất, mọi vật rơi tự do với cùng một gia tốc g."
+        ],
+        ans: 0,
+        exp: "Công thức tính vận tốc của chuyển động rơi tự do là v = g.t (không phải g.t<sup>2</sup>)."
+      },
+      { id: "t1-2", topic: "t1", origNum: 2, type: "mcq",
+        q: "Chuyển động nào sau đây <b>không phải</b> là chuyển động thẳng biến đổi đều?",
+        opts: [
+          "Quả bóng được ném lên theo phương thẳng đứng.",
+          "Vật rơi từ trên cao xuống đất.",
+          "Viên bi lăn xuống trên máng nghiêng.",
+          "Hòn đá bị ném theo phương nằm ngang."
+        ],
+        ans: 3,
+        exp: "Hòn đá bị ném theo phương nằm ngang có quỹ đạo là đường cong parabol, không phải chuyển động thẳng."
+      },
+      { id: "t1-3", topic: "t1", origNum: 3, type: "mcq",
+        q: "Trong các phương trình mô tả vận tốc v (m/s) của vật theo thời gian t (s) dưới đây, phương trình nào mô tả chuyển động thẳng biến đổi đều?",
+        opts: [
+          "v = 6t<sup>2</sup> − 2.",
+          "v = 6t<sup>2</sup> + 2t − 2.",
+          "v = 5t − 4.",
+          "v = 7."
+        ],
+        ans: 2,
+        exp: "Vận tốc trong chuyển động thẳng biến đổi đều là hàm bậc nhất theo thời gian: v = v<sub>0</sub> + at (với a ≠ 0). Chỉ v = 5t − 4 thỏa mãn."
+      },
+      { id: "t1-4", topic: "t1", origNum: 4, type: "mcq",
+        q: "Điều nào sau đây là <b>phù hợp</b> với chuyển động thẳng biến đổi đều?",
+        opts: [
+          "Gia tốc thay đổi theo thời gian.",
+          "Gia tốc là hàm số bậc nhất theo thời gian.",
+          "Vận tốc biến thiên được những lượng bằng nhau trong những khoảng thời gian bằng nhau bất kì.",
+          "Vận tốc biến thiên theo thời gian theo quy luật hàm số bậc hai."
+        ],
+        ans: 2,
+        exp: "Vì gia tốc a = Δv/Δt không đổi nên trong các khoảng thời gian bằng nhau Δt, độ biến thiên vận tốc Δv luôn bằng nhau."
+      },
+      { id: "t1-5", topic: "t1", origNum: 5, type: "mcq",
+        q: "Công thức liên hệ giữa độ dịch chuyển, vận tốc và gia tốc của chuyển động thẳng nhanh dần đều là",
+        opts: [
+          "v<sup>2</sup> − v<sub>0</sub><sup>2</sup> = 2ad.",
+          "v − v<sub>0</sub> = 2ad.",
+          "v<sup>2</sup> − v<sub>0</sub><sup>2</sup> = ad.",
+          "v<sub>0</sub><sup>2</sup> − v<sup>2</sup> = 2ad."
+        ],
+        ans: 0,
+        exp: "Công thức độc lập với thời gian trong chuyển động thẳng biến đổi đều là v<sup>2</sup> − v<sub>0</sub><sup>2</sup> = 2ad."
+      },
+      { id: "t1-6", topic: "t1", origNum: 6, type: "mcq",
+        q: "Phát biểu nào sau đây <b>sai</b>?",
+        opts: [
+          "Khi rơi tự do tốc độ của vật tăng dần.",
+          "Vật rơi tự do khi lực cản không khí rất nhỏ so với trọng lực.",
+          "Vận động viên nhảy dù từ máy bay xuống mặt đất sẽ rơi tự do.",
+          "Rơi tự do có quỹ đạo là đường thẳng."
+        ],
+        ans: 2,
+        exp: "Khi mở dù, lực cản không khí rất lớn so với trọng lực nên chuyển động của vận động viên nhảy dù không phải rơi tự do."
+      },
+      { id: "t1-7", topic: "t1", origNum: 7, type: "mcq",
+        q: "Chuyển động của vật nào sau đây có thể là rơi tự do?",
+        opts: [
+          "Một vận động viên nhảy cầu đang lộn vòng xuống nước.",
+          "Một hòn bi được thả từ trên xuống.",
+          "Một chiếc thang máy đang chuyển động đi xuống.",
+          "Một máy bay đang hạ cánh."
+        ],
+        ans: 1,
+        exp: "Hòn bi đặc, nhỏ, lực cản không khí rất nhỏ so với trọng lực khi được thả từ trên xuống nên có thể coi là rơi tự do."
+      },
+      { id: "t1-8", topic: "t1", origNum: 8, type: "mcq",
+        q: "Điều nào sau đây là <b>không đúng</b> khi nói về chuyển động rơi tự do?",
+        opts: [
+          "Trong quá trình rơi tự do, vận tốc của vật không đổi cả về hướng và độ lớn.",
+          "Sự rơi tự do là sự rơi của một vật chỉ dưới tác dụng của trọng lực.",
+          "Các vật rơi tự do ở cùng một nơi trên Trái Đất và ở gần mặt đất đều có cùng một gia tốc.",
+          "Trong quá trình rơi tự do, gia tốc của vật không đổi cả về hướng và độ lớn."
+        ],
+        ans: 0,
+        exp: "Rơi tự do là chuyển động nhanh dần đều nên độ lớn vận tốc tăng đều theo thời gian (v = gt), không phải không đổi."
+      },
+      { id: "t1-9", topic: "t1", origNum: 9, type: "mcq",
+        q: "Công thức liên hệ giữa vận tốc, gia tốc và quãng đường đi được trong chuyển động thẳng biến đổi đều?",
+        opts: [
+          "v − v<sub>0</sub> = " + SQRT("2as") + ".",
+          "v + v<sub>0</sub> = " + SQRT("2as") + ".",
+          "v<sup>2</sup> − v<sub>0</sub><sup>2</sup> = 2as.",
+          "v<sup>2</sup> + v<sub>0</sub><sup>2</sup> = 2as."
+        ],
+        ans: 2,
+        exp: "Công thức chuẩn là v<sup>2</sup> − v<sub>0</sub><sup>2</sup> = 2as."
+      },
+      { id: "t1-10", topic: "t1", origNum: 10, type: "mcq",
+        q: "Chọn câu <b>đúng</b>. Phương trình độ dịch chuyển của chuyển động thẳng nhanh dần đều là:",
+        opts: [
+          "d = v<sub>0</sub>t + at<sup>2</sup>/2 (a, v<sub>0</sub> trái dấu).",
+          "s = v<sub>0</sub>t + at<sup>2</sup>/2 (a, v<sub>0</sub> trái dấu).",
+          "s = v<sub>0</sub>t + at<sup>2</sup>/2 (a, v<sub>0</sub> cùng dấu).",
+          "d = v<sub>0</sub>t + at<sup>2</sup>/2 (a, v<sub>0</sub> cùng dấu)."
+        ],
+        ans: 3,
+        exp: "Độ dịch chuyển là d = v<sub>0</sub>t + at<sup>2</sup>/2, và trong chuyển động nhanh dần đều thì a và v<sub>0</sub> cùng dấu."
+      },
+      { id: "t1-11", topic: "t1", origNum: 11, type: "mcq",
+        q: "Chuyển động thẳng nhanh dần đều là chuyển động có:",
+        opts: [
+          "Gia tốc a &gt; 0.",
+          "Tích số a.v &gt; 0.",
+          "Vận tốc tăng theo thời gian.",
+          "Tích số a.v &lt; 0."
+        ],
+        ans: 1,
+        exp: "Chuyển động thẳng nhanh dần đều khi vectơ gia tốc cùng chiều với vectơ vận tốc, tức tích số a.v &gt; 0."
+      },
+      { id: "t1-12", topic: "t1", origNum: 12, type: "mcq",
+        q: "Hòn bi I có khối lượng lớn gấp đôi hòn bi II. Cùng một lúc từ độ cao h, bi I được thả rơi còn bi II được ném theo phương ngang. Bỏ qua sức cản của không khí. Hãy cho biết câu nào dưới đây là <b>đúng</b>?",
+        opts: [
+          "I chạm đất sau.",
+          "Chưa đủ thông tin để trả lời.",
+          "Cả hai chạm đất cùng một lúc.",
+          "I chạm đất trước."
+        ],
+        ans: 2,
+        exp: "Thời gian rơi t = " + SQRT("2h/g") + " chỉ phụ thuộc độ cao h và g, không phụ thuộc khối lượng hay vận tốc ném ngang."
+      },
+      { id: "t1-13", topic: "t1", origNum: 13, type: "mcq",
+        q: "Một viên bi được ném thẳng đứng lên trên với vận tốc ban đầu v<sub>0</sub>. Khi viên bi chuyển động, đại lượng có độ lớn không đổi là",
+        opts: ["gia tốc.", "thế năng.", "tốc độ.", "vận tốc."],
+        ans: 0,
+        exp: "Khi bỏ qua lực cản không khí, viên bi chỉ chịu tác dụng của trọng lực nên gia tốc luôn không đổi (bằng g)."
+      },
+      { id: "t1-14", topic: "t1", origNum: 14, type: "mcq",
+        q: "Điều khẳng định nào dưới đây <b>chỉ đúng</b> cho chuyển động thẳng nhanh dần đều?",
+        opts: [
+          "Gia tốc của chuyển động không đổi.",
+          "Chuyển động có vectơ gia tốc không đổi.",
+          "Vận tốc của chuyển động là hàm bậc nhất của thời gian.",
+          "Vận tốc của chuyển động tăng đều theo thời gian."
+        ],
+        ans: 3,
+        exp: "Các ý A, B, C đúng cho cả nhanh dần đều và chậm dần đều; chỉ có vận tốc tăng đều theo thời gian (độ lớn) là đặc trưng riêng của nhanh dần đều."
+      },
+      { id: "t1-15", topic: "t1", origNum: 15, type: "mcq",
+        q: "Chuyển động thẳng <b>chậm dần đều</b> có tính chất nào sau đây?",
+        opts: [
+          "Độ dịch chuyển giảm dần đều theo thời gian.",
+          "Gia tốc giảm đều theo thời gian.",
+          "Vận tốc giảm đều theo thời gian.",
+          "Cả 3 tính chất trên."
+        ],
+        ans: 2,
+        exp: "Trong chuyển động thẳng chậm dần đều, gia tốc không đổi còn độ lớn vận tốc giảm đều theo thời gian."
+      },
+      { id: "t1-16", topic: "t1", origNum: 16, type: "mcq",
+        q: "Chuyển động của vật rơi tự do <b>không</b> có tính chất nào sau đây?",
+        opts: [
+          "Quãng đường vật đi được là hàm số bậc hai theo thời gian.",
+          "Vận tốc của vật tăng đều theo thời gian.",
+          "Càng gần tới mặt đất vật rơi càng nhanh.",
+          "Gia tốc của vật tăng đều theo thời gian."
+        ],
+        ans: 3,
+        exp: "Gia tốc rơi tự do g là hằng số tại một nơi nhất định, không tăng theo thời gian."
+      },
+      { id: "t1-17", topic: "t1", origNum: 17, type: "mcq",
+        q: "Một vật <b>rơi tự do</b> thì chuyển động của vật",
+        opts: [
+          "là chuyển động thẳng chậm dần đều.",
+          "là chuyển động thẳng đều.",
+          "là chuyển động thẳng nhanh dần đều.",
+          "là chuyển động thẳng có gia tốc thay đổi theo thời gian."
+        ],
+        ans: 2,
+        exp: "Rơi tự do là chuyển động thẳng nhanh dần đều với vận tốc đầu bằng 0 và gia tốc g."
+      },
+      { id: "t1-18", topic: "t1", origNum: 18, type: "mcq",
+        q: "Trong chuyển động thẳng biến đổi đều, gia tốc",
+        opts: [
+          "là một hằng số khác 0.",
+          "có giá trị bằng 0.",
+          "chỉ thay đổi hướng chứ không thay đổi về độ lớn.",
+          "có giá trị biến thiên theo thời gian."
+        ],
+        ans: 0,
+        exp: "Định nghĩa chuyển động thẳng biến đổi đều: quỹ đạo thẳng và gia tốc là hằng số khác 0."
+      },
+      { id: "t1-19", topic: "t1", origNum: 19, type: "mcq",
+        q: "Phát biểu nào sau đây là <b>sai</b> khi nói về chuyển động thẳng nhanh dần đều?",
+        opts: [
+          "Vectơ gia tốc của vật có độ lớn là một hằng số.",
+          "Quãng đường đi được của vật luôn tỉ lệ thuận với thời gian vật đi.",
+          "Vận tốc có độ lớn tăng theo hàm bậc nhất đối với thời gian.",
+          "Quỹ đạo là đường thẳng."
+        ],
+        ans: 1,
+        exp: "Quãng đường đi được s = v<sub>0</sub>t + ½at<sup>2</sup> là hàm bậc hai theo thời gian, không tỉ lệ thuận với t."
+      },
+      { id: "t1-20", topic: "t1", origNum: 20, type: "mcq",
+        q: "Trong trường hợp nào dưới đây, quãng đường vật đi được tỉ lệ thuận với thời gian chuyển động?",
+        opts: [
+          "Vật rơi tự do.",
+          "Vật chuyển động với gia tốc bằng không.",
+          "Vật bị ném theo phương ngang.",
+          "Vật chuyển động thẳng chậm dần đều."
+        ],
+        ans: 1,
+        exp: "Khi gia tốc bằng 0 (chuyển động thẳng đều), s = v.t nên quãng đường tỉ lệ thuận với thời gian."
+      },
+      { id: "t1-21", topic: "t1", origNum: 21, type: "mcq",
+        q: "Chuyển động của vật nào sau đây có thể là rơi tự do",
+        opts: [
+          "Người nhảy từ máy bay xuống chưa mở dù.",
+          "Quả cầu được Ga-li-lê thả từ tháp nghiêng Pi-da cao 56 m xuống đất.",
+          "Cục nước đá rơi từ đám mây xuống mặt đất trong trận mưa đá.",
+          "Lá vàng mùa thu rụng từ cành cây xuống mặt đất."
+        ],
+        ans: 1,
+        exp: "Quả cầu kim loại nặng và gọn nên lực cản không khí rất nhỏ so với trọng lực, có thể coi là rơi tự do."
+      },
+      { id: "t1-22", topic: "t1", origNum: 22, type: "mcq",
+        q: "Chuyển động thẳng <b>chậm dần đều</b> là chuyển động có",
+        opts: [
+          "Vận tốc giảm đều, gia tốc không đổi.",
+          "Vận tốc không đổi, gia tốc không đổi.",
+          "Vận tốc không đổi, gia tốc giảm đều.",
+          "Vận tốc giảm đều, gia tốc giảm đều."
+        ],
+        ans: 0,
+        exp: "Chậm dần đều có độ lớn vận tốc giảm đều theo thời gian và gia tốc không đổi."
+      },
+      { id: "t1-23", topic: "t1", origNum: 23, type: "mcq",
+        q: "Trong chuyển động thẳng <b>nhanh dần đều</b>:",
+        opts: [
+          "Vận tốc của vật tỉ lệ với bình phương thời gian.",
+          "Vận tốc tăng đều theo thời gian.",
+          "Vận tốc tăng đến cực đại rồi giảm dần.",
+          "Gia tốc tăng đều theo thời gian."
+        ],
+        ans: 1,
+        exp: "Theo công thức v = v<sub>0</sub> + at, độ lớn vận tốc tăng đều theo thời gian."
+      },
+      { id: "t1-24", topic: "t1", origNum: 24, type: "mcq",
+        q: "Phát biểu nào <b>đúng</b> về sự rơi tự do?",
+        opts: [
+          "Gia tốc g có giá trị nhỏ nhất ở hai địa cực và lớn nhất ở xích đạo.",
+          "Mọi vật trên Trái Đất đều có phương rơi tự do song song với nhau.",
+          "Gia tốc rơi tự do g phụ thuộc vĩ độ địa lí và độ cao so với mặt biển.",
+          "Gia tốc rơi tự do g ở Hà Nội có giá trị nhỏ hơn ở TP. Hồ Chí Minh."
+        ],
+        ans: 2,
+        exp: "Gia tốc rơi tự do g phụ thuộc vào vĩ độ địa lí (tăng dần từ xích đạo về hai cực) và độ cao."
+      },
+      { id: "t1-26", topic: "t1", origNum: 26, type: "mcq",
+        q: "Một xe máy đang đứng yên, sau đó khởi động và bắt đầu tăng tốc. Nếu chọn chiều dương là chiều chuyển động của xe, nhận xét nào sau đây là <b>đúng</b>?",
+        opts: [
+          "a &gt; 0, v &lt; 0.",
+          "a &gt; 0, v &gt; 0.",
+          "a &lt; 0, v &lt; 0.",
+          "a &lt; 0, v &gt; 0."
+        ],
+        ans: 1,
+        exp: "Chuyển động theo chiều dương nên v &gt; 0; xe tăng tốc (nhanh dần đều) nên a cùng dấu với v, suy ra a &gt; 0."
+      },
+      { id: "t1-27", topic: "t1", origNum: 27, type: "mcq",
+        q: "Trường hợp nào dưới đây được xem là sự rơi tự do?",
+        opts: [
+          "Ném một hòn sỏi lên cao.",
+          "Ném một hòn sỏi theo phương nằm ngang.",
+          "Ném một hòn sỏi theo phương xiên góc.",
+          "Thả một hòn sỏi rơi xuống."
+        ],
+        ans: 3,
+        exp: "Rơi tự do không có vận tốc đầu, nên thả hòn sỏi rơi xuống được xem là rơi tự do."
+      },
+      { id: "t1-28", topic: "t1", origNum: 28, type: "mcq",
+        q: "Nhận xét nào sau đây là <b>sai</b>?",
+        opts: [
+          "Gia tốc rơi tự do là 9,81 m/s<sup>2</sup> tại mọi nơi.",
+          "Gia tốc rơi tự do thay đổi theo vĩ độ.",
+          "Tại cùng một nơi trên Trái Đất gia tốc rơi tự do không đổi.",
+          "Vectơ gia tốc rơi tự do có phương thẳng đứng, hướng xuống."
+        ],
+        ans: 0,
+        exp: "Gia tốc rơi tự do thay đổi theo vĩ độ và độ cao chứ không bằng 9,81 m/s<sup>2</sup> tại mọi nơi."
+      },
+      { id: "t1-29", topic: "t1", origNum: 29, type: "mcq",
+        q: "Gia tốc là một đại lượng:",
+        opts: [
+          "Vectơ, đặc trưng cho sự biến đổi nhanh hay chậm của vận tốc.",
+          "Đại số, đặc trưng cho tính không đổi của vận tốc.",
+          "Vectơ, đặc trưng cho sự biến đổi nhanh hay chậm của chuyển động.",
+          "Đại số, đặc trưng cho sự biến đổi nhanh hay chậm của chuyển động."
+        ],
+        ans: 0,
+        exp: "Gia tốc là đại lượng vectơ, đặc trưng cho độ nhanh hay chậm của sự biến đổi vận tốc."
+      },
+      { id: "t1-30", topic: "t1", origNum: 30, type: "mcq",
+        q: "Sự rơi tự do là sự rơi của một vật",
+        opts: [
+          "khi từ nơi rất cao xuống mặt đất.",
+          "chỉ dưới tác dụng của trọng lực.",
+          "khi hợp lực tác dụng vào vật hướng thẳng xuống mặt đất.",
+          "khi vật có khối lượng lớn rơi từ cao xuống mặt đất."
+        ],
+        ans: 1,
+        exp: "Theo định nghĩa, sự rơi tự do là sự rơi của vật chỉ dưới tác dụng của trọng lực."
+      },
+
+      // ================= CHỦ ĐỀ 2 =================
+      { id: "t2-1", topic: "t2", origNum: 1, type: "mcq",
+        q: "Một quả bóng đặt trên mặt bàn được truyền một vận tốc theo phương nằm ngang. Hình nào dưới đây mô tả <b>đúng</b> quỹ đạo của quả bóng khi rời khỏi mặt bàn?",
+        diagram: DIAGRAM_C2_Q1,
+        opts: ["Hình 1", "Hình 4", "Hình 2", "Hình 3"],
+        ans: 2,
+        exp: "Khi rời khỏi mép bàn, quả bóng chuyển động ném ngang nên quỹ đạo là một nhánh parabol cong xuống ngay từ mép bàn (Hình 2)."
+      },
+      { id: "t2-2", topic: "t2", origNum: 2, type: "mcq",
+        q: "Cho hai lực " + VEC("F<sub>1</sub>") + ", " + VEC("F<sub>2</sub>") + " đồng quy. Điều kiện nào sau đây để <b>độ lớn hợp lực</b> của hai lực bằng 0?",
+        opts: [
+          "Hai lực song song, cùng chiều, có độ lớn bằng nhau.",
+          "Hai lực song song, ngược chiều, có độ lớn bằng nhau.",
+          "Hai lực song song ngược chiều.",
+          "Hai lực có độ lớn bằng nhau."
+        ],
+        ans: 1,
+        exp: "Hai lực đồng quy có hợp lực bằng 0 khi chúng ngược chiều và có độ lớn bằng nhau (tức hai lực cân bằng)."
+      },
+      { id: "t2-3", topic: "t2", origNum: 3, type: "mcq",
+        q: "Đối với hai vật bị ném ngang thì vật nào có",
+        opts: [
+          "vận tốc ban đầu lớn hơn và khối lượng lớn hơn thì bay xa hơn.",
+          "vận tốc ban đầu và độ cao ban đầu lớn hơn thì bay xa hơn.",
+          "khối lượng lớn hơn thì bay xa hơn.",
+          "khối lượng nhỏ hơn thì bay xa hơn."
+        ],
+        ans: 1,
+        exp: "Tầm xa L = v<sub>0</sub>" + SQRT("2h/g") + " chỉ phụ thuộc v<sub>0</sub> và h, không phụ thuộc khối lượng."
+      },
+      { id: "t2-4", topic: "t2", origNum: 4, type: "mcq",
+        q: "Công thức liên hệ giữa vận tốc ném lên theo phương thẳng đứng và độ cao cực đại đạt được là",
+        opts: [
+          "v<sub>0</sub> = 2gh.",
+          "v<sub>0</sub><sup>2</sup> = 2gh.",
+          "v<sub>0</sub><sup>2</sup> = " + FRAC("1", "2") + "gh.",
+          "v<sub>0</sub><sup>2</sup> = gh."
+        ],
+        ans: 1,
+        exp: "Tại độ cao cực đại h, vận tốc v = 0. Áp dụng 0 − v<sub>0</sub><sup>2</sup> = 2(−g)h suy ra v<sub>0</sub><sup>2</sup> = 2gh."
+      },
+      { id: "t2-5", topic: "t2", origNum: 5, type: "mcq",
+        q: "Khi nói về phép tổng hợp lực, phát biểu nào sau đây <b>đúng</b>?",
+        opts: [
+          "Phép tổng hợp lực giống với phép phân tích lực.",
+          "Tổng hợp lực là phép thay thế các lực tác dụng đồng thời vào vật bằng một lực như các lực đó.",
+          "Tổng hợp lực là phép thay thế các lực tác dụng đồng thời vào cùng một vật bằng một lực có tác dụng giống hệt các lực ấy.",
+          "Khi tổng hợp lực thì không phải tuân theo quy tắc hình bình hành."
+        ],
+        ans: 2,
+        exp: "Tổng hợp lực là phép thay thế các lực tác dụng đồng thời vào cùng một vật bằng một lực có tác dụng giống hệt như các lực ấy."
+      },
+      { id: "t2-6", topic: "t2", origNum: 6, type: "mcq",
+        q: "Điều nào sau đây là <b>sai</b> khi nói về đặc điểm của hai lực cân bằng?",
+        opts: ["Cùng độ lớn.", "Cùng chiều.", "Cùng giá.", "Ngược chiều."],
+        ans: 1,
+        exp: "Hai lực cân bằng phải cùng giá, cùng độ lớn và ngược chiều (không thể cùng chiều)."
+      },
+      { id: "t2-7", topic: "t2", origNum: 7, type: "mcq",
+        q: "Chọn câu <b>đúng</b>. Khi một xe buýt đang chạy thì bất ngờ hãm phanh đột ngột, thì các hành khách",
+        opts: [
+          "ngả người về phía sau.",
+          "ngả người sang bên cạnh.",
+          "dừng lại ngay.",
+          "chúi người về phía trước."
+        ],
+        ans: 3,
+        exp: "Do quán tính, phần thân trên của hành khách vẫn giữ vận tốc cũ khi xe dừng đột ngột nên bị chúi về phía trước."
+      },
+      { id: "t2-8", topic: "t2", origNum: 8, type: "mcq",
+        q: "Bi A có trọng lượng lớn gấp đôi bi B. Cùng một lúc tại một mái nhà ở cùng độ cao, bi A được thả rơi còn bi B được ném theo phương ngang với tốc độ lớn. Bỏ qua sức cản không khí. Hãy cho biết câu nào sau đây đúng?",
+        opts: [
+          "A chạm đất sau B.",
+          "Cả hai chạm đất cùng lúc.",
+          "A chạm đất trước.",
+          "Chưa đủ thông tin trả lời."
+        ],
+        ans: 1,
+        exp: "Thời gian chạm đất t = " + SQRT("2h/g") + " hoàn toàn giống nhau cho cả hai bi."
+      },
+      { id: "t2-9", topic: "t2", origNum: 9, type: "mcq",
+        q: "Để tăng tầm xa của vật ném theo phương ngang với sức cản không khí không đáng kể thì biện pháp nào sau đây có hiệu quả nhất?",
+        opts: [
+          "Tăng vận tốc ném.",
+          "Tăng độ cao điểm ném.",
+          "Giảm khối lượng vật ném.",
+          "Giảm độ cao điểm ném."
+        ],
+        ans: 0,
+        exp: "Do L = v<sub>0</sub>" + SQRT("2h/g") + " tỉ lệ bậc nhất với v<sub>0</sub> và chỉ tỉ lệ với căn bậc hai của h nên tăng v<sub>0</sub> hiệu quả hơn."
+      },
+      { id: "t2-10", topic: "t2", origNum: 10, type: "mcq",
+        q: "Tại độ cao h, một vật được ném theo phương ngang với vận tốc đầu v<sub>0</sub>, thời gian chuyển động của vật là t. Vận tốc của vật khi chạm đất được xác định bởi công thức",
+        opts: [
+          "v = " + SQRT("v<sub>0</sub><sup>2</sup> + gt<sup>2</sup>") + ".",
+          "v = g.t.",
+          "v = " + SQRT("v<sub>0</sub><sup>2</sup> + (gt)<sup>2</sup>") + ".",
+          "v = v<sub>0</sub> + gt."
+        ],
+        ans: 2,
+        exp: "Hai thành phần vận tốc vuông góc là v<sub>x</sub> = v<sub>0</sub> và v<sub>y</sub> = gt, nên v = " + SQRT("v<sub>0</sub><sup>2</sup> + (gt)<sup>2</sup>") + "."
+      },
+      { id: "t2-11", topic: "t2", origNum: 11, type: "mcq",
+        q: "Khi vật được ném theo phương ngang thì trên phương Ox",
+        opts: [
+          "phương trình chuyển động x = v<sub>0</sub>t + " + FRAC("gt<sup>2</sup>", "2") + ".",
+          "vật chuyển động nhanh dần đều.",
+          "vật có gia tốc a = g.",
+          "vật chuyển động thẳng đều."
+        ],
+        ans: 3,
+        exp: "Trên phương ngang Ox không có lực tác dụng (bỏ qua sức cản) nên vật chuyển động thẳng đều với vận tốc v<sub>0</sub>."
+      },
+      { id: "t2-12", topic: "t2", origNum: 12, type: "mcq",
+        q: "Có hai lực đồng quy " + VEC("F<sub>1</sub>") + ", " + VEC("F<sub>2</sub>") + ". Gọi α là góc hợp bởi " + VEC("F<sub>1</sub>") + ", " + VEC("F<sub>2</sub>") + " và " + VEC("F") + " = " + VEC("F<sub>1</sub>") + " + " + VEC("F<sub>2</sub>") + ". Nếu F = F<sub>1</sub> + F<sub>2</sub> thì:",
+        opts: ["α = 0°.", "α = 180°.", "0 &lt; α &lt; 90°.", "α = 90°."],
+        ans: 0,
+        exp: "Hợp lực có độ lớn bằng tổng hai lực thành phần khi hai lực cùng hướng (α = 0°)."
+      },
+      { id: "t2-13", topic: "t2", origNum: 13, type: "mcq",
+        q: "Chọn phát biểu <b>đúng</b>:",
+        opts: [
+          "Dưới tác dụng của lực vật sẽ chuyển động thẳng đều hoặc tròn đều.",
+          "Lực là nguyên nhân làm vật thay đổi chuyển động.",
+          "Lực là nguyên nhân làm vật thay đổi chuyển động hoặc làm vật bị biến dạng.",
+          "Lực là nguyên nhân làm vật bị biến dạng."
+        ],
+        ans: 2,
+        exp: "Tác dụng của lực có thể làm vật biến đổi chuyển động (gây gia tốc) hoặc làm vật bị biến dạng."
+      },
+      { id: "t2-14", topic: "t2", origNum: 14, type: "mcq",
+        q: "Có hai lực đồng quy " + VEC("F<sub>1</sub>") + " và " + VEC("F<sub>2</sub>") + ". Gọi α là góc hợp với " + VEC("F<sub>1</sub>") + " và " + VEC("F<sub>2</sub>") + " và " + VEC("F") + " = " + VEC("F<sub>1</sub>") + " + " + VEC("F<sub>2</sub>") + ". Nếu F = " + SQRT("F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup>") + " thì:",
+        opts: ["α = 180°.", "α = 90°.", "α = 0°.", "0 &lt; α &lt; 90°."],
+        ans: 1,
+        exp: "Theo định lý Pitago, F = " + SQRT("F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup>") + " khi hai lực vuông góc với nhau (α = 90°)."
+      },
+      { id: "t2-15", topic: "t2", origNum: 15, type: "mcq",
+        q: "Tầm xa L của vật chuyển động ném ngang từ độ cao h và vận tốc ban đầu v<sub>0</sub> được xác định bằng biểu thức",
+        opts: [
+          "L = x<sub>max</sub> = v<sub>0</sub>" + SQRT(FRAC("2h", "g")) + ".",
+          "L = x<sub>max</sub> = v<sub>0</sub>" + FRAC("h", "2g") + ".",
+          "L = x<sub>max</sub> = v<sub>0</sub>" + SQRT("2gh") + ".",
+          "L = x<sub>max</sub> = v<sub>0</sub>" + SQRT(FRAC("h", "g")) + "."
+        ],
+        ans: 0,
+        exp: "L = v<sub>0</sub>.t với t = " + SQRT("2h/g") + ", nên L = v<sub>0</sub>" + SQRT("2h/g") + "."
+      },
+      { id: "t2-16", topic: "t2", origNum: 16, type: "mcq",
+        q: "Hành khách ngồi trên xe ô tô đang chuyển động, xe bất ngờ rẽ sang phải. Theo quán tính hành khách sẽ:",
+        opts: [
+          "Chúi về phía trước.",
+          "Nghiêng sang trái.",
+          "Ngả về phía sau.",
+          "Nghiêng sang phải."
+        ],
+        ans: 1,
+        exp: "Xe rẽ sang phải, theo quán tính thân người giữ hướng chuyển động thẳng ban đầu nên bị nghiêng sang trái."
+      },
+      { id: "t2-17", topic: "t2", origNum: 17, type: "mcq",
+        q: "Vật chuyển động ném ngang từ độ cao h và vận tốc ban đầu v<sub>0</sub>. Thời gian rơi đến khi chạm đất là",
+        opts: [
+          "t = " + SQRT(FRAC("h", "2g")) + ".",
+          "t = " + SQRT(FRAC("h", "g")) + ".",
+          "t = " + SQRT("2hg") + ".",
+          "t = " + SQRT(FRAC("2h", "g")) + "."
+        ],
+        ans: 3,
+        exp: "Theo phương thẳng đứng Oy, vật rơi tự do từ độ cao h nên h = ½gt<sup>2</sup> ⇒ t = " + SQRT("2h/g") + "."
+      },
+      { id: "t2-18", topic: "t2", origNum: 18, type: "mcq",
+        q: "Bi A có khối lượng lớn gấp 4 lần bi B. Tại cùng một lúc và ở cùng một độ cao, bi A được thả rơi còn bi B được ném theo phương nằm ngang. Nếu coi sức cản của không khí là không đáng kể thì",
+        opts: [
+          "cả hai bi đều rơi chạm đất cùng một lúc với vận tốc khác nhau.",
+          "bi A rơi chạm đất sau bi B.",
+          "bi A rơi chạm đất trước bi B.",
+          "cả hai bi đều rơi chạm đất cùng một lúc với vận tốc bằng nhau."
+        ],
+        ans: 0,
+        exp: "Cả hai chạm đất cùng lúc (t = " + SQRT("2h/g") + "), nhưng bi B có thêm vận tốc ngang v<sub>0</sub> nên vận tốc chạm đất khác nhau."
+      },
+      { id: "t2-19", topic: "t2", origNum: 19, type: "mcq",
+        q: "Khi nói về phép <b>phân tích lực</b>, phát biểu nào sau đây <b>sai</b>?",
+        opts: [
+          "Phân tích lực là thay thế một lực bằng hai hay nhiều lực có tác dụng giống hệt như lực đó.",
+          "Phân tích lực là phép thay thế các lực tác dụng đồng thời vào vật bằng một lực như các lực đó.",
+          "Khi phân tích một lực thành hai lực thành phần thì hai lực thành phần làm thành hai cạnh của hình bình hành.",
+          "Khi phân tích một lực thành hai lực thành phần thì phải tuân theo quy tắc hình bình hành."
+        ],
+        ans: 1,
+        exp: "Thay thế nhiều lực bằng một lực là phép <b>tổng hợp lực</b>, không phải phân tích lực."
+      },
+      { id: "t2-20", topic: "t2", origNum: 20, type: "mcq",
+        q: "Có hai lực đồng quy " + VEC("F<sub>1</sub>") + ", " + VEC("F<sub>2</sub>") + ". Gọi α là góc hợp bởi " + VEC("F<sub>1</sub>") + ", " + VEC("F<sub>2</sub>") + " và " + VEC("F") + " = " + VEC("F<sub>1</sub>") + " + " + VEC("F<sub>2</sub>") + ". Nếu F = |F<sub>1</sub> − F<sub>2</sub>| thì:",
+        opts: ["α = 0°.", "0 &lt; α &lt; 90°.", "α = 180°.", "α = 90°."],
+        ans: 2,
+        exp: "Hợp lực đạt giá trị nhỏ nhất |F<sub>1</sub> − F<sub>2</sub>| khi hai lực ngược hướng (α = 180°)."
+      },
+      { id: "t2-21", topic: "t2", origNum: 21, type: "mcq",
+        q: "Hai lực cân bằng <b>không thể</b> có",
+        opts: ["cùng hướng.", "cùng phương.", "cùng độ lớn.", "cùng giá."],
+        ans: 0,
+        exp: "Hai lực cân bằng bắt buộc phải ngược hướng, nên không thể cùng hướng."
+      },
+      { id: "t2-22", topic: "t2", origNum: 22, type: "mcq",
+        q: "Một vật có khối lượng M, được ném ngang với vận tốc ban đầu V ở độ cao h. Bỏ qua sức cản không khí. Tầm bay xa của vật phụ thuộc vào",
+        opts: ["M, V và h.", "M và v.", "V và h.", "M và h."],
+        ans: 2,
+        exp: "L = V." + SQRT("2h/g") + " chỉ phụ thuộc vận tốc ban đầu V và độ cao h."
+      },
+      { id: "t2-23", topic: "t2", origNum: 23, type: "mcq",
+        q: "Một chất điểm chịu tác dụng đồng thời của hai lực thành phần có độ lớn F<sub>1</sub> và F<sub>2</sub> thì hợp lực " + VEC("F") + " của chúng luôn có độ lớn thỏa mãn hệ thức:",
+        opts: [
+          "F = F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup>.",
+          "F = " + SQRT("F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup>") + ".",
+          "F = F<sub>1</sub> + F<sub>2</sub>.",
+          "|F<sub>1</sub> − F<sub>2</sub>| ≤ F ≤ F<sub>1</sub> + F<sub>2</sub>."
+        ],
+        ans: 3,
+        exp: "Độ lớn hợp lực của hai lực luôn nằm trong đoạn từ |F<sub>1</sub> − F<sub>2</sub>| đến F<sub>1</sub> + F<sub>2</sub>."
+      },
+      { id: "t2-24", topic: "t2", origNum: 24, type: "mcq",
+        q: "Các lực tác dụng lên một vật gọi là <b>cân bằng</b> khi",
+        opts: [
+          "vật đứng yên.",
+          "hợp lực của tất cả các lực tác dụng lên vật là hằng số.",
+          "vật chuyển động với gia tốc không đổi.",
+          "hợp lực của tất cả các lực tác dụng lên vật bằng không."
+        ],
+        ans: 3,
+        exp: "Hệ lực cân bằng là hệ lực có hợp lực bằng vectơ không."
+      },
+      { id: "t2-25", topic: "t2", origNum: 25, type: "mcq",
+        q: "Điều kiện cân bằng của một vật chịu tác dụng của ba lực không song song là: Ba lực đó phải có giá đồng phẳng, đồng quy và thỏa mãn điều kiện",
+        opts: [
+          VEC("F<sub>1</sub>") + " − " + VEC("F<sub>3</sub>") + " = " + VEC("F<sub>2</sub>") + ".",
+          VEC("F<sub>1</sub>") + " − " + VEC("F<sub>2</sub>") + " = −" + VEC("F<sub>3</sub>") + ".",
+          VEC("F<sub>1</sub>") + " + " + VEC("F<sub>3</sub>") + " = −" + VEC("F<sub>2</sub>") + ".",
+          VEC("F<sub>1</sub>") + " + " + VEC("F<sub>2</sub>") + " = " + VEC("F<sub>3</sub>") + "."
+        ],
+        ans: 2,
+        exp: "Tổng hợp ba lực bằng 0: " + VEC("F<sub>1</sub>") + " + " + VEC("F<sub>2</sub>") + " + " + VEC("F<sub>3</sub>") + " = 0 ⇔ " + VEC("F<sub>1</sub>") + " + " + VEC("F<sub>3</sub>") + " = −" + VEC("F<sub>2</sub>") + "."
+      },
+
+      // ================= CHỦ ĐỀ 3 =================
+      { id: "t3-1", topic: "t3", origNum: 1, type: "mcq",
+        q: "Khi thắng (hãm phanh), xe không thể dừng ngay mà còn tiếp tục chuyển động thêm một đoạn đường là do:",
+        opts: [
+          "Quán tính của xe.",
+          "Cả 3 câu đều đúng.",
+          "Ma sát không đủ lớn.",
+          "Lực hãm không đủ lớn."
+        ],
+        ans: 0,
+        exp: "Mọi vật đều có quán tính, có xu hướng bảo toàn vận tốc nên xe không thể dừng lại tức thì."
+      },
+      { id: "t3-2", topic: "t3", origNum: 2, type: "mcq",
+        q: "Một vật đang chuyển động với vận tốc không đổi. Tổng hợp lực F tác dụng vào vật được xác định bởi:",
+        opts: ["F = mg", "F = mv", "F = 0", "F = v<sup>2</sup> / 2m"],
+        ans: 2,
+        exp: "Vận tốc không đổi ⇒ gia tốc a = 0 ⇒ hợp lực F = m.a = 0."
+      },
+      { id: "t3-3", topic: "t3", origNum: 3, type: "mcq",
+        q: "Chọn câu <b>đúng</b>. Một trái bóng bàn bay từ xa đến đập vào tường và bật ngược trở lại:",
+        opts: [
+          "Lực của trái bóng tác dụng vào tường nhỏ hơn lực của tường tác dụng vào quả bóng.",
+          "Không đủ cơ sở để kết luận.",
+          "Lực của trái bóng tác dụng vào tường lớn hơn lực của tường tác dụng vào quả bóng.",
+          "Lực của trái bóng tác dụng vào tường bằng lực của tường tác dụng vào quả bóng."
+        ],
+        ans: 3,
+        exp: "Theo định luật III Newton, lực và phản lực luôn có cùng độ lớn."
+      },
+      { id: "t3-4", topic: "t3", origNum: 4, type: "mcq",
+        q: "Công thức liên hệ giữa lực tác dụng và phản lực theo định luật III Newton:",
+        opts: [
+          "F<sub>AB</sub> = −F<sub>BA</sub>.",
+          VEC("F<sub>AC</sub>") + " = −" + VEC("F<sub>CA</sub>") + " = 0.",
+          VEC("F<sub>AB</sub>") + " + " + VEC("F<sub>BA</sub>") + " = 0.",
+          VEC("F<sub>AB</sub>") + " = −" + VEC("F<sub>CB</sub>") + "."
+        ],
+        ans: 2,
+        exp: "Theo định luật III Newton: " + VEC("F<sub>AB</sub>") + " = −" + VEC("F<sub>BA</sub>") + " ⇔ " + VEC("F<sub>AB</sub>") + " + " + VEC("F<sub>BA</sub>") + " = 0."
+      },
+      { id: "t3-5", topic: "t3", origNum: 5, type: "mcq",
+        q: "Một vật sẽ đứng yên hoặc chuyển động thẳng đều khi",
+        opts: [
+          "các lực tác dụng vào vật cùng chiều với nhau.",
+          "các lực tác dụng vào vật ngược chiều nhau, độ lớn khác nhau.",
+          "các lực tác dụng vào vật vuông góc với nhau",
+          "các lực tác dụng vào vật cân bằng nhau."
+        ],
+        ans: 3,
+        exp: "Theo định luật I Newton, vật đứng yên hoặc chuyển động thẳng đều khi hợp lực tác dụng lên vật bằng 0 (các lực cân bằng nhau)."
+      },
+      { id: "t3-6", topic: "t3", origNum: 6, type: "mcq",
+        q: "Định luật I Newton cho ta nhận biết",
+        opts: [
+          "trọng lượng của vật.",
+          "sự triệt tiêu lẫn nhau của các lực trực đối.",
+          "sự cân bằng của mọi vật.",
+          "quán tính của mọi vật."
+        ],
+        ans: 3,
+        exp: "Định luật I Newton còn gọi là định luật quán tính, cho biết mọi vật đều có quán tính."
+      },
+      { id: "t3-7", topic: "t3", origNum: 7, type: "mcq",
+        q: "Định luật III Newton cho ta nhận biết",
+        opts: [
+          "sự cân bằng giữa lực và phản lực.",
+          "bản chất sự tương tác qua lại giữa hai vật.",
+          "quy luật cân bằng giữa các lực trong tự nhiên.",
+          "sự phân biệt giữa lực và phản lực."
+        ],
+        ans: 1,
+        exp: "Định luật III Newton nêu lên bản chất của lực là sự tương tác qua lại giữa hai vật."
+      },
+      { id: "t3-8", topic: "t3", origNum: 8, type: "mcq",
+        q: "Một vật nằm yên trên mặt bàn là do",
+        opts: [
+          "lực hút của Trái Đất lên vật cân bằng với phản lực của bàn.",
+          "không có lực tác dụng lên vật.",
+          "các lực tác dụng lên vật có cường độ quá nhỏ.",
+          "vật chỉ chịu tác dụng của lực hút Trái Đất."
+        ],
+        ans: 0,
+        exp: "Trọng lực tác dụng lên vật cân bằng với phản lực của mặt bàn tác dụng lên vật."
+      },
+      { id: "t3-9", topic: "t3", origNum: 9, type: "mcq",
+        q: "Nếu một vật đang chuyển động có gia tốc mà lực tác dụng lên vật giảm đi thì vật sẽ thu được gia tốc như thế nào?.",
+        opts: ["Không thay đổi.", "Lớn hơn.", "Nhỏ hơn.", "Bằng 0."],
+        ans: 2,
+        exp: "Vì a = F/m nên với khối lượng không đổi, khi lực F giảm thì gia tốc thu được nhỏ hơn."
+      },
+      { id: "t3-10", topic: "t3", origNum: 10, type: "mcq",
+        q: "Biểu thức nào sau đây là biểu thức của định luật II Newton khi vật có khối lượng không đổi trong quá trình xem xét?",
+        opts: [
+          "F = ma.",
+          VEC("a") + " = " + FRAC(VEC("F"), "m") + ".",
+          "a = " + FRAC("v − v<sub>0</sub>", "t − t<sub>0</sub>") + ".",
+          VEC("a") + " = " + FRAC(VEC("v") + " − " + VEC("v<sub>0</sub>"), "t − t<sub>0</sub>") + "."
+        ],
+        ans: 1,
+        exp: "Biểu thức vectơ của định luật II Newton là " + VEC("a") + " = " + VEC("F") + "/m."
+      },
+      { id: "t3-11", topic: "t3", origNum: 11, type: "mcq",
+        q: "Chọn đúng phương trình định luật II Newton.",
+        opts: [
+          VEC("F") + " = a" + VEC("m") + ".",
+          "m" + VEC("a") + " + " + VEC("F") + " = 0.",
+          "m" + VEC("a") + " − " + VEC("F") + " = 0.",
+          "F = m" + VEC("a") + "."
+        ],
+        ans: 2,
+        exp: VEC("F") + " = m" + VEC("a") + " ⇔ m" + VEC("a") + " − " + VEC("F") + " = 0."
+      },
+      { id: "t3-12", topic: "t3", origNum: 12, type: "mcq",
+        q: "Định luật II Newton cho biết:",
+        opts: [
+          "Lực là nguyên nhân làm xuất hiện gia tốc của vật.",
+          "Mối liên hệ giữa khối lượng và vận tốc của vật.",
+          "Lực là nguyên nhân gây ra chuyển động.",
+          "Mối liên hệ giữa lực tác dụng, khối lượng riêng và gia tốc của vật."
+        ],
+        ans: 0,
+        exp: "Lực không phải nguyên nhân gây ra chuyển động mà là nguyên nhân làm thay đổi vận tốc (xuất hiện gia tốc)."
+      },
+      { id: "t3-13", topic: "t3", origNum: 13, type: "mcq",
+        q: "Lực <b>không</b> phải là nguyên nhân làm cho",
+        opts: [
+          "hình dạng của vật thay đổi.",
+          "vật chuyển động.",
+          "hướng chuyển động của vật thay đổi.",
+          "độ lớn vận tốc của vật thay đổi."
+        ],
+        ans: 1,
+        exp: "Vật có thể chuyển động thẳng đều theo quán tính mà không cần hợp lực khác 0; lực là nguyên nhân làm biến đổi chuyển động hoặc biến dạng vật."
+      },
+      { id: "t3-14", topic: "t3", origNum: 14, type: "mcq",
+        q: "Chọn phát biểu <b>sai</b> về cặp lực tác dụng và phản lực:",
+        opts: [
+          "Ngược chiều nhưng cùng phương.",
+          "Ngược chiều và khác điểm đặt.",
+          "Cùng độ lớn và cùng chiều.",
+          "Cùng phương và cùng độ lớn."
+        ],
+        ans: 2,
+        exp: "Cặp lực và phản lực luôn ngược chiều nhau, không thể cùng chiều."
+      },
+      { id: "t3-15", topic: "t3", origNum: 15, type: "mcq",
+        q: "Kết luận nào sau đây <b>chính xác nhất</b>?",
+        opts: [
+          "Vật có khối lượng càng lớn thì rơi càng nhanh.",
+          "Khối lượng riêng của một vật tuỳ thuộc vào khối lượng vật đó.",
+          "Để đo khối lượng người ta dùng lực kế.",
+          "Vật có khối lượng càng lớn càng khó thay đổi vận tốc."
+        ],
+        ans: 3,
+        exp: "Khối lượng là đại lượng đặc trưng cho mức quán tính; khối lượng càng lớn thì mức quán tính càng lớn, càng khó thay đổi vận tốc."
+      },
+      { id: "t3-16", topic: "t3", origNum: 16, type: "mcq",
+        q: "Nếu một vật đang chuyển động mà tất cả các lực tác dụng vào nó bỗng nhiên ngừng tác dụng thì",
+        opts: [
+          "vật lập tức dừng lại.",
+          "vật chuyển động chậm dần trong một khoảng thời gian, sau đó sẽ chuyển động thẳng đều.",
+          "vật chuyển động chậm dần rồi dừng lại.",
+          "vật chuyển ngay sang trạng thái chuyển động thẳng đều."
+        ],
+        ans: 3,
+        exp: "Theo định luật I Newton, khi hợp lực bằng 0, vật đang chuyển động sẽ chuyển ngay sang trạng thái chuyển động thẳng đều."
+      },
+      { id: "t3-17", topic: "t3", origNum: 17, type: "mcq",
+        q: "Khi một người kéo xe hàng chuyển động, lực tác dụng vào người làm người đó chuyển động về phía trước là",
+        opts: [
+          "lực mà xe tác dụng vào người.",
+          "lực người tác dụng vào mặt đất.",
+          "lực mặt đất tác dụng vào người.",
+          "lực người tác dụng vào xe."
+        ],
+        ans: 2,
+        exp: "Người đạp chân vào mặt đất về phía sau, theo định luật III Newton mặt đất tác dụng lại lên người một lực đẩy về phía trước."
+      },
+      { id: "t3-18", topic: "t3", origNum: 18, type: "mcq",
+        q: "Hợp lực tác dụng vào một vật đang đứng yên bằng hợp lực tác dụng vào vật",
+        opts: [
+          "rơi tự do.",
+          "chuyển động tròn đều.",
+          "chuyển động nhanh dần đều.",
+          "chuyển động thẳng đều."
+        ],
+        ans: 3,
+        exp: "Cả vật đứng yên và vật chuyển động thẳng đều đều có hợp lực tác dụng bằng 0."
+      },
+      { id: "t3-19", topic: "t3", origNum: 19, type: "mcq",
+        q: "Theo định luật III Newton thì lực và phản lực",
+        opts: [
+          "là cặp lực xuất hiện và mất đi đồng thời.",
+          "là cặp lực cùng phương, cùng chiều và cùng độ lớn.",
+          "là cặp lực cân bằng.",
+          "là cặp lực có cùng điểm đặt."
+        ],
+        ans: 0,
+        exp: "Lực và phản lực luôn xuất hiện và mất đi đồng thời, đặt vào hai vật khác nhau (không phải cặp lực cân bằng)."
+      },
+      { id: "t3-20", topic: "t3", origNum: 20, type: "mcq",
+        q: "Cặp “lực và phản lực” trong định luật III Newton",
+        opts: [
+          "tác dụng vào cùng một vật.",
+          "không cần phải bằng nhau về độ lớn.",
+          "tác dụng vào hai vật khác nhau.",
+          "phải bằng nhau về độ lớn nhưng không cần phải cùng giá."
+        ],
+        ans: 2,
+        exp: "Lực và phản lực luôn tác dụng lên hai vật khác nhau (nên không thể triệt tiêu lẫn nhau)."
+      },
+      { id: "t3-21", topic: "t3", origNum: 21, type: "mcq",
+        q: "Một vật đang chuyển động với vận tốc 3 m/s. Nếu bỗng nhiên các lực tác dụng lên nó mất đi thì",
+        opts: [
+          "Vật đổi hướng chuyển động.",
+          "Vật chuyển động chậm dần rồi mới dừng lại.",
+          "Vật dừng lại ngay.",
+          "Vật tiếp tục chuyển động theo hướng cũ với vận tốc 3 m/s."
+        ],
+        ans: 3,
+        exp: "Theo định luật I Newton, vật bảo toàn vận tốc cũ: tiếp tục chuyển động thẳng đều theo hướng cũ với vận tốc 3 m/s."
+      },
+      { id: "t3-22", topic: "t3", origNum: 22, type: "mcq",
+        q: "Vật nào sau đây chuyển động theo <b>quán tính</b>?",
+        opts: [
+          "Vật chuyển động thẳng đều.",
+          "Vật chuyển động trên quỹ đạo thẳng.",
+          "Vật chuyển động tròn đều.",
+          "Vật chuyển động rơi tự do."
+        ],
+        ans: 0,
+        exp: "Chuyển động thẳng đều là chuyển động giữ nguyên vận tốc (chuyển động theo quán tính)."
+      },
+      { id: "t3-23", topic: "t3", origNum: 23, type: "mcq",
+        q: "Định luật II Newton xác nhận rằng:",
+        opts: [
+          "Gia tốc của một vật tỉ lệ với lực tác dụng vào vật và tỉ lệ nghịch với khối lượng của vật đó.",
+          "Khi lực tác dụng lên vật bằng 0 thì vật chuyển động thẳng đều do quán tính.",
+          "Khi chịu tác dụng của một lực không đổi thì vật chuyển động với vận tốc không đổi.",
+          "Khi một vật chịu tác dụng của một vật khác thì nó cũng tác dụng lên vật khác đó một phản lực trực đối."
+        ],
+        ans: 0,
+        exp: "Nội dung định luật II Newton: gia tốc cùng hướng với lực, độ lớn tỉ lệ thuận với độ lớn lực và tỉ lệ nghịch với khối lượng."
+      },
+      { id: "t3-24", topic: "t3", origNum: 24, type: "mcq",
+        q: "Chọn phát biểu <b>sai</b> về định luật II Newton:",
+        opts: [
+          "Với cùng một lực tác dụng, gia tốc thu được tỉ lệ nghịch với khối lượng vật.",
+          "Với cùng một vật, gia tốc thu được tỉ lệ thuận với lực tác dụng.",
+          "Vật luôn chuyển động theo hướng của lực tác dụng.",
+          "Gia tốc vật nhận được luôn cùng hướng với lực tác dụng."
+        ],
+        ans: 2,
+        exp: "Gia tốc cùng hướng với lực tác dụng, nhưng hướng chuyển động (hướng vận tốc) không nhất thiết cùng hướng lực (ví dụ chuyển động chậm dần đều hoặc ném ngang)."
+      },
+      { id: "t3-25", topic: "t3", origNum: 25, type: "mcq",
+        q: "Chọn phát biểu <b>đúng</b> về định luật II Newton:",
+        opts: [
+          "Với cùng một vật, lực tác dụng càng nhỏ thì gia tốc thu được càng lớn.",
+          "Lực tác dụng theo hướng nào thì vật sẽ chuyển động theo hướng đó.",
+          "Với cùng một lực, khối lượng vật càng lớn thì gia tốc thu được càng nhỏ.",
+          "Gia tốc vật thu được luôn cùng phương và ngược chiều với lực tác dụng."
+        ],
+        ans: 2,
+        exp: "Vì a = F/m nên cùng một lực F, khối lượng m càng lớn thì gia tốc a càng nhỏ."
+      },
+
+      // ================= CHỦ ĐỀ 4 (ĐÚNG / SAI) =================
+      { id: "t4-1", topic: "t4", origNum: 1, type: "tf",
+        q: "Trong các phát biểu sau đây, phát biểu nào đúng, phát biểu nào sai?",
+        items: [
+          { key: "a", text: "Chuyển động biến đổi đều được gọi là chuyển động theo quán tính.", ans: false, exp: "Sai. Chuyển động theo quán tính là chuyển động thẳng đều (a = 0), không phải biến đổi đều." },
+          { key: "b", text: "Định luật I Newton còn được gọi là định luật quán tính.", ans: true, exp: "Đúng." },
+          { key: "c", text: "Quán tính là tính chất của mọi vật có xu hướng bảo toàn về độ lớn vận tốc không bảo toàn về hướng của vận tốc.", ans: false, exp: "Sai. Quán tính là xu hướng bảo toàn vận tốc cả về hướng và độ lớn." },
+          { key: "d", text: "Mọi vật đều có xu hướng bảo toàn vận tốc của mình.", ans: true, exp: "Đúng. Đây chính là tính chất quán tính của mọi vật." }
+        ]
+      },
+      { id: "t4-2", topic: "t4", origNum: 2, type: "tf",
+        q: "Về quy tắc tổng hợp và phân tích lực, các phát biểu sau đây đúng hay sai?",
+        items: [
+          { key: "a", text: "Độ lớn của hợp lực luôn lớn hơn độ lớn của mỗi lực thành phần.", ans: false, exp: "Sai. Hợp lực thỏa mãn |F<sub>1</sub> − F<sub>2</sub>| ≤ F ≤ F<sub>1</sub> + F<sub>2</sub>, có thể nhỏ hơn lực thành phần." },
+          { key: "b", text: "Hai lực đồng quy " + VEC("F<sub>1</sub>") + " và " + VEC("F<sub>2</sub>") + " hợp với nhau một góc α, độ lớn của hợp lực được tính bằng công thức F = " + SQRT("F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub> cosα") + ".", ans: true, exp: "Đúng. Công thức tổng quát theo quy tắc hình bình hành." },
+          { key: "c", text: "Hai lực cùng phương, ngược chiều " + VEC("F<sub>1</sub>") + " và " + VEC("F<sub>2</sub>") + ", tổng hợp lực là F = F<sub>1</sub> + F<sub>2</sub>.", ans: false, exp: "Sai. Khi ngược chiều thì độ lớn hợp lực là F = |F<sub>1</sub> − F<sub>2</sub>|." },
+          { key: "d", text: "Phân tích lực là thay thế một lực bằng hai hay nhiều lực có tác dụng giống hệt như lực đó.", ans: true, exp: "Đúng." }
+        ]
+      },
+      { id: "t4-3", topic: "t4", origNum: 3, type: "tf",
+        q: "Trong các phát biểu sau đây, phát biểu nào đúng, phát biểu nào sai?",
+        items: [
+          { key: "a", text: "Lực không phải là nguyên nhân gây ra chuyển động.", ans: true, exp: "Đúng. Lực là nguyên nhân làm thay đổi chuyển động (gây gia tốc)." },
+          { key: "b", text: "Khối lượng là đại lượng đặc trưng cho mức quán tính của vật.", ans: true, exp: "Đúng." },
+          { key: "c", text: "Cặp lực và phản lực trong định luật III Newton có thể triệt tiêu lẫn nhau.", ans: false, exp: "Sai. Chúng đặt vào hai vật khác nhau nên không thể triệt tiêu lẫn nhau." },
+          { key: "d", text: "Trong định luật II Newton, độ lớn gia tốc tỉ lệ nghịch với khối lượng của vật.", ans: true, exp: "Đúng (a = F/m)." }
+        ]
+      },
+      { id: "t4-4", topic: "t4", origNum: 4, type: "tf",
+        q: "Về các công thức và đồ thị của chuyển động rơi tự do, phát biểu nào đúng, phát biểu nào sai?",
+        items: [
+          { key: "a", text: "Đồ thị tọa độ theo thời gian có dạng đường thẳng.", ans: false, exp: "Sai. Vì h = ½gt<sup>2</sup> nên đồ thị tọa độ - thời gian là một nhánh parabol." },
+          { key: "b", text: "Tại cùng một nơi, gia tốc rơi tự do là khác nhau.", ans: false, exp: "Sai. Tại cùng một nơi trên Trái Đất, mọi vật rơi tự do với cùng một gia tốc g." },
+          { key: "c", text: "Mối liên hệ giữa vận tốc, gia tốc và quãng đường v<sup>2</sup> = 2gs.", ans: true, exp: "Đúng (vì v<sub>0</sub> = 0)." },
+          { key: "d", text: "Công thức vận tốc rơi ở thời điểm t: v<sub>t</sub> = gt.", ans: true, exp: "Đúng." }
+        ]
+      },
+      { id: "t4-5", topic: "t4", origNum: 5, type: "tf",
+        q: "Về đặc điểm của sự rơi tự do, các nhận định sau đây đúng hay sai?",
+        items: [
+          { key: "a", text: "Ở cùng một nơi trên Trái Đất, mọi vật rơi tự do với gia tốc khác nhau.", ans: false, exp: "Sai. Mọi vật rơi tự do ở cùng một nơi đều có cùng gia tốc g." },
+          { key: "b", text: "Gia tốc rơi tự do không phụ thuộc vào vĩ độ địa lí và độ cao.", ans: false, exp: "Sai. g phụ thuộc vào cả vĩ độ địa lí và độ cao." },
+          { key: "c", text: "Sự rơi tự do là sự rơi chỉ dưới tác dụng của trọng lực.", ans: true, exp: "Đúng." },
+          { key: "d", text: "Rơi tự do có phương rơi thẳng đứng, chiều rơi từ trên xuống dưới.", ans: true, exp: "Đúng." }
+        ]
+      },
+      { id: "t4-6", topic: "t4", origNum: 6, type: "tf",
+        q: "Về chuyển động thẳng biến đổi đều, các phát biểu sau đây đúng hay sai?",
+        items: [
+          { key: "a", text: "Công thức tính vận tốc của chuyển động thẳng biến đổi đều là v = v<sub>0</sub> + at.", ans: true, exp: "Đúng." },
+          { key: "b", text: "a.v &gt; 0 là chuyển động chậm dần đều, a.v &lt; 0 là chuyển động nhanh dần đều.", ans: false, exp: "Sai. Ngược lại: a.v &gt; 0 là nhanh dần đều, a.v &lt; 0 là chậm dần đều." },
+          { key: "c", text: "Chuyển động thẳng biến đổi đều có gia tốc là một hằng số.", ans: true, exp: "Đúng (hằng số khác 0)." },
+          { key: "d", text: "Chuyển động thẳng biến đổi đều có vận tốc không đổi theo thời gian.", ans: false, exp: "Sai. Vận tốc thay đổi đều (hàm bậc nhất) theo thời gian." }
+        ]
+      },
+      { id: "t4-7", topic: "t4", origNum: 7, type: "tf",
+        q: "Về chuyển động của vật bị ném ngang, phát biểu nào đúng, phát biểu nào sai?",
+        items: [
+          { key: "a", text: "Thả rơi tự do một viên bi xuống mặt đất là chuyển động ném ngang.", ans: false, exp: "Sai. Ném ngang phải có vận tốc ban đầu theo phương ngang." },
+          { key: "b", text: "Dạng quỹ đạo của vật ném theo phương ngang là một đường thẳng.", ans: false, exp: "Sai. Quỹ đạo của vật ném ngang là một nhánh đường parabol." },
+          { key: "c", text: "Công thức tính tầm xa: L = v<sub>0</sub> . " + SQRT(FRAC("2h", "g")) + ".", ans: true, exp: "Đúng." },
+          { key: "d", text: "Khi nói về một vật ném theo phương ngang, thời gian chuyển động của vật phụ thuộc vào độ cao từ chỗ ném đến mặt đất.", ans: true, exp: "Đúng (t = " + SQRT("2h/g") + ")." }
+        ]
+      },
+      { id: "t4-8", topic: "t4", origNum: 8, type: "tf",
+        q: "Trong các phát biểu sau đây, phát biểu nào đúng, phát biểu nào sai?",
+        items: [
+          { key: "a", text: "Khi bút máy bị tắc mực, ta vẩy mạnh để mực văng ra là thể hiện quán tính.", ans: true, exp: "Đúng. Khi dừng tay đột ngột, mực tiếp tục chuyển động theo quán tính nên văng ra." },
+          { key: "b", text: "Khi đang đi xe đạp trên đường nằm ngang, nếu ta ngừng đạp, xe vẫn tự di chuyển thì đó là nhờ quán tính của xe.", ans: true, exp: "Đúng." },
+          { key: "c", text: "Xe tải có khối lượng lớn hơn xe con nên xe tải có mức quán tính lớn hơn xe con.", ans: true, exp: "Đúng." },
+          { key: "d", text: "Vật chuyển động theo quán tính là vật chuyển động trên một đường thẳng.", ans: false, exp: "Sai. Phải là chuyển động thẳng <b>đều</b> (vận tốc không đổi cả hướng và độ lớn)." }
+        ]
+      },
+      { id: "t4-9", topic: "t4", origNum: 9, type: "tf",
+        q: "Về nội dung và biểu thức của Định luật II Newton, phát biểu nào đúng, phát biểu nào sai?",
+        items: [
+          { key: "a", text: "Gia tốc mà một vật thu được luôn cùng hướng với lực tổng hợp tác dụng lên vật đó.", ans: true, exp: "Đúng." },
+          { key: "b", text: "Độ lớn của gia tốc tỉ lệ nghịch với độ lớn của lực tác dụng và tỉ lệ thuận với khối lượng của vật.", ans: false, exp: "Sai. Ngược lại: tỉ lệ thuận với lực tác dụng và tỉ lệ nghịch với khối lượng." },
+          { key: "c", text: "Biểu thức định luật II Newton là " + VEC("F") + " = " + FRAC(VEC("a"), "m") + " (với " + VEC("F") + " là hợp lực tác dụng lên vật).", ans: false, exp: "Sai. Biểu thức đúng là " + VEC("a") + " = " + VEC("F") + "/m (hay " + VEC("F") + " = m" + VEC("a") + ")." },
+          { key: "d", text: "Khối lượng là đại lượng đặc trưng cho mức quán tính của vật.", ans: true, exp: "Đúng." }
+        ]
+      },
+      { id: "t4-10", topic: "t4", origNum: 10, type: "tf",
+        q: "Trong chuyển động thẳng biến đổi đều, các nhận định sau đây đúng hay sai?",
+        items: [
+          { key: "a", text: "Chuyển động nhanh dần đều khi vectơ gia tốc cùng chiều với vectơ vận tốc.", ans: true, exp: "Đúng." },
+          { key: "b", text: "Quãng đường đi được tăng theo hàm số bậc hai của thời gian.", ans: true, exp: "Đúng." },
+          { key: "c", text: "Vectơ gia tốc thay đổi theo thời gian.", ans: false, exp: "Sai. Trong chuyển động thẳng biến đổi đều, vectơ gia tốc không đổi." },
+          { key: "d", text: "Chuyển động chậm dần đều khi gia tốc của vật giảm theo thời gian.", ans: false, exp: "Sai. Gia tốc không đổi; vận tốc giảm đều theo thời gian." }
+        ]
+      }
+    ];
+
+    const TOPIC_NAMES = {
+      t1: "Chủ đề 1: Chuyển động biến đổi đều & Rơi tự do",
+      t2: "Chủ đề 2: Ném ngang & Tổng hợp, phân tích lực",
+      t3: "Chủ đề 3: Ba định luật Newton",
+      t4: "Chủ đề 4: Phần II - Trắc nghiệm Đúng / Sai"
+    };
+
+    let state = {
+      mode: "practice", // 'practice' | 'exam'
+      topic: "all",
+      shuffle: false,
+      examMinutes: 45,
+      activeQuestions: [],
+      answers: {}, // { qId: number | { a: bool, b: bool, c: bool, d: bool } }
+      flags: {},   // { qId: true }
+      submitted: false,
+      timerId: null,
+      secondsLeft: 0
+    };
+
+    function renderTopicSetup() {
+      const list = document.getElementById("topicList");
+      list.innerHTML = TOPICS.map(t => {
+        const count = t.id === "all" ? QUESTIONS.length : QUESTIONS.filter(q => q.topic === t.id).length;
+        return `
+          <div class="topic-item ${state.topic === t.id ? "active" : ""}" onclick="selectTopic('${t.id}')">
+            <div>
+              <div class="topic-item-title">${t.name}</div>
+              <div class="topic-item-sub">${t.sub}</div>
+            </div>
+            <span class="topic-badge">${count} câu</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll(".mode-card").forEach(el => {
+        el.classList.toggle("active", el.dataset.mode === mode);
+      });
+      document.getElementById("examTimeBox").classList.toggle("hidden", mode !== "exam");
+    }
+
+    function selectTopic(topicId) {
+      state.topic = topicId;
+      renderTopicSetup();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(onlyWrong = false) {
+      state.shuffle = document.getElementById("shuffleCheck").checked;
+      state.examMinutes = parseInt(document.getElementById("examMinutes").value, 10);
+
+      let pool;
+      if (onlyWrong) {
+        pool = state.activeQuestions.filter(q => !isQuestionFullyCorrect(q));
+      } else {
+        pool = state.topic === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.topic === state.topic);
+        if (state.shuffle) pool = shuffleArray(pool);
+      }
+
+      state.activeQuestions = pool;
+      state.answers = {};
+      state.flags = {};
+      state.submitted = false;
+
+      document.getElementById("setupScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      document.getElementById("backBtn").classList.remove("hidden");
+      document.getElementById("mobileBar").style.display = "flex";
+      document.getElementById("resultCard").style.display = "none";
+
+      const modeLabel = state.mode === "practice" ? "Tự luyện" : "Thi thử Azota";
+      const topicObj = TOPICS.find(t => t.id === state.topic);
+      document.getElementById("topTitle").textContent = `${modeLabel} • ${topicObj ? topicObj.name.split(":")[0] : ""}`;
+
+      setupTimerAndHeader();
+      renderQuestions();
+      renderPalettes();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setupTimerAndHeader() {
+      clearInterval(state.timerId);
+      const timerPill = document.getElementById("timerPill");
+      const submitTopBtn = document.getElementById("submitTopBtn");
+      const mobileSubmitBtn = document.getElementById("mobileSubmitBtn");
+
+      if (state.mode === "exam") {
+        submitTopBtn.style.display = "inline-block";
+        mobileSubmitBtn.style.display = "inline-block";
+        if (state.examMinutes > 0) {
+          state.secondsLeft = state.examMinutes * 60;
+          timerPill.style.display = "inline-block";
+          timerPill.classList.remove("warning");
+          updateTimerDisplay();
+          state.timerId = setInterval(() => {
+            state.secondsLeft--;
+            updateTimerDisplay();
+            if (state.secondsLeft <= 0) {
+              clearInterval(state.timerId);
+              confirmSubmit(true);
+            }
+          }, 1000);
+        } else {
+          timerPill.style.display = "none";
+        }
+      } else {
+        timerPill.style.display = "none";
+        submitTopBtn.style.display = "none";
+        mobileSubmitBtn.style.display = "none";
+      }
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(state.secondsLeft / 60);
+      const s = state.secondsLeft % 60;
+      const pill = document.getElementById("timerPill");
+      pill.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (state.secondsLeft <= 60) pill.classList.add("warning");
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      let html = "";
+      let lastTopic = null;
+
+      state.activeQuestions.forEach((q, idx) => {
+        if (!state.shuffle && q.topic !== lastTopic) {
+          lastTopic = q.topic;
+          html += `<div class="topic-banner"><span>${TOPIC_NAMES[q.topic]}</span></div>`;
+        }
+        html += renderSingleQuestionCard(q, idx);
+      });
+
+      container.innerHTML = html;
+      updateAllQuestionUIs();
+    }
+
+    function renderSingleQuestionCard(q, idx) {
+      const displayNum = idx + 1;
+      const origHint = state.shuffle || state.topic === "all" ? ` <span style="font-size:12px;color:#64748b;font-weight:500;">(CĐ ${q.topic.slice(1)} - Câu ${q.origNum})</span>` : "";
+
+      let bodyHtml = "";
+      if (q.type === "mcq") {
+        const letters = ["A", "B", "C", "D"];
+        bodyHtml = `<div class="opt-list">
+          ${q.opts.map((opt, oi) => `
+            <div class="opt-item" id="opt-${q.id}-${oi}" onclick="chooseMcq('${q.id}', ${oi})">
+              <div class="opt-letter">${letters[oi]}</div>
+              <div class="opt-content">
+                <div>${opt}</div>
+                <div class="opt-badges" id="badges-${q.id}-${oi}"></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="explain-box" id="exp-${q.id}"><strong>Giải thích:</strong> ${q.exp}</div>`;
+      } else {
+        bodyHtml = `<div class="tf-list">
+          ${q.items.map(it => `
+            <div class="tf-item" id="tf-item-${q.id}-${it.key}">
+              <div class="tf-stmt"><span class="tf-stmt-key">${it.key})</span> ${it.text}</div>
+              <div class="tf-btns">
+                <button class="tf-btn" id="tf-btn-${q.id}-${it.key}-true" onclick="chooseTf('${q.id}', '${it.key}', true)">
+                  <span>Đúng</span><span class="tf-mark"></span>
+                </button>
+                <button class="tf-btn" id="tf-btn-${q.id}-${it.key}-false" onclick="chooseTf('${q.id}', '${it.key}', false)">
+                  <span>Sai</span><span class="tf-mark"></span>
+                </button>
+              </div>
+              <div class="tf-explain" id="tf-exp-${q.id}-${it.key}">${it.exp}</div>
+            </div>
+          `).join("")}
+        </div>`;
+      }
+
+      return `
+        <article class="q-card" id="card-${q.id}">
+          <div class="q-head">
+            <div class="q-title"><span class="q-num">Câu ${displayNum}:</span>${origHint} ${q.q}</div>
+            <div class="q-head-actions">
+              <span class="status-tag hidden" id="status-${q.id}"></span>
+              ${state.mode === "exam" ? `<button class="flag-btn" id="flag-${q.id}" onclick="toggleFlag('${q.id}')">⚑ Xem lại</button>` : ""}
+            </div>
+          </div>
+          ${q.diagram || ""}
+          ${bodyHtml}
+        </article>
+      `;
+    }
+
+    function chooseMcq(qId, optIdx) {
+      if (state.submitted) return;
+      if (state.mode === "practice" && state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+      updateQuestionUI(qId);
+      renderPalettes();
+    }
+
+    function chooseTf(qId, key, val) {
+      if (state.submitted) return;
+      if (!state.answers[qId]) state.answers[qId] = {};
+      if (state.mode === "practice" && state.answers[qId][key] !== undefined) return;
+      state.answers[qId][key] = val;
+      updateQuestionUI(qId);
+      renderPalettes();
+    }
+
+    function toggleFlag(qId) {
+      if (state.submitted) return;
+      state.flags[qId] = !state.flags[qId];
+      const btn = document.getElementById(`flag-${qId}`);
+      if (btn) btn.classList.toggle("flagged", !!state.flags[qId]);
+      renderPalettes();
+    }
+
+    function isQuestionAnswered(q) {
+      const a = state.answers[q.id];
+      if (q.type === "mcq") return a !== undefined;
+      if (!a) return false;
+      return q.items.every(it => a[it.key] !== undefined);
+    }
+
+    function isQuestionPartiallyAnswered(q) {
+      if (q.type === "mcq") return state.answers[q.id] !== undefined;
+      const a = state.answers[q.id];
+      return a && Object.keys(a).length > 0;
+    }
+
+    function isQuestionFullyCorrect(q) {
+      const a = state.answers[q.id];
+      if (q.type === "mcq") return a === q.ans;
+      if (!a) return false;
+      return q.items.every(it => a[it.key] === it.ans);
+    }
+
+    function updateAllQuestionUIs() {
+      state.activeQuestions.forEach(q => updateQuestionUI(q.id));
+    }
+
+    function updateQuestionUI(qId) {
+      const q = state.activeQuestions.find(x => x.id === qId);
+      if (!q) return;
+      const ans = state.answers[qId];
+      const reveal = state.submitted || (state.mode === "practice" && isQuestionPartiallyAnswered(q));
+      const statusEl = document.getElementById(`status-${qId}`);
+
+      if (q.type === "mcq") {
+        const showFeedback = state.submitted || (state.mode === "practice" && ans !== undefined);
+        q.opts.forEach((_, oi) => {
+          const el = document.getElementById(`opt-${qId}-${oi}`);
+          const badgesEl = document.getElementById(`badges-${qId}-${oi}`);
+          el.className = "opt-item";
+          badgesEl.innerHTML = "";
+
+          if (!showFeedback) {
+            if (ans === oi) el.classList.add("selected");
+          } else {
+            if (ans === oi && oi === q.ans) {
+              el.classList.add("correct");
+              badgesEl.innerHTML = `<span class="mini-badge chosen">✓ Bạn chọn</span><span class="mini-badge ok">✓ Đúng</span>`;
+            } else if (ans === oi && oi !== q.ans) {
+              el.classList.add("wrong");
+              badgesEl.innerHTML = `<span class="mini-badge chosen">✓ Bạn chọn</span><span class="mini-badge no">✗ Sai</span>`;
+            } else if (oi === q.ans) {
+              el.classList.add("missed-correct");
+              badgesEl.innerHTML = `<span class="mini-badge ans">✓ Đáp án đúng</span>`;
+            }
+          }
+        });
+
+        const expEl = document.getElementById(`exp-${qId}`);
+        if (expEl) expEl.style.display = showFeedback ? "block" : "none";
+
+        if (statusEl) {
+          if (showFeedback) {
+            statusEl.classList.remove("hidden", "correct", "wrong", "partial");
+            if (ans === q.ans) {
+              statusEl.textContent = "Đúng";
+              statusEl.classList.add("correct");
+            } else {
+              statusEl.textContent = "Sai";
+              statusEl.classList.add("wrong");
+            }
+          } else {
+            statusEl.classList.add("hidden");
+          }
+        }
+      } else {
+        let correctCount = 0;
+        let answeredCount = 0;
+        q.items.forEach(it => {
+          const userVal = ans ? ans[it.key] : undefined;
+          const showItemFeedback = state.submitted || (state.mode === "practice" && userVal !== undefined);
+          if (userVal !== undefined) answeredCount++;
+          if (userVal === it.ans) correctCount++;
+
+          [true, false].forEach(boolVal => {
+            const btn = document.getElementById(`tf-btn-${qId}-${it.key}-${boolVal}`);
+            const mark = btn.querySelector(".tf-mark");
+            btn.className = "tf-btn";
+            mark.textContent = "";
+
+            if (!showItemFeedback) {
+              if (userVal === boolVal) {
+                btn.classList.add("selected");
+                mark.textContent = "●";
+              }
+            } else {
+              if (userVal === boolVal && boolVal === it.ans) {
+                btn.classList.add("correct");
+                mark.textContent = "✓ Đúng";
+              } else if (userVal === boolVal && boolVal !== it.ans) {
+                btn.classList.add("wrong");
+                mark.textContent = "✗ Sai";
+              } else if (boolVal === it.ans) {
+                btn.classList.add("missed-correct");
+                mark.textContent = "Đáp án đúng";
+              }
+            }
+          });
+
+          const expEl = document.getElementById(`tf-exp-${qId}-${it.key}`);
+          if (expEl) expEl.style.display = showItemFeedback ? "block" : "none";
+        });
+
+        if (statusEl) {
+          if (state.submitted || (state.mode === "practice" && answeredCount === 4)) {
+            statusEl.classList.remove("hidden", "correct", "wrong", "partial");
+            if (correctCount === 4) {
+              statusEl.textContent = "Đúng 4/4";
+              statusEl.classList.add("correct");
+            } else if (correctCount === 0) {
+              statusEl.textContent = "Sai 0/4";
+              statusEl.classList.add("wrong");
+            } else {
+              statusEl.textContent = `Đúng ${correctCount}/4`;
+              statusEl.classList.add("partial");
+            }
+          } else {
+            statusEl.classList.add("hidden");
+          }
+        }
+      }
+    }
+
+    function getPaletteHtml() {
+      const answeredTotal = state.activeQuestions.filter(isQuestionAnswered).length;
+      const total = state.activeQuestions.length;
+
+      const legend = state.submitted || state.mode === "practice"
+        ? `<div class="palette-legend">
+            <span><span class="legend-dot" style="background:var(--green)"></span>Đúng</span>
+            <span><span class="legend-dot" style="background:var(--red)"></span>Sai</span>
+            <span><span class="legend-dot" style="background:var(--amber)"></span>Đúng 1 phần</span>
+          </div>`
+        : `<div class="palette-legend">
+            <span><span class="legend-dot" style="background:var(--primary-light)"></span>Đã làm</span>
+            <span><span class="legend-dot" style="background:#fff;border:1px solid #cbd5e1"></span>Chưa làm</span>
+            <span><span class="legend-dot" style="background:#f59e0b"></span>Xem lại</span>
+          </div>`;
+
+      const cells = state.activeQuestions.map((q, idx) => {
+        let cls = "p-cell";
+        if (state.flags[q.id] && !state.submitted) cls += " flagged";
+
+        if (state.submitted) {
+          if (q.type === "mcq") {
+            cls += state.answers[q.id] === q.ans ? " correct" : " wrong";
+          } else {
+            const a = state.answers[q.id] || {};
+            const c = q.items.filter(it => a[it.key] === it.ans).length;
+            if (c === 4) cls += " correct";
+            else if (c === 0) cls += " wrong";
+            else cls += " partial";
+          }
+        } else if (state.mode === "practice") {
+          if (q.type === "mcq" && state.answers[q.id] !== undefined) {
+            cls += state.answers[q.id] === q.ans ? " correct" : " wrong";
+          } else if (q.type === "tf" && isQuestionPartiallyAnswered(q)) {
+            const a = state.answers[q.id];
+            const ansCnt = q.items.filter(it => a[it.key] !== undefined).length;
+            const c = q.items.filter(it => a[it.key] === it.ans).length;
+            if (ansCnt === 4 && c === 4) cls += " correct";
+            else if (ansCnt === 4 && c === 0) cls += " wrong";
+            else cls += " partial";
+          }
+        } else {
+          if (isQuestionAnswered(q)) cls += " answered";
+          else if (isQuestionPartiallyAnswered(q)) cls += " partial";
+        }
+
+        return `<button class="${cls}" onclick="jumpTo('${q.id}')">${idx + 1}</button>`;
+      }).join("");
+
+      return `
+        <div class="palette-title">
+          <span>Bảng câu hỏi</span>
+          <span style="font-size:12px;color:var(--primary-light);">${answeredTotal}/${total}</span>
+        </div>
+        ${legend}
+        <div class="palette-grid">${cells}</div>
+      `;
+    }
+
+    function renderPalettes() {
+      const html = getPaletteHtml();
+      document.getElementById("desktopPalette").innerHTML = html;
+      document.getElementById("mobilePaletteBody").innerHTML = html;
+
+      const answeredTotal = state.activeQuestions.filter(isQuestionAnswered).length;
+      document.getElementById("mobileProgress").textContent = `Đã làm: ${answeredTotal}/${state.activeQuestions.length}`;
+    }
+
+    function jumpTo(qId) {
+      closePaletteModal();
+      const el = document.getElementById(`card-${qId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function openPaletteModal() {
+      document.getElementById("paletteModal").classList.add("open");
+    }
+    function closePaletteModal() {
+      document.getElementById("paletteModal").classList.remove("open");
+    }
+
+    function openSubmitConfirm() {
+      if (state.submitted) return;
+      const answered = state.activeQuestions.filter(isQuestionAnswered).length;
+      const total = state.activeQuestions.length;
+      const unans = total - answered;
+      const msg = unans > 0
+        ? `Bạn đã làm <b>${answered}/${total}</b> câu (còn <b>${unans}</b> câu chưa hoàn thành). Bạn có chắc chắn muốn nộp bài không?`
+        : `Bạn đã hoàn thành tất cả <b>${total}/${total}</b> câu. Bấm "Nộp bài ngay" để xem điểm và đáp án chi tiết.`;
+      document.getElementById("submitSummaryText").innerHTML = msg;
+      document.getElementById("submitModal").classList.add("open");
+    }
+    function closeSubmitModal() {
+      document.getElementById("submitModal").classList.remove("open");
+    }
+
+    function confirmSubmit(isAuto = false) {
+      closeSubmitModal();
+      clearInterval(state.timerId);
+      state.submitted = true;
+
+      document.getElementById("submitTopBtn").style.display = "none";
+      document.getElementById("mobileSubmitBtn").style.display = "none";
+      document.getElementById("timerPill").style.display = "none";
+
+      let earnedPoints = 0;
+      let maxPoints = 0;
+      let fullCorrectCount = 0;
+      let wrongCount = 0;
+
+      state.activeQuestions.forEach(q => {
+        if (q.type === "mcq") {
+          maxPoints += 1;
+          if (state.answers[q.id] === q.ans) {
+            earnedPoints += 1;
+            fullCorrectCount++;
+          } else {
+            wrongCount++;
+          }
+        } else {
+          // Thang điểm Đúng/Sai chuẩn 2025: 1 ý=0.1, 2 ý=0.25, 3 ý=0.5, 4 ý=1.0
+          maxPoints += 1;
+          const a = state.answers[q.id] || {};
+          const c = q.items.filter(it => a[it.key] === it.ans).length;
+          const tfMap = [0, 0.1, 0.25, 0.5, 1.0];
+          earnedPoints += tfMap[c];
+          if (c === 4) fullCorrectCount++;
+          else wrongCount++;
+        }
+      });
+
+      const score10 = maxPoints > 0 ? ((earnedPoints / maxPoints) * 10).toFixed(2) : "0.00";
+      document.getElementById("scoreBig").textContent = score10;
+      document.getElementById("resultStats").innerHTML = `
+        <span class="stat-pill green">Đúng hoàn toàn: ${fullCorrectCount}</span>
+        <span class="stat-pill red">Chưa đúng: ${wrongCount}</span>
+        <span class="stat-pill gray">Tổng: ${state.activeQuestions.length} câu</span>
+      `;
+      document.getElementById("retryWrongBtn").style.display = wrongCount > 0 ? "inline-block" : "none";
+      document.getElementById("resultCard").style.display = "block";
+
+      updateAllQuestionUIs();
+      renderPalettes();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (isAuto) alert("Hết thời gian làm bài! Hệ thống đã tự động nộp bài.");
+    }
+
+    function restartQuiz(onlyWrong) {
+      startQuiz(onlyWrong);
+    }
+
+    function goHome() {
+      clearInterval(state.timerId);
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("setupScreen").classList.remove("hidden");
+      document.getElementById("backBtn").classList.add("hidden");
+      document.getElementById("timerPill").style.display = "none";
+      document.getElementById("submitTopBtn").style.display = "none";
+      document.getElementById("mobileBar").style.display = "none";
+      document.getElementById("topTitle").textContent = "Ôn Tập Vật Lý 10 (4 Chủ Đề)";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Init
+    renderTopicSetup();
+  </script>
+</body>
+</html>
