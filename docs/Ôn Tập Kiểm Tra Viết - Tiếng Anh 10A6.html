@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Kiểm Tra Viết - Tiếng Anh 10A6</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+      padding-bottom: 90px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 22px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .grammar-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .grammar-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .progress-bar-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .q-prompt {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .q-prompt .blank {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 2px dashed var(--primary);
+      text-align: center;
+      color: var(--primary);
+      padding: 0 4px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .explanation.is-correct {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border-left: 4px solid var(--correct-border);
+    }
+
+    .explanation.is-wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border-left: 4px solid var(--wrong-border);
+    }
+
+    .result-banner {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12);
+    }
+
+    .result-banner.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .score-msg {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .actions-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      flex: 1;
+      max-width: 280px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Review For Test - Writing (10A6)</h1>
+      <p>14 câu trắc nghiệm ôn tập chia động từ: To-infinitive, Bare-infinitive, V-ing và Quá khứ đơn / Quá khứ tiếp diễn.</p>
+    </header>
+
+    <div class="grammar-box">
+      <strong>Ghi chú nhanh trên bảng:</strong>
+      • <code>It's + adj + (for O) + to V₀</code><br />
+      • <code>let / make + O + V₀</code> (nguyên mẫu không <em>to</em>)<br />
+      • <code>When / While</code>: hành động đang xảy ra dùng Quá khứ tiếp diễn (<em>was/were + V-ing</em>), hành động xen vào dùng Quá khứ đơn (<em>V₂/V-ed</em>).
+    </div>
+
+    <div class="progress-bar-wrap">
+      <span class="progress-text" id="progressText">Đã làm: 0 / 14</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="result-banner" id="resultBanner">
+      <div class="score-big" id="scoreText">0 / 14</div>
+      <div class="score-msg" id="scoreMsg"></div>
+    </div>
+
+    <div id="quizList"></div>
+  </div>
+
+  <div class="actions-bar">
+    <button class="btn btn-secondary" id="retryBtn" type="button">Làm lại</button>
+    <button class="btn btn-primary" id="submitBtn" type="button">Nộp bài</button>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        num: 14,
+        tag: "Dạng động từ",
+        prompt: "Students are not allowed ______ (use) any material during the test.",
+        options: ["use", "to use", "using", "used"],
+        correct: 1,
+        explanation: "Cấu trúc bị động <strong>be allowed + to V₀</strong> (được phép làm gì) → chọn <strong>to use</strong>."
+      },
+      {
+        num: 15,
+        tag: "Dạng động từ",
+        prompt: "Their parents will never agree ______ (buy) that expensive piano.",
+        options: ["buy", "buying", "to buy", "bought"],
+        correct: 2,
+        explanation: "Động từ <strong>agree + to V₀</strong> (đồng ý làm gì) → chọn <strong>to buy</strong>."
+      },
+      {
+        num: 16,
+        tag: "Dạng động từ",
+        prompt: "Her fans planned ______ (send) her a surprise present on her birthday.",
+        options: ["to send", "send", "sending", "sent"],
+        correct: 0,
+        explanation: "Động từ <strong>plan + to V₀</strong> (lên kế hoạch làm gì) → chọn <strong>to send</strong>."
+      },
+      {
+        num: 17,
+        tag: "Dạng động từ",
+        prompt: "Tom's teacher never let him ______ (leave) the classroom if he doesn't take notes of the lesson.",
+        options: ["to leave", "leaving", "leaves", "leave"],
+        correct: 3,
+        explanation: "Cấu trúc <strong>let + O + V₀</strong> (để ai làm gì, dùng động từ nguyên mẫu không <em>to</em>) → chọn <strong>leave</strong>."
+      },
+      {
+        num: 18,
+        tag: "Dạng động từ",
+        prompt: "Please, do not hesitate ______ (contact) me if you have any question.",
+        options: ["contact", "to contact", "contacting", "contacted"],
+        correct: 1,
+        explanation: "Động từ <strong>hesitate + to V₀</strong> (ngần ngại làm gì) → chọn <strong>to contact</strong>."
+      },
+      {
+        num: 19,
+        tag: "Dạng động từ",
+        prompt: "We watched ______ (see) what would happen next.",
+        options: ["see", "seeing", "to see", "saw"],
+        correct: 2,
+        explanation: "Dùng <strong>to V₀</strong> (<em>to see</em>) để chỉ mục đích: \"quan sát <strong>để xem</strong> chuyện gì sẽ xảy ra tiếp theo\"."
+      },
+      {
+        num: 20,
+        tag: "Dạng động từ",
+        prompt: "Their performance was so boring that it made us ______ (fall) asleep.",
+        options: ["fall", "to fall", "falling", "fell"],
+        correct: 0,
+        explanation: "Cấu trúc <strong>make + O + V₀</strong> (khiến ai làm gì, dùng nguyên mẫu không <em>to</em>) → chọn <strong>fall</strong>."
+      },
+      {
+        num: 21,
+        tag: "Thì quá khứ",
+        prompt: "When they came back, the children ______ (play) football yesterday.",
+        options: ["played", "were playing", "are playing", "play"],
+        correct: 1,
+        explanation: "Hành động đang diễn ra trong quá khứ thì có hành động khác xen vào (<em>When they came back</em> - QKĐ) → dùng Quá khứ tiếp diễn. Chủ ngữ <em>the children</em> số nhiều → <strong>were playing</strong>."
+      },
+      {
+        num: 22,
+        tag: "Thì quá khứ",
+        prompt: "While he was writing a book, he ______ (go) to different places to collect information.",
+        options: ["was going", "goes", "went", "has gone"],
+        correct: 2,
+        explanation: "Trong khi đang viết sách (QKTD), anh ấy đã đi nhiều nơi để thu thập thông tin → hành động kể lại trong quá khứ dùng Quá khứ đơn: <strong>went</strong>."
+      },
+      {
+        num: 23,
+        tag: "Thì quá khứ",
+        prompt: "She started her performance while her sister ______ (drive) on the way to the theatre.",
+        options: ["drove", "was driving", "is driving", "drives"],
+        correct: 1,
+        explanation: "Sau <em>while</em> là hành động đang diễn ra trong quá khứ (QKTD) khi hành động <em>started</em> (QKĐ) xảy ra → chọn <strong>was driving</strong>."
+      },
+      {
+        num: 24,
+        tag: "Thì quá khứ",
+        prompt: "She was having dinner when he ______ (phone) her.",
+        options: ["was phoning", "phones", "phoned", "had phoned"],
+        correct: 2,
+        explanation: "Hành động ngắn xen vào hành động đang diễn ra (<em>was having dinner</em>) → dùng Quá khứ đơn: <strong>phoned</strong>."
+      },
+      {
+        num: 25,
+        tag: "Dạng động từ",
+        prompt: "It's very convenient ______ (learn) with the educational apps.",
+        options: ["learn", "learning", "to learn", "learned"],
+        correct: 2,
+        explanation: "Áp dụng công thức <strong>It's + adj + (for O) + to V₀</strong> → chọn <strong>to learn</strong>."
+      },
+      {
+        num: 26,
+        tag: "Dạng động từ",
+        prompt: "Many children enjoy ______ (use) modern devices today.",
+        options: ["use", "to use", "used", "using"],
+        correct: 3,
+        explanation: "Động từ <strong>enjoy + V-ing</strong> (thích làm gì) → chọn <strong>using</strong>."
+      },
+      {
+        num: 27,
+        tag: "Dạng động từ",
+        prompt: "______ (play) games on smartphones is exciting.",
+        options: ["To play", "Play", "Played", "Plays"],
+        correct: 0,
+        explanation: "Dùng <strong>To V₀</strong> (<em>To play</em>) làm chủ ngữ ở đầu câu (trong thực tế <em>Playing</em> cũng đúng, nhưng theo đáp án ôn trên bảng dùng <strong>To play</strong>)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let isSubmitted = false;
+
+    const quizList = document.getElementById("quizList");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const resultBanner = document.getElementById("resultBanner");
+    const scoreText = document.getElementById("scoreText");
+    const scoreMsg = document.getElementById("scoreMsg");
+    const submitBtn = document.getElementById("submitBtn");
+    const retryBtn = document.getElementById("retryBtn");
+
+    function renderQuiz() {
+      quizList.innerHTML = "";
+      QUESTIONS.forEach((q, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${qIdx}`;
+
+        const formattedPrompt = q.prompt.replace("______", '<span class="blank">______</span>');
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-badge">Câu ${q.num}</span>
+            <span class="q-tag">${q.tag}</span>
+          </div>
+          <div class="q-prompt">${formattedPrompt}</div>
+          <div class="options" id="options-${qIdx}"></div>
+          <div class="explanation" id="exp-${qIdx}"></div>
+        `;
+
+        const optionsWrap = card.querySelector(`#options-${qIdx}`);
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]}</span><span>${optText}</span>`;
+          btn.addEventListener("click", () => selectOption(qIdx, optIdx));
+          optionsWrap.appendChild(btn);
+        });
+
+        quizList.appendChild(card);
+      });
+      updateProgress();
+    }
+
+    function selectOption(qIdx, optIdx) {
+      if (isSubmitted) return;
+      userAnswers[qIdx] = optIdx;
+
+      const optionsWrap = document.getElementById(`options-${qIdx}`);
+      const buttons = optionsWrap.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle("selected", idx === optIdx);
+      });
+
+      const blank = document.querySelector(`#q-card-${qIdx} .blank`);
+      if (blank) {
+        blank.textContent = QUESTIONS[qIdx].options[optIdx];
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answered = userAnswers.filter((a) => a !== null).length;
+      progressText.textContent = `Đã làm: ${answered} / ${QUESTIONS.length}`;
+      progressFill.style.width = `${(answered / QUESTIONS.length) * 100}%`;
+    }
+
+    submitBtn.addEventListener("click", () => {
+      if (isSubmitted) return;
+      isSubmitted = true;
+
+      let score = 0;
+      QUESTIONS.forEach((q, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        const optionsWrap = document.getElementById(`options-${qIdx}`);
+        const buttons = optionsWrap.querySelectorAll(".option-btn");
+        const expEl = document.getElementById(`exp-${qIdx}`);
+        const blank = document.querySelector(`#q-card-${qIdx} .blank`);
+
+        if (blank) {
+          blank.textContent = q.options[q.correct];
+        }
+
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("selected");
+          if (idx === q.correct) {
+            btn.classList.add("correct");
+          } else if (chosen === idx && chosen !== q.correct) {
+            btn.classList.add("wrong");
+          }
+        });
+
+        const isCorrect = chosen === q.correct;
+        if (isCorrect) score++;
+
+        expEl.classList.add("show", isCorrect ? "is-correct" : "is-wrong");
+        const prefix = isCorrect
+          ? "✓ Chính xác! "
+          : chosen === null
+          ? `✗ Chưa chọn (Đáp án đúng: ${LETTERS[q.correct]}). `
+          : `✗ Chưa đúng (Đáp án đúng: ${LETTERS[q.correct]}). `;
+        expEl.innerHTML = prefix + q.explanation;
+      });
+
+      scoreText.textContent = `${score} / ${QUESTIONS.length} câu đúng`;
+      if (score === QUESTIONS.length) {
+        scoreMsg.textContent = "Xuất sắc! Bạn đã nắm vững toàn bộ các cấu trúc ôn tập.";
+      } else if (score >= 10) {
+        scoreMsg.textContent = "Làm tốt lắm! Xem lại phần giải thích ở các câu sai để nhớ chắc hơn nhé.";
+      } else {
+        scoreMsg.textContent = "Hãy đọc kỹ giải thích từng câu bên dưới rồi bấm Làm lại để ôn thêm nhé!";
+      }
+
+      resultBanner.classList.add("show");
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = "0.6";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    retryBtn.addEventListener("click", () => {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      isSubmitted = false;
+      resultBanner.classList.remove("show");
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = "1";
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
