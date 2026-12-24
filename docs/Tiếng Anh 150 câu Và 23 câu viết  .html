@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ôn tập & Thi thử Tiếng Anh – Unit 3 & Unit 4 (Azota Style)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-light: #eff6ff;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --success-border: #86efac;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.5;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  .hidden { display: none !important; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(15,23,42,0.05);
+  }
+  .topbar-inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+  }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: #fff; font-weight: 800; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title {
+    font-weight: 700; font-size: 15px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .badge-mode {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: .3px;
+  }
+  .badge-practice { background: #dcfce7; color: #166534; }
+  .badge-exam { background: #dbeafe; color: #1e40af; }
+
+  .timer-pill {
+    display: flex; align-items: center; gap: 5px;
+    background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+    font-weight: 700; font-size: 14px; padding: 5px 10px; border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-pill.safe { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+
+  .btn {
+    border: 1px solid transparent; border-radius: 10px;
+    padding: 9px 14px; font-size: 14px; font-weight: 600;
+    transition: all .15s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-outline:hover { background: #f8fafc; }
+  .btn-soft { background: var(--primary-light); color: var(--primary); }
+  .btn-soft:hover { background: #dbeafe; }
+  .btn-danger-outline { background: #fff; color: var(--danger); border-color: #fecaca; }
+  .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+
+  /* Home View */
+  .container { max-width: 1180px; margin: 0 auto; padding: 18px 14px 40px; }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff; border-radius: 18px; padding: 24px 20px; margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; }
+  .hero p { margin: 0; font-size: 14px; color: #dbeafe; max-width: 720px; }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+  }
+
+  .deck-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;
+  }
+  .deck-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .deck-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .deck-badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: #eff6ff; color: var(--primary); white-space: nowrap;
+  }
+  .deck-card h2 { margin: 0 0 6px; font-size: 17px; }
+  .deck-card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .deck-meta {
+    display: flex; gap: 12px; font-size: 12px; color: var(--muted); font-weight: 600;
+    padding-top: 8px; border-top: 1px dashed var(--border);
+  }
+  .deck-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .settings-bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13px;
+  }
+  .toggle-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .toggle-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; color: #334155; }
+  .toggle-label input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+  /* Progress strip */
+  .progress-track { height: 4px; background: #e2e8f0; width: 100%; }
+  .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width .25s ease; }
+
+  /* Quiz Layout */
+  .quiz-layout {
+    max-width: 1180px; margin: 0 auto; padding: 16px 14px 96px;
+    display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start;
+  }
+  @media (max-width: 940px) {
+    .quiz-layout { grid-template-columns: 1fr; padding-bottom: 92px; }
+    .palette-side {
+      position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.45);
+      display: none; align-items: flex-end; padding: 0;
+    }
+    .palette-side.open { display: flex; }
+    .palette-card {
+      width: 100%; max-height: 82vh; border-radius: 18px 18px 0 0 !important;
+      overflow-y: auto;
+    }
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;
+  }
+  .practice-toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    border: 1px solid var(--border); background: #fff; color: #475569;
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Passage Box */
+  .passage-box {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--primary);
+    border-radius: 12px; margin-bottom: 14px; overflow: hidden;
+  }
+  .passage-header {
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: 700; font-size: 13px; color: #1e3a8a; background: #eff6ff;
+  }
+  .passage-body {
+    padding: 12px 14px; font-size: 14px; line-height: 1.65; color: #1e293b;
+    white-space: pre-line; max-height: 280px; overflow-y: auto;
+  }
+  .passage-box.collapsed .passage-body { display: none; }
+
+  /* Question Card */
+  .q-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .q-num-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-num {
+    background: var(--primary-light); color: var(--primary);
+    font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 8px;
+  }
+  .q-section { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .btn-flag {
+    border: 1px solid var(--border); background: #fff; color: #64748b;
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .btn-flag.flagged { background: var(--warning-bg); color: var(--warning); border-color: #fcd34d; }
+
+  .q-text {
+    font-size: 16.5px; font-weight: 600; margin: 8px 0 16px;
+    white-space: pre-line; color: #0f172a;
+  }
+  .q-text u { text-decoration-thickness: 2px; text-underline-offset: 3px; color: #1d4ed8; }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    width: 100%; text-align: left;
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; color: var(--text);
+    transition: all .14s ease;
+  }
+  .opt:hover:not(.disabled) { border-color: #93c5fd; background: #f8fafc; }
+  .opt-key {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    border: 1.5px solid #cbd5e1; color: #334155;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; background: #f8fafc;
+  }
+  .opt-text { padding-top: 2px; flex: 1; }
+  .opt.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt.selected .opt-key { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .opt.correct { border-color: var(--success); background: var(--success-bg); }
+  .opt.correct .opt-key { background: var(--success); border-color: var(--success); color: #fff; }
+  .opt.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .opt.wrong .opt-key { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .opt.disabled { cursor: default; }
+
+  /* Writing Input */
+  .writing-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .writing-input {
+    width: 100%; padding: 12px 14px; font-size: 15px; font-family: inherit;
+    border: 1.5px solid #cbd5e1; border-radius: 12px; outline: none;
+    transition: border-color .15s;
+  }
+  .writing-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+  .writing-input.correct { border-color: var(--success); background: var(--success-bg); }
+  .writing-input.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+  /* Explanation box */
+  .exp-box {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    font-size: 14px; border: 1px solid;
+  }
+  .exp-box.ok { background: var(--success-bg); border-color: var(--success-border); color: #14532d; }
+  .exp-box.bad { background: var(--danger-bg); border-color: var(--danger-border); color: #7f1d1d; }
+  .exp-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+  .exp-ans { font-weight: 600; margin-top: 4px; }
+
+  /* Nav footer */
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: #fff; border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    box-shadow: 0 -2px 10px rgba(15,23,42,0.06);
+  }
+  .nav-bar-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .mobile-palette-btn { display: none; }
+  @media (max-width: 940px) { .mobile-palette-btn { display: inline-flex; } }
+
+  /* Palette Sidebar */
+  .palette-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow); position: sticky; top: 72px;
+  }
+  .palette-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+  }
+  .palette-header h3 { margin: 0; font-size: 15px; }
+  .palette-legend {
+    display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 11.5px; color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .leg { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid #cbd5e1; display: inline-block; }
+  .dot.ans { background: var(--primary); border-color: var(--primary); }
+  .dot.ok { background: var(--success); border-color: var(--success); }
+  .dot.bad { background: var(--danger); border-color: var(--danger); }
+  .dot.flag { background: var(--warning-bg); border-color: var(--warning); }
+
+  .palette-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    max-height: 50vh; overflow-y: auto; padding-right: 2px;
+  }
+  @media (max-width: 940px) { .palette-grid { grid-template-columns: repeat(6, 1fr); } }
+  .p-btn {
+    position: relative; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border); background: #fff; color: #334155;
+    font-size: 12.5px; font-weight: 700;
+  }
+  .p-btn.current { outline: 2.5px solid #0f172a; outline-offset: -2px; }
+  .p-btn.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .p-btn.ok { background: var(--success); border-color: var(--success); color: #fff; }
+  .p-btn.bad { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .p-btn.flagged::after {
+    content: ""; position: absolute; top: 3px; right: 3px;
+    width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; border: 1px solid #fff;
+  }
+  .palette-close { display: none; }
+  @media (max-width: 940px) { .palette-close { display: inline-flex; } }
+
+  /* Result View */
+  .result-hero {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 24px 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 22px; justify-content: space-between;
+  }
+  .score-ring {
+    width: 118px; height: 118px; border-radius: 50%;
+    background: conic-gradient(var(--primary) var(--pct, 0%), #e2e8f0 0);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .score-ring-inner {
+    width: 94px; height: 94px; border-radius: 50%; background: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .score-val { font-size: 28px; font-weight: 800; color: var(--primary); line-height: 1.05; }
+  .score-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .result-info { flex: 1; min-width: 220px; }
+  .result-info h2 { margin: 0 0 6px; font-size: 20px; }
+  .stat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip {
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  }
+  .chip-ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+  .chip-bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+  .chip-skip { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .chip-time { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; }
+  .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+  .review-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .review-item.ok { border-left: 4px solid var(--success); }
+  .review-item.bad { border-left: 4px solid var(--danger); }
+  .review-item.skip { border-left: 4px solid #94a3b8; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 200; background: rgba(15,23,42,0.5);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal {
+    background: #fff; border-radius: 16px; padding: 20px; width: 100%; max-width: 400px;
+    box-shadow: 0 20px 50px rgba(15,23,42,0.25);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 18px; }
+  .modal p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  .empty-state { text-align: center; padding: 40px 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <button id="btnHome" class="btn btn-outline btn-sm hidden" title="Về trang chủ">←</button>
+      <div class="brand-logo">AZ</div>
+      <div style="min-width:0">
+        <div id="topTitle" class="brand-title">Ôn tập Tiếng Anh – Unit 3 & 4</div>
+        <div id="topSub" class="brand-sub">Chế độ Ôn luyện & Thi thử chuẩn Azota</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="modeBadge" class="badge-mode hidden"></span>
+      <span id="timerPill" class="timer-pill safe hidden">⏱ <span id="timerText">00:00</span></span>
+      <button id="btnSubmitTop" class="btn btn-success btn-sm hidden">Nộp bài</button>
+    </div>
+  </div>
+  <div id="progressTrack" class="progress-track hidden">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+</header>
+
+<!-- HOME VIEW -->
+<main id="viewHome" class="container">
+  <section class="hero">
+    <h1>Bộ đề Ôn luyện & Thi thử – Unit 3 & Unit 4</h1>
+    <p>Đã tổng hợp đầy đủ 14 trang bài tập gồm <strong>Unit 3: Music</strong>, <strong>Review Unit 4</strong>, bài đọc hiểu, <strong>Writing tự luận</strong> và <strong>Sample Writing 1</strong>. Chọn chế độ <em>Ôn luyện</em> để xem đáp án & giải thích ngay, hoặc <em>Thi thử</em> có đếm giờ và chấm thang điểm 10 như Azota.</p>
+    <div class="hero-stats">
+      <span class="hero-stat">📝 151 câu Trắc nghiệm</span>
+      <span class="hero-stat">✍️ 32 câu Tự luận</span>
+      <span class="hero-stat">💾 Hoạt động Offline</span>
+    </div>
+  </section>
+
+  <div class="settings-bar">
+    <div class="toggle-wrap">
+      <label class="toggle-label"><input type="checkbox" id="optShuffleQ"> Đảo thứ tự câu hỏi (khi Thi thử)</label>
+      <label class="toggle-label"><input type="checkbox" id="optShuffleOpt"> Đảo đáp án A/B/C/D</label>
+    </div>
+    <button id="btnClearSaved" class="btn btn-danger-outline btn-sm">Xóa tiến độ đã lưu</button>
+  </div>
+
+  <div id="deckGrid" class="deck-grid"></div>
+</main>
+
+<!-- QUIZ VIEW -->
+<main id="viewQuiz" class="quiz-layout hidden">
+  <section>
+    <div id="practiceToolbar" class="practice-toolbar hidden">
+      <div class="filter-pills">
+        <button class="pill active" data-filter="all">Tất cả (<span id="fAll">0</span>)</button>
+        <button class="pill" data-filter="unanswered">Chưa làm (<span id="fUn">0</span>)</button>
+        <button class="pill" data-filter="wrong">Làm sai (<span id="fWrong">0</span>)</button>
+        <button class="pill" data-filter="flagged">Đánh dấu (<span id="fFlag">0</span>)</button>
+      </div>
+      <button id="btnResetPractice" class="btn btn-outline btn-sm">Làm lại bộ này</button>
+    </div>
+
+    <div id="passageBox" class="passage-box hidden">
+      <div class="passage-header" id="passageToggle">
+        <span id="passageTitle">Đoạn văn đọc hiểu</span>
+        <span id="passageChevron">Ẩn ▴</span>
+      </div>
+      <div id="passageBody" class="passage-body"></div>
+    </div>
+
+    <div id="questionCard" class="card"></div>
+  </section>
+
+  <aside id="paletteSide" class="palette-side">
+    <div class="palette-card">
+      <div class="palette-header">
+        <h3>Phiếu trả lời (<span id="ansCount">0</span>/<span id="totalCount">0</span>)</h3>
+        <button id="btnClosePalette" class="btn btn-outline btn-sm palette-close">Đóng</button>
+      </div>
+      <div id="paletteLegend" class="palette-legend"></div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+        <button id="btnSubmitSide" class="btn btn-success" style="width:100%;">Nộp bài & Chấm điểm</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- BOTTOM NAV -->
+<div id="navBar" class="nav-bar hidden">
+  <div class="nav-bar-inner">
+    <button id="btnPrev" class="btn btn-outline">← Trước</button>
+    <button id="btnOpenPalette" class="btn btn-soft mobile-palette-btn">📋 Câu <span id="navPos">1/1</span></button>
+    <button id="btnNext" class="btn btn-primary">Sau →</button>
+  </div>
+</div>
+
+<!-- RESULT VIEW -->
+<main id="viewResult" class="container hidden">
+  <section class="result-hero">
+    <div class="score-ring" id="scoreRing">
+      <div class="score-ring-inner">
+        <div class="score-val" id="scoreVal">0.0</div>
+        <div class="score-lbl">ĐIỂM / 10</div>
+      </div>
+    </div>
+    <div class="result-info">
+      <h2 id="resTitle">Kết quả bài làm</h2>
+      <div id="resSub" style="font-size:14px; color:var(--muted);"></div>
+      <div class="stat-chips">
+        <span class="chip chip-ok" id="resOk">✓ Đúng: 0</span>
+        <span class="chip chip-bad" id="resBad">✕ Sai: 0</span>
+        <span class="chip chip-skip" id="resSkip">○ Bỏ qua: 0</span>
+        <span class="chip chip-time" id="resTime">⏱ 00:00</span>
+      </div>
+      <div class="result-actions">
+        <button id="btnRetryWrong" class="btn btn-primary">Làm lại câu sai</button>
+        <button id="btnRetryAll" class="btn btn-outline">Làm lại cả đề</button>
+        <button id="btnResultHome" class="btn btn-soft">Chọn đề khác</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="practice-toolbar">
+    <div class="filter-pills" id="reviewFilters">
+      <button class="pill active" data-rf="all">Tất cả</button>
+      <button class="pill" data-rf="wrong">Câu sai</button>
+      <button class="pill" data-rf="skip">Chưa làm</button>
+      <button class="pill" data-rf="ok">Câu đúng</button>
+    </div>
+  </div>
+  <div id="reviewList"></div>
+</main>
+
+<!-- CONFIRM MODAL -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3 id="modalTitle">Xác nhận nộp bài</h3>
+    <p id="modalMsg">Bạn có chắc muốn nộp bài ngay bây giờ?</p>
+    <div class="modal-actions">
+      <button id="modalCancel" class="btn btn-outline">Tiếp tục làm</button>
+      <button id="modalOk" class="btn btn-success">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_DATA = {"passages": {"u3_chau_van": {"title": "VIII. Read the text and choose the best answer to complete each blank (Chau van singing)", "text": "Chau van singing is an ancient form of Vietnamese performance art which (1) ___ singing and dancing. It started in the Northern Delta region of Viet Nam around the 16th century, and later spread to all parts of the country. It is (2) ___ to praise gods or national heroes.\n\nThere are several types of chau van singing. One typical type is hat tho or worship singing – the slow chanting including an act of worship. Another type is hat hau – the singing and dancing of a psychic. The main musical instruments used in chau van (3) ___ are the moon-shaped lute, bamboo clappers, drum, and gong.\n\nThe costumes of chau van performers are very important. The style of clothes, hats, and belts depends (4) ___ the rank of the gods or saints the performers worship. It has changed over time, (5) ___ the rules about the colours have stayed the same.\n\nAs a form of traditional performance art, chau van singing was recognised as part of Vietnamese national culture."}, "u3_duc_phuc": {"title": "IX. Read the text and choose the best answer (Vietnamese Artist Wins International Music Contest)", "text": "MOSCOW — Vietnamese singer Đức Phúc has secured the top prize at the 2025 Intervision Song Contest 2025, a competition (1) ___ featured over 20 countries and was revived in Russia.\n\nIn his winning (2) ___, the artist delivered a song titled “Phù Đổng Thiên Vương,” which draws on a Vietnamese folktale. The jury, which comprised cultural figures from participating nations, praised his “authentic musical voice” and his ability to touch an international audience.\n\nAfter the announcement, Đức Phúc said he hopes (3) ___ a video of the performance for fans worldwide and that he wants this win to play an important role in raising the profile of Vietnamese pop on the global (4) ___. He added: “I'm so grateful for this honour. It's a dream (5) ___ true.”\n\nThe competition, held at the Live Arena complex near Moscow, awarded the winner a sizeable cash prize, and featured entries from Asia, Africa and Latin America. Vietnamese media are celebrating the victory, noting that it could help young home-grown talent get international recognition."}, "u3_idol": {"title": "X. Read the text and choose the correct answer (American Idol)", "text": "I/ American Idol was shown for the first time on television in January 2002. At that time, there were many movies and TV series, but no reality competitions on TV. The participants in this programme are ordinary people who the audience can really identify with.\n\nII/ First, judges travel all round America in search of the best singers and bring them to Hollywood. Twenty-four to thirty-six participants are then chosen to go on to the next stages where they perform live on TV, and receive the judges' opinions. From the semi-final onwards, people over 13 and living in the US, Puerto Rico, or the Virgin Islands can vote for their preferred singers online or through text messaging. The singer with the lowest number of votes is eliminated. On the final night, the most popular singer becomes the winner of that American Idol season.\n\nIII/ People watch American Idol not only to see the participants sing, but also to hear the comments of the judges, who play an important role in the competition. Their different opinions and interesting arguments make the show very exciting.\n\nIV/ This music show has been held in many countries in the world. The first season of Vietnam Idol was shown in 2007. It included three stages: short performances to choose participants, semi-finals, and finals. The winners of the show's different seasons have become famous singers in Viet Nam."}, "u3_blues": {"title": "XI. Read the text about BLUES MUSIC and choose the correct answer", "text": "The origin of blues is too unclear to pinpoint to one artist or one year; for the sake of historic importance, it's believed that blues music was created in the late 19th century, by the black slaves that were forced to work in the cotton fields. Blues has firm roots in African traditional music. The purpose of making the blues is always the same: the expression of intense emotions. It is the one reason why this genre had such a profound effect on America, and eventually the world. Blues is usually categorized by the location of a style, because everywhere the blues went, it caught a different feel.\n\nMississippi delta blues came from the Mississippi delta region. It's the oldest known form of blues as a genre, from which other forms later evolved. Chicago blues came next, when the delta musicians started traveling to the big city to look for a better life. The biggest difference between the two styles is the use of electric guitars and a slightly faster pace in the latter. Texas blues came out after America saw how big Chicago blues was getting. The style was made famous by artists like Lightnin' Hopkins and Freddie King.\n\nBlues rock was one of the last big blues styles to hit it big. It's largely inspired by the Chicago blues and started in the 1960s by bands like Creedence Clearwater Revival and ZZ Top."}, "u4_community": {"title": "VIII. Read the text and choose the best answer to complete each blank (Community Impact)", "text": "There are many (1) ___ to get involved in your community and positively impact. For example, you can participate in community projects like painting old buildings or (2) ___ trash. Or you can partner with local businesses and organizations to host community events. Whatever you choose, your involvement will positively impact your community.\n\nInvesting in local schools has several benefits. One of these is that it helps communities improve their educational outcomes, especially those (3) ___. Another advantage is that local schools can be used as a catalyst for upward economic mobility.\n\nOne of the most popular and beneficial ways to positively impact your community is through giving back. You can give away items, services, or time to your community. You can also give money to a charity or cause you to believe in it. These small acts of kindness will (4) ___ a difference and spread positive emotions.\n\nInvesting in community-based organizations is an effective way to impact your community positively. It helps organizations listen to their constituents and improve the community by providing needed resources. In addition, you will help create a (5) ___ effect by investing in local organizations."}, "u4_overseas": {"title": "XI. Read the passage and choose the best option (A Year With Overseas Volunteers)", "text": "I was with Overseas Volunteers (OV) for a year after leaving university, and I was sent to an isolated village in Chad, about 500 kilometers from the capital N'Djamena. Coming from a (1) ___ country, I got quite a shock, as conditions were much harder than I had expected. But after a few days I got used to (2) ___ there. The people were always very friendly and helpful, and I soon began to appreciate how beautiful the countryside was.\n\nOne of my jobs was to supply the village (3) ___ water. The well was a long walk away, and the women used to spend a long time every day (4) ___ heavy pots backwards and forwards. So I contacted the organization and arranged to have some pipes delivered. (5) ___ these pipes were not really perfect, they still made a great difference to the villagers.\n\nAll in all, I think my time with OV was a good experience. Although it was not paid, it was well worth doing and I would recommend it to anyone who was considering working for a charity."}, "u4_eu_vol": {"title": "XIV. Read the following passage and choose the correct option (European Union Volunteering)", "text": "European Union, almost 100 million citizens of all ages invest their time, talents and money to make a positive contribution to their community by volunteering in civil society organizations, youth clubs, hospitals, schools, in sport clubs, etc. For the Commission, volunteering is an active expression of civic participation which strengthens common European values such as solidarity and social cohesion. Volunteering also provides important learning opportunities, because involvement in voluntary activities can provide people with new skills and competences that can even improve their employability. This is especially important at this time of economic crisis. Volunteering plays an important role in sectors as varied and diverse as education, youth, culture, sport, environment, health, social care, consumer protection, humanitarian aid, development policy, research, equal opportunities and external relations.\n\nObjectives of the Year:\n1. To create an enabling and facilitating environment for volunteering in the EU;\n2. To empower volunteer organizations and improve the quality of volunteering;\n3. To reward and recognize volunteering activities;\n4. To raise awareness of the value and importance of volunteering.\n\nThe Commission expects that the European Year of Volunteering will lead to an increase in volunteering and to greater awareness of its added value, and that it will highlight the link between voluntary engagement at local level and its significance in the wider European context."}, "u4_big_brothers": {"title": "XV. Read the following passage and choose the correct option (Volunteers in the US)", "text": "Each nation has many people who voluntarily take care of others. For example, many high school and college students in the United States often spend many hours as volunteers in hospitals, orphanages or homes for the aged. They read books to the people in these places. Sometimes the students just visit them, play games with them or listen to their problems.\n\nOther young volunteers work in the homes of sick or old people. They clean up their houses, do their shopping or mow their lawns. For boys who no longer have fathers, there is a voluntary organization called Big Brothers. College students take these boys to baseball games and help them to get to know things that boys usually learn from their fathers.\n\nSome high school students take part in helping disadvantaged or handicapped children. They give care and comfort to them and help them to overcome their difficulties. Young college and university students participate in helping the people who have suffered badly in wars or natural disasters. During summer vacations, they volunteer to work in remote or mountainous areas to provide education for children.\n\nEach city has a number of clubs where boys and girls can go to play games. Some of these clubs organise short trips to the mountains, beaches or other places of interest. Most of these clubs use a lot of high schools and college students as volunteers because they are young enough to understand the problems of younger boys and girls.\n\nVolunteers believe that some of the happiest people in the world are those who help to bring happiness to others."}}, "decks": [{"id": "mcq", "title": "Phần 1: Trắc nghiệm (151 câu)", "subtitle": "Gộp trọn bộ Unit 3: Music (76 câu) và Review Unit 4 (75 câu) gồm từ vựng, ngữ pháp, giao tiếp, sắp xếp & đọc hiểu.", "badge": "Trắc nghiệm", "examMinutes": 75, "questions": [{"id": "u3_1", "num": 1, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "People watch American Idol not only to see the participants sing, but also to hear the comments of the ___, who play an important role in the competition.", "options": ["referees", "assessors", "viewers", "judges"], "answer": 3, "explanation": "judges = ban giám khảo (người đưa ra nhận xét trong cuộc thi âm nhạc).", "passageId": null}, {"id": "u3_2", "num": 2, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "In the show, participants will dress up and perform as famous international or local ___ in a live show.", "options": ["spectators", "artists", "judges", "runners-up"], "answer": 1, "explanation": "perform as famous international or local artists = hóa trang và biểu diễn như các nghệ sĩ nổi tiếng.", "passageId": null}, {"id": "u3_3", "num": 3, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "A/An ___ is a person who comes second in a race or competition.", "options": ["winner", "viewer", "runner-up", "actor"], "answer": 2, "explanation": "runner-up = á quân (người về nhì trong cuộc thi).", "passageId": null}, {"id": "u3_4", "num": 4, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "On the final night, TV audiences can ___ their preferred performance.", "options": ["vote for", "dress up", "take place", "depend on"], "answer": 0, "explanation": "vote for = bình chọn cho tiết mục yêu thích.", "passageId": null}, {"id": "u3_5", "num": 5, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "The winner of the show will receive a ___ prize besides a big bunch of flowers.", "options": ["money", "card", "virtual", "cash"], "answer": 3, "explanation": "cash prize = giải thưởng bằng tiền mặt (cụm từ cố định).", "passageId": null}, {"id": "u3_6", "num": 6, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "Many famous bands and singers from all over the world were really cool on ___ while the audience shouted.", "options": ["playground", "stage", "air", "floor"], "answer": 1, "explanation": "on stage = trên sân khấu.", "passageId": null}, {"id": "u3_7", "num": 7, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "This year the festival ___ in a big country park, so there was plenty of space for us to enjoy the music and relax.", "options": ["taking place", "taken place", "took place", "take place"], "answer": 2, "explanation": "Mệnh đề sau dùng quá khứ đơn (was), nên động từ trước chia thì quá khứ: took place.", "passageId": null}, {"id": "u3_8", "num": 8, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "Audiences play an important ___ in the success of a show on TV.", "options": ["role", "actress", "position", "member"], "answer": 0, "explanation": "play an important role in = đóng vai trò quan trọng trong...", "passageId": null}, {"id": "u3_9", "num": 9, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "Many famous artists are going to ___ in the programme at the Modern Arts Centre.", "options": ["act", "show", "disappear", "perform"], "answer": 3, "explanation": "perform in the programme = biểu diễn trong chương trình.", "passageId": null}, {"id": "u3_10", "num": 10, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "The style of clothes, hats, and belts ___ on the rank of the gods or saints the performers worship in Chau Van singing.", "options": ["depends", "takes", "lives", "decides"], "answer": 0, "explanation": "depend on = phụ thuộc vào.", "passageId": null}, {"id": "u3_11", "num": 11, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "Their favourite music is K-pop and British or American pop music as they are big ___ of Korean and American music.", "options": ["participants", "competitors", "fans", "singers"], "answer": 2, "explanation": "big fans of = người hâm mộ cuồng nhiệt của...", "passageId": null}, {"id": "u3_12", "num": 12, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "Going to ___ is usually popular among teenagers, but only eight people said that they like going to such music events.", "options": ["cinemas", "concerts", "art exhibition", "stadiums"], "answer": 1, "explanation": "concerts = các buổi hòa nhạc (khớp với 'music events').", "passageId": null}, {"id": "u3_13", "num": 13, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "To develop her musical talent, her father ___ her sing at family gatherings.", "options": ["made", "hesitated", "invited", "planned"], "answer": 0, "explanation": "Cấu trúc make + O + V (nguyên mẫu không to): made her sing.", "passageId": null}, {"id": "u3_14", "num": 14, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "He has received several ___ such as the Grammy, Billboard Music and Teen Choice Awards.", "options": ["gifts", "prizes", "scholarships", "awards"], "answer": 3, "explanation": "awards = giải thưởng (như Grammy, Billboard Music...).", "passageId": null}, {"id": "u3_15", "num": 15, "type": "mcq", "section": "I. Từ vựng & Ngữ pháp", "question": "His mother started to ___ his cover song videos on social media, which made him an online star within a couple of months.", "options": ["download", "load", "upload", "unload"], "answer": 2, "explanation": "upload videos on social media = đăng/tải video lên mạng xã hội.", "passageId": null}, {"id": "u3_16", "num": 16, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "The restaurant was expensive, ___ the food was delicious.", "options": ["yet", "so", "for", "nor"], "answer": 0, "explanation": "yet = nhưng (diễn tả sự tương phản: nhà hàng đắt nhưng đồ ăn ngon).", "passageId": null}, {"id": "u3_17", "num": 17, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "We can watch a movie at home, ___ we can go to the cinema tonight.", "options": ["for", "but", "or", "so"], "answer": 2, "explanation": "or = hoặc (diễn tả sự lựa chọn).", "passageId": null}, {"id": "u3_18", "num": 18, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "He studies medicine, ___ he wants to become a doctor someday.", "options": ["but", "nor", "for", "yet"], "answer": 2, "explanation": "for = vì (giải thích lý do).", "passageId": null}, {"id": "u3_19", "num": 19, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "The children were playing outside ___ their mother was cooking dinner.", "options": ["and", "but", "so", "for"], "answer": 0, "explanation": "and = và (nối hai hành động diễn ra đồng thời).", "passageId": null}, {"id": "u3_20", "num": 20, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "Tom failed the exam, ___ he didn't study enough.", "options": ["yet", "so", "for", "nor"], "answer": 2, "explanation": "for = bởi vì (chỉ nguyên nhân Tom trượt kỳ thi).", "passageId": null}, {"id": "u3_21", "num": 21, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "I like both tea ___ coffee for breakfast.", "options": ["nor", "yet", "and", "for"], "answer": 2, "explanation": "Cấu trúc cố định: both ... and ... (cả ... lẫn ...).", "passageId": null}, {"id": "u3_22", "num": 22, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "She didn't buy the dress yesterday, ___ she changed her mind.", "options": ["so", "yet", "for", "or"], "answer": 2, "explanation": "for = vì (lý do cô ấy không mua váy).", "passageId": null}, {"id": "u3_23", "num": 23, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "You must finish your homework now, ___ you can't play video games later.", "options": ["and", "or", "for", "yet"], "answer": 1, "explanation": "or = nếu không thì (câu mệnh lệnh/yêu cầu + or + hậu quả).", "passageId": null}, {"id": "u3_24", "num": 24, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "We looked everywhere for the keys, ___ we couldn't find them.", "options": ["or", "yet", "but", "for"], "answer": 2, "explanation": "but = nhưng (tương phản: tìm khắp nơi nhưng không thấy).", "passageId": null}, {"id": "u3_25", "num": 25, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "The museum closes at 5 PM, ___ we should leave now.", "options": ["yet", "nor", "for", "so"], "answer": 3, "explanation": "so = vì vậy, nên (chỉ kết quả).", "passageId": null}, {"id": "u3_26", "num": 26, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "The teacher made the students ___ their mobile phones.", "options": ["turn off", "to turn off", "turning off", "turns off"], "answer": 0, "explanation": "Cấu trúc chủ động: make + O + V (nguyên mẫu không to).", "passageId": null}, {"id": "u3_27", "num": 27, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "You'd better ___ your homework before your parents come home.", "options": ["finishing", "finish", "to finish", "finishes"], "answer": 1, "explanation": "had better ('d better) + V (nguyên mẫu không to).", "passageId": null}, {"id": "u3_28", "num": 28, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "We dare not ___ into that old house at night.", "options": ["go", "to go", "going", "goes"], "answer": 0, "explanation": "dare not + V (nguyên mẫu không to).", "passageId": null}, {"id": "u3_29", "num": 29, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "My parents let me ___ a small party for my birthday.", "options": ["to have", "having", "have", "has"], "answer": 2, "explanation": "let + O + V (nguyên mẫu không to).", "passageId": null}, {"id": "u3_30", "num": 30, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "She was made ___ her mistake in front of everyone.", "options": ["admits", "to admit", "admit", "admitting"], "answer": 1, "explanation": "Cấu trúc bị động: be made + to V.", "passageId": null}, {"id": "u3_31", "num": 31, "type": "mcq", "section": "II. Liên từ & Động từ nguyên mẫu", "question": "He cannot ___ what happened that night.", "options": ["to remember", "remembers", "remember", "remembering"], "answer": 2, "explanation": "Động từ khuyết thiếu cannot + V (nguyên mẫu không to).", "passageId": null}, {"id": "u3_32", "num": 32, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "She received an <u>award</u> for her exceptional performance in the competition.", "options": ["gift", "token", "medal", "item"], "answer": 2, "explanation": "award = giải thưởng, đồng nghĩa gần nhất với medal (huy chương/giải).", "passageId": null}, {"id": "u3_33", "num": 33, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "The local <u>band</u> performs original music with unique instruments.", "options": ["group", "solo", "pair", "trio"], "answer": 0, "explanation": "band = ban nhạc, đồng nghĩa với group (nhóm nhạc).", "passageId": null}, {"id": "u3_34", "num": 34, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "His successful <u>career</u> in medicine spans over twenty years.", "options": ["hobby", "game", "sport", "field"], "answer": 3, "explanation": "career = sự nghiệp/lĩnh vực nghề nghiệp, gần nghĩa nhất với field.", "passageId": null}, {"id": "u3_35", "num": 35, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "Traditional <u>culture</u> includes customs passed down through generations.", "options": ["customs", "food", "dress", "speech"], "answer": 0, "explanation": "culture (văn hóa) gần nghĩa nhất trong ngữ cảnh này với customs (phong tục tập quán).", "passageId": null}, {"id": "u3_36", "num": 36, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "Children naturally <u>depend</u> on adults for guidance and protection.", "options": ["avoid", "ignore", "rely", "forget"], "answer": 2, "explanation": "depend on = rely on = phụ thuộc, dựa vào.", "passageId": null}, {"id": "u3_37", "num": 37, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "Her handmade <u>costume</u> for the school play took three weeks to design and complete.", "options": ["regular clothes", "disguise", "outfit", "attire"], "answer": 0, "explanation": "costume (trang phục biểu diễn) trái nghĩa với regular clothes (quần áo thường ngày).", "passageId": null}, {"id": "u3_38", "num": 38, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "The <u>main</u> character in this novel overcomes numerous obstacles before achieving her goals.", "options": ["central", "primary", "secondary", "principal"], "answer": 2, "explanation": "main (chính) trái nghĩa với secondary (phụ).", "passageId": null}, {"id": "u3_39", "num": 39, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "Basketball is becoming increasingly <u>popular</u> among young students in rural communities.", "options": ["common", "disliked", "favorite", "widespread"], "answer": 1, "explanation": "popular (phổ biến, được yêu thích) trái nghĩa với disliked (bị ghét/không thích).", "passageId": null}, {"id": "u3_40", "num": 40, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "If you stand on the small stool, you can <u>reach</u> the books on the highest shelf.", "options": ["attain", "miss", "achieve", "acquire"], "answer": 1, "explanation": "reach (với tới, đạt được) trái nghĩa với miss (bỏ lỡ, không với tới).", "passageId": null}, {"id": "u3_41", "num": 41, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "A <u>single</u> mistake during the critical operation could have serious consequences for the patient.", "options": ["solitary", "plural", "individual", "lone"], "answer": 1, "explanation": "single (đơn lẻ, một) trái nghĩa với plural (số nhiều).", "passageId": null}, {"id": "u3_42", "num": 42, "type": "mcq", "section": "V. Giao tiếp", "question": "Ann is talking to Mai about music idol.\nAnn: Who is that?\nMai: ___", "options": ["I love that pop singer.", "He's a famous singer.", "He has got a lot of fans.", "His music is great."], "answer": 1, "explanation": "Câu hỏi 'Who is that?' hỏi về danh tính → 'He's a famous singer.'", "passageId": null}, {"id": "u3_43", "num": 43, "type": "mcq", "section": "V. Giao tiếp", "question": "Ann is talking to Mai about the music idol.\nAnn: Do you know that singer?\nMai: ___", "options": ["Yes, he is.", "Yes. I love music.", "Yes. I'm a big fan of his.", "No. He isn't here."], "answer": 2, "explanation": "Câu hỏi 'Do you know...?' → trả lời 'Yes. I'm a big fan of his.'", "passageId": null}, {"id": "u3_44", "num": 44, "type": "mcq", "section": "V. Giao tiếp", "question": "Ann is talking to Mai about the music idol.\nAnn: Why do you love that singer?\nMai: ___", "options": ["His music is great.", "His clothes are chosen carefully.", "He's got a brother.", "He's playing the piano."], "answer": 0, "explanation": "Câu hỏi 'Why do you love...?' hỏi lý do → 'His music is great.'", "passageId": null}, {"id": "u3_45", "num": 45, "type": "mcq", "section": "V. Giao tiếp", "question": "Ann is talking to Mai about the music idol.\nAnn: Can he play a musical instrument?\nMai: ___", "options": ["He didn't learn to play the drums.", "He can dance.", "He's good at singing.", "I'm not sure but he's learning to play the guitar."], "answer": 3, "explanation": "Hỏi khả năng chơi nhạc cụ → 'I'm not sure but he's learning to play the guitar.'", "passageId": null}, {"id": "u3_46", "num": 46, "type": "mcq", "section": "V. Giao tiếp", "question": "Ann is talking to Mai about the music idol.\nAnn: What do you know about his career?\nMai: ___", "options": ["His mother performed at the local theater.", "He became an online star at the age of 12.", "He is watching videos.", "He bought a new car last week."], "answer": 1, "explanation": "Hỏi về sự nghiệp → 'He became an online star at the age of 12.'", "passageId": null}, {"id": "u3_47", "num": 47, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "Should we watch TV tonight? Should we go to the cinema?", "options": ["Should we watch TV and go to the cinema tonight?", "Should we watch TV or go to the cinema tonight?", "Should we watch TV but go to the cinema tonight?", "Should we watch TV so we can go to the cinema tonight?"], "answer": 1, "explanation": "Hai câu hỏi lựa chọn nối bằng 'or'.", "passageId": null}, {"id": "u3_48", "num": 48, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "Let's go to My Tam's music show in Hanoi this month.", "options": ["Why don't you go to My Tam's music show in Hanoi this month?", "You should go to My Tam's music show in Hanoi this month.", "We have to go to My Tam's music show in Hanoi this month.", "How about going to My Tam's music show in Hanoi this month?"], "answer": 3, "explanation": "Let's + V = How about + V-ing (câu đề nghị/rủ rê cùng làm).", "passageId": null}, {"id": "u3_49", "num": 49, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "His parents will allow him to play music in his free time.", "options": ["His parents will let him play music in his free time.", "His parents will make him play music in his free time.", "His parents will expect him to play music in his free time.", "His parents will ask him to play music in his free time."], "answer": 0, "explanation": "allow sb to V = let sb V (cho phép ai làm gì).", "passageId": null}, {"id": "u3_50", "num": 50, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "I'd like to go to the party. I'm too busy.", "options": ["I'd like to go to the party, but I'm too busy.", "I'd like to go to the party because I'm too busy.", "I'd like to go to the party so I'm too busy.", "I'd like to go to the party or I'm too busy."], "answer": 0, "explanation": "Hai ý tương phản nối với nhau bằng ', but'.", "passageId": null}, {"id": "u3_51", "num": 51, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "It was sunny. Lan took an umbrella.", "options": ["It was sunny, so Lan took an umbrella.", "It was sunny because Lan took an umbrella.", "It was sunny, but Lan took an umbrella.", "It was sunny, or Lan took an umbrella."], "answer": 0, "explanation": "Trời nắng nên Lan mang ô (nguyên nhân → kết quả dùng ', so').", "passageId": null}, {"id": "u3_52", "num": 52, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Jack: Yes, but I'm nervous because the judges will give scores after each performance.\nb/ Lucy: I found your singing video on the school website. Are you joining the talent competition?\nc/ Lucy: Just prepare well. Your live performance at the music club already amazed everyone.", "options": ["a – b – c", "b – a – c", "b – c – a", "c – a – b"], "answer": 1, "explanation": "b mở đầu bằng câu hỏi → a trả lời 'Yes, but...' → c động viên.", "passageId": null}, {"id": "u3_53", "num": 53, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Emma: The stage light is working now, but my microphone is still missing before the live performance.\nb/ Noah: Check the instrument table. I saw a silver mic beside the gong earlier.\nc/ Emma: Great, I'll bring it back before the guest artist announces the scores.", "options": ["b – a – c", "a – c – b", "c – b – a", "a – b – c"], "answer": 3, "explanation": "a nêu vấn đề mất micro → b chỉ chỗ → c cảm ơn/chốt.", "passageId": null}, {"id": "u3_54", "num": 54, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Ben: Not really; my grandma says his old songs sound warmer when the whole audience sings along.\nb/ Ava: Are you excited about the charity concert tonight?\nc/ Ava: That makes me curious. I'll listen carefully instead of just waiting for the fireworks.", "options": ["a – b – c", "b – c – a", "c – a – b", "b – a – c"], "answer": 3, "explanation": "b hỏi thăm → a trả lời 'Not really...' → c phản hồi hứng thú.", "passageId": null}, {"id": "u3_55", "num": 55, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Maya: Wow! You're right. And that one looks like a cat.\nb/ Alex: I love watching clouds. Do you do this often?\nc/ Alex: Look! That cloud looks like a dragon!", "options": ["b-a-c", "c-a-b", "c-b-a", "a-b-c"], "answer": 1, "explanation": "c rủ nhìn mây hình rồng → a đồng tình và chỉ đám mây hình mèo → b tiếp lời.", "passageId": null}, {"id": "u3_56", "num": 56, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Tom: Hi Sarah! How are you today?\nb/ Sarah: I'm good, thanks. Do you want to go to the park?\nc/ Tom: Yes! I love the park. Can we get ice cream too?", "options": ["b-a-c", "c-a-b", "b-c-a", "a-b-c"], "answer": 3, "explanation": "a chào hỏi → b đáp và rủ đi công viên → c đồng ý.", "passageId": null}, {"id": "u3_57", "num": 57, "type": "mcq", "section": "VIII. Đọc điền từ (Chau van)", "question": "Blank (1): '...which (1) ___ singing and dancing.'", "options": ["combines", "join", "allow", "let"], "answer": 0, "explanation": "Chủ ngữ 'which' thay thế cho 'an ancient form' (số ít) → combines (kết hợp).", "passageId": "u3_chau_van"}, {"id": "u3_58", "num": 58, "type": "mcq", "section": "VIII. Đọc điền từ (Chau van)", "question": "Blank (2): 'It is (2) ___ to praise gods or national heroes.'", "options": ["using", "to use", "used", "use"], "answer": 2, "explanation": "Cấu trúc bị động: be used to V = được dùng để làm gì.", "passageId": "u3_chau_van"}, {"id": "u3_59", "num": 59, "type": "mcq", "section": "VIII. Đọc điền từ (Chau van)", "question": "Blank (3): 'The main musical instruments used in chau van (3) ___ are...'", "options": ["performance", "performed", "participated", "participation"], "answer": 0, "explanation": "Cụm danh từ: chau van performance (buổi biểu diễn hát chầu văn).", "passageId": "u3_chau_van"}, {"id": "u3_60", "num": 60, "type": "mcq", "section": "VIII. Đọc điền từ (Chau van)", "question": "Blank (4): 'depends (4) ___ the rank of the gods or saints...'", "options": ["in", "To", "on", "at"], "answer": 2, "explanation": "Cụm động từ: depend on = phụ thuộc vào.", "passageId": "u3_chau_van"}, {"id": "u3_61", "num": 61, "type": "mcq", "section": "VIII. Đọc điền từ (Chau van)", "question": "Blank (5): 'It has changed over time, (5) ___ the rules about the colours have stayed the same.'", "options": ["so", "But", "since", "because"], "answer": 1, "explanation": "Diễn tả sự tương phản (thay đổi theo thời gian nhưng quy tắc màu sắc giữ nguyên) → but.", "passageId": "u3_chau_van"}, {"id": "u3_62", "num": 62, "type": "mcq", "section": "IX. Đọc điền từ (Đức Phúc)", "question": "Blank (1): 'a competition (1) ___ featured over 20 countries...'", "options": ["which", "who", "whose", "whom"], "answer": 0, "explanation": "Đại từ quan hệ thay thế cho vật ('a competition') làm chủ ngữ → which.", "passageId": "u3_duc_phuc"}, {"id": "u3_63", "num": 63, "type": "mcq", "section": "IX. Đọc điền từ (Đức Phúc)", "question": "Blank (2): 'In his winning (2) ___, the artist delivered a song...'", "options": ["perform", "performer", "performing", "performance"], "answer": 3, "explanation": "Sau tính từ 'winning' cần danh từ chỉ màn trình diễn → performance.", "passageId": "u3_duc_phuc"}, {"id": "u3_64", "num": 64, "type": "mcq", "section": "IX. Đọc điền từ (Đức Phúc)", "question": "Blank (3): 'Đức Phúc said he hopes (3) ___ a video of the performance...'", "options": ["uploading", "to upload", "upload", "uploaded"], "answer": 1, "explanation": "Cấu trúc hope + to V = hy vọng làm gì.", "passageId": "u3_duc_phuc"}, {"id": "u3_65", "num": 65, "type": "mcq", "section": "IX. Đọc điền từ (Đức Phúc)", "question": "Blank (4): '...raising the profile of Vietnamese pop on the global (4) ___.'", "options": ["judge", "stage", "guest", "single"], "answer": 1, "explanation": "on the global stage = trên đấu trường / sân khấu toàn cầu.", "passageId": "u3_duc_phuc"}, {"id": "u3_66", "num": 66, "type": "mcq", "section": "IX. Đọc điền từ (Đức Phúc)", "question": "Blank (5): 'It's a dream (5) ___ true.'", "options": ["arrive", "go", "come", "visit"], "answer": 2, "explanation": "Thành ngữ: a dream come true = giấc mơ trở thành hiện thực.", "passageId": "u3_duc_phuc"}, {"id": "u3_67", "num": 67, "type": "mcq", "section": "X. Đọc hiểu (American Idol)", "question": "American Idol first appeared on television in January 2007.", "options": ["TRUE", "FALSE"], "answer": 1, "explanation": "Đoạn I ghi rõ: 'shown for the first time on television in January 2002' (2007 là Vietnam Idol) → FALSE.", "passageId": "u3_idol"}, {"id": "u3_68", "num": 68, "type": "mcq", "section": "X. Đọc hiểu (American Idol)", "question": "All participants in American Idol are professional singers before joining the competition.", "options": ["TRUE", "FALSE"], "answer": 1, "explanation": "Đoạn I ghi: 'The participants... are ordinary people' (người bình thường, không phải ca sĩ chuyên nghiệp) → FALSE.", "passageId": "u3_idol"}, {"id": "u3_69", "num": 69, "type": "mcq", "section": "X. Đọc hiểu (American Idol)", "question": "People can vote for their favourite singers online or by sending text messages.", "options": ["TRUE", "FALSE"], "answer": 0, "explanation": "Đoạn II ghi rõ: 'people... can vote for their preferred singers online or through text messaging' → TRUE.", "passageId": "u3_idol"}, {"id": "u3_70", "num": 70, "type": "mcq", "section": "X. Đọc hiểu (American Idol)", "question": "The phrase “in search of” in paragraph 2 is closest in meaning to ___.", "options": ["looking for", "taking care of", "talking about", "waiting for"], "answer": 0, "explanation": "in search of = looking for (tìm kiếm).", "passageId": "u3_idol"}, {"id": "u3_71", "num": 71, "type": "mcq", "section": "X. Đọc hiểu (American Idol)", "question": "Which paragraph does the following sentence best fit?\n“The judges' comments and different opinions make the competition more interesting and exciting for viewers.”", "options": ["I", "II", "III", "IV"], "answer": 2, "explanation": "Đoạn III nói về nhận xét, ý kiến khác nhau của ban giám khảo khiến chương trình trở nên thú vị.", "passageId": "u3_idol"}, {"id": "u3_72", "num": 72, "type": "mcq", "section": "XI. Đọc hiểu (Blues Music)", "question": "By whom and when was blues music created?", "options": ["in the early 19th century by the black slaves", "in the early 19th century by the white slaves", "in the late 19th century by the black slaves", "in the late 19th century by the white slaves"], "answer": 2, "explanation": "Đoạn 1: 'created in the late 19th century, by the black slaves'.", "passageId": "u3_blues"}, {"id": "u3_73", "num": 73, "type": "mcq", "section": "XI. Đọc hiểu (Blues Music)", "question": "The aim of making the blues is to ___.", "options": ["express the hidden thoughts", "express the intense emotions", "illustrate people's ideas", "claim individuals' opinions"], "answer": 1, "explanation": "Đoạn 1: 'the expression of intense emotions'.", "passageId": "u3_blues"}, {"id": "u3_74", "num": 74, "type": "mcq", "section": "XI. Đọc hiểu (Blues Music)", "question": "What did the event happen after the recognition of Chicago blues?", "options": ["The musicians would like to live in the countryside.", "The musicians travelled to a foreign country.", "The musicians travelled to the rural areas.", "The musicians immigrated to the large city."], "answer": 3, "explanation": "Đoạn 2: 'when the delta musicians started traveling to the big city to look for a better life'.", "passageId": "u3_blues"}, {"id": "u3_75", "num": 75, "type": "mcq", "section": "XI. Đọc hiểu (Blues Music)", "question": "The use of electric guitars and a slightly faster pace are the differences between ___ and ___.", "options": ["Texas blues - Mississippi delta blues", "Chicago blues - Texas blues", "Chicago blues - Mississippi delta blues", "Blues rocks - Texas blues"], "answer": 2, "explanation": "Đoạn 2 so sánh Mississippi delta blues và Chicago blues: 'electric guitars and a slightly faster pace in the latter'.", "passageId": "u3_blues"}, {"id": "u3_76", "num": 76, "type": "mcq", "section": "XI. Đọc hiểu (Blues Music)", "question": "(Câu in trùng số 74 trên đề) The style of Texas blues was made by ___.", "options": ["Freddie King", "Creedence Clearwater Revival", "ZZ Top", "Mississippi Delta"], "answer": 0, "explanation": "Đoạn 2: 'Texas blues... was made famous by artists like Lightnin' Hopkins and Freddie King.' (ZZ Top và Creedence Clearwater Revival thuộc Blues rock).", "passageId": "u3_blues"}, {"id": "u4_1", "num": 1, "type": "mcq", "section": "I. Từ vựng", "question": "Digital technology has transformed how we participate in ___ communication.", "options": ["residential", "international", "musical", "digital"], "answer": 1, "explanation": "international communication = giao tiếp quốc tế (hoặc digital, nhưng trong đề đã chấm đúng B. international).", "passageId": null}, {"id": "u4_2", "num": 2, "type": "mcq", "section": "I. Từ vựng", "question": "The non-profit organization focuses on delivering ___ supplies to flooded areas.", "options": ["essential", "expensive", "ancient", "digital"], "answer": 0, "explanation": "essential supplies = nhu yếu phẩm thiết yếu.", "passageId": null}, {"id": "u4_3", "num": 3, "type": "mcq", "section": "I. Từ vựng", "question": "My grandmother creates beautiful handmade items despite her age, showing her ___ creativity.", "options": ["endless", "curious", "dangerous", "famous"], "answer": 0, "explanation": "endless creativity = sự sáng tạo vô tận.", "passageId": null}, {"id": "u4_4", "num": 4, "type": "mcq", "section": "I. Từ vựng", "question": "I realized the purpose of community service when I saw the ___ faces at the food bank.", "options": ["curious", "serious", "grateful", "nervous"], "answer": 2, "explanation": "grateful faces = những gương mặt biết ơn.", "passageId": null}, {"id": "u4_5", "num": 5, "type": "mcq", "section": "I. Từ vựng", "question": "The local charity ___ regular volunteers who are willing to work in challenging conditions.", "options": ["remembers", "appreciates", "discusses", "prevents"], "answer": 1, "explanation": "appreciates = trân trọng, đánh giá cao các tình nguyện viên.", "passageId": null}, {"id": "u4_6", "num": 6, "type": "mcq", "section": "I. Từ vựng", "question": "The announcement about the ___ fundraising project left everyone hopeful about future opportunities.", "options": ["successful", "temporary", "official", "emotional"], "answer": 0, "explanation": "successful fundraising project = dự án gây quỹ thành công.", "passageId": null}, {"id": "u4_7", "num": 7, "type": "mcq", "section": "I. Từ vựng", "question": "The quality of donations increased when people understood the real suffering of ___ families.", "options": ["creative", "homeless", "cultural", "financial"], "answer": 1, "explanation": "homeless families = các gia đình vô gia cư.", "passageId": null}, {"id": "u4_8", "num": 8, "type": "mcq", "section": "I. Từ vựng", "question": "Despite the language barrier, we established meaningful connections with the local ___.", "options": ["community", "opportunity", "security", "identity"], "answer": 0, "explanation": "local community = cộng đồng địa phương.", "passageId": null}, {"id": "u4_9", "num": 9, "type": "mcq", "section": "I. Từ vựng", "question": "Her extensive knowledge of traditional medicine ___ many underserved populations.", "options": ["includes", "reflects", "benefits", "explores"], "answer": 2, "explanation": "benefits = mang lại lợi ích cho.", "passageId": null}, {"id": "u4_10", "num": 10, "type": "mcq", "section": "I. Từ vựng", "question": "The documentary ___ awareness about the invisible struggles of rural communities.", "options": ["defined", "achieved", "raised", "measured"], "answer": 2, "explanation": "raise awareness about = nâng cao nhận thức về...", "passageId": null}, {"id": "u4_11", "num": 11, "type": "mcq", "section": "I. Từ vựng", "question": "The workshop focused on ___ methods to improve agricultural productivity.", "options": ["reasonable", "sustainable", "practical", "universal"], "answer": 1, "explanation": "sustainable methods = các phương pháp bền vững.", "passageId": null}, {"id": "u4_12", "num": 12, "type": "mcq", "section": "I. Từ vựng", "question": "The partnership between local businesses and ___ created new opportunities for skill development.", "options": ["agencies", "institutes", "charities", "campaigns"], "answer": 2, "explanation": "charities = các tổ chức từ thiện.", "passageId": null}, {"id": "u4_13", "num": 13, "type": "mcq", "section": "I. Từ vựng", "question": "To apply you just have to fill ___ the form and send it in.", "options": ["in", "on", "for", "of"], "answer": 0, "explanation": "fill in the form = điền vào biểu mẫu.", "passageId": null}, {"id": "u4_14", "num": 14, "type": "mcq", "section": "I. Từ vựng", "question": "He is so ___ about volunteering at the centre.", "options": ["excite", "exciting", "excitement", "excited"], "answer": 3, "explanation": "Tính từ chỉ cảm xúc của người: be excited about (hào hứng về).", "passageId": null}, {"id": "u4_15", "num": 15, "type": "mcq", "section": "I. Từ vựng", "question": "We need to be ___ when we record the donations.", "options": ["careless", "careful", "cared", "caring"], "answer": 1, "explanation": "careful = cẩn thận (khi ghi chép các khoản quyên góp).", "passageId": null}, {"id": "u4_16", "num": 16, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "Sarah ___ TV ___ her mother came home.", "options": ["watched / while", "was watching / when", "was watching / while", "watched / when"], "answer": 1, "explanation": "Hành động đang diễn ra (was watching TV) thì hành động khác xen vào (when her mother came home).", "passageId": null}, {"id": "u4_17", "num": 17, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "Tom ___ in the garden ___ it started to rain.", "options": ["worked / while", "was working / while", "was working / when", "worked / when"], "answer": 2, "explanation": "Hành động đang diễn ra (was working) thì trời bắt đầu mưa (when it started).", "passageId": null}, {"id": "u4_18", "num": 18, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "___ we ___ dinner, someone knocked on the door.", "options": ["When / had", "While / were having", "While / had", "When / was having"], "answer": 1, "explanation": "While + quá khứ tiếp diễn (we were having dinner), quá khứ đơn.", "passageId": null}, {"id": "u4_19", "num": 19, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "___ she ___ the dishes, she broke a glass.", "options": ["When / washed", "While / was washing", "When / was washed", "While / washed"], "answer": 1, "explanation": "While + she was washing (hành động kéo dài đang diễn ra).", "passageId": null}, {"id": "u4_20", "num": 20, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "The rain ___ ___ we were having our picnic.", "options": ["started / while", "was starting / when", "was starting / while", "starts / when"], "answer": 0, "explanation": "Mưa bắt đầu (started) trong khi chúng tôi đang dã ngoại (while we were having...).", "passageId": null}, {"id": "u4_21", "num": 21, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "Tom ___ for the bus, he met an old friend.", "options": ["While / waited", "When / waiting", "While / was waiting", "When / waited"], "answer": 2, "explanation": "While Tom was waiting for the bus (hành động đang diễn ra thì gặp bạn cũ).", "passageId": null}, {"id": "u4_22", "num": 22, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "___ they ___ TV, someone knocked at the door.", "options": ["When / watched", "While / were watching", "When / watching", "While / watched"], "answer": 1, "explanation": "While they were watching TV.", "passageId": null}, {"id": "u4_23", "num": 23, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "Mary ___ asleep ___ she was reading the book.", "options": ["fell / while", "was falling / when", "was falling / while", "falls / when"], "answer": 0, "explanation": "fall asleep (hành động ngắn: fell) trong lúc đang đọc sách (while she was reading).", "passageId": null}, {"id": "u4_24", "num": 24, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "___ we ___ at the beach, we saw a dolphin.", "options": ["While / were walking", "When / walked", "When / was walking", "While / walked"], "answer": 0, "explanation": "While we were walking at the beach.", "passageId": null}, {"id": "u4_25", "num": 25, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "The baby ___ ___ his mother was cooking.", "options": ["crying / when", "was crying / while", "were crying / when", "cry / while"], "answer": 1, "explanation": "Hai hành động đang diễn ra song song: was crying / while ... was cooking.", "passageId": null}, {"id": "u4_26", "num": 26, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "___ I ___ to the music, someone turned off the radio.", "options": ["While / listened", "When / were listening", "While / was listening", "When / listened"], "answer": 2, "explanation": "While I was listening to the music.", "passageId": null}, {"id": "u4_27", "num": 27, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "The dog ___ ___ I opened the front door.", "options": ["was barking / when", "barked / while", "were barking / while", "barked / when"], "answer": 0, "explanation": "The dog was barking (đang sủa) when I opened the front door.", "passageId": null}, {"id": "u4_28", "num": 28, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "___ she ___ breakfast, she read the newspaper.", "options": ["While / had", "When / were having", "While / was having", "When / had"], "answer": 2, "explanation": "While she was having breakfast.", "passageId": null}, {"id": "u4_29", "num": 29, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "The earthquake ___ ___ everyone was sleeping.", "options": ["happened / while", "was happening / when", "was happening / while", "happens / when"], "answer": 0, "explanation": "Động đất xảy ra (happened) trong khi mọi người đang ngủ (while everyone was sleeping).", "passageId": null}, {"id": "u4_30", "num": 30, "type": "mcq", "section": "II. Thì quá khứ (when / while)", "question": "___ I ___ through my old photos, I found my first school picture.", "options": ["While / looked", "When / were looking", "While / was looking", "When / looked"], "answer": 2, "explanation": "While I was looking through my old photos.", "passageId": null}, {"id": "u4_31", "num": 31, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "Community service not only benefits the local area, but can also <u>boost</u> our confidence and help us learn many useful skills.", "options": ["reduce", "develop", "lessen", "expand"], "answer": 1, "explanation": "boost = tăng cường, phát triển → đồng nghĩa gần nhất với develop.", "passageId": null}, {"id": "u4_32", "num": 32, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "The club has organised <u>various</u> volunteering activities for all students to participate.", "options": ["difficult", "similar", "equivalent", "different"], "answer": 3, "explanation": "various = đa dạng, khác nhau = different.", "passageId": null}, {"id": "u4_33", "num": 33, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "Last year, they <u>raised</u> over one hundred million VND to help people in flooded areas.", "options": ["increased", "improved", "collected", "enhanced"], "answer": 2, "explanation": "raise money = quyên góp tiền = collected.", "passageId": null}, {"id": "u4_34", "num": 34, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "The club offers volunteering activities such as helping at a food bank or <u>delivering</u> free meals to poor families.", "options": ["carrying", "committing", "declaring", "launching"], "answer": 0, "explanation": "deliver = giao, chuyển đến = carrying.", "passageId": null}, {"id": "u4_35", "num": 35, "type": "mcq", "section": "III. Từ đồng nghĩa (CLOSEST)", "question": "Volunteering has helped me gain life experiences and find my sense of <u>purpose</u> in life.", "options": ["ambition", "target", "resolution", "motivation"], "answer": 1, "explanation": "purpose = mục đích, mục tiêu = target.", "passageId": null}, {"id": "u4_36", "num": 36, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "Different types of donations such as clothes, picture books, unused notebooks, and other <u>unwanted</u> items are welcomed here.", "options": ["terrible", "rejected", "unconsumed", "desired"], "answer": 3, "explanation": "unwanted (không mong muốn) trái nghĩa với desired (được mong muốn/cần thiết).", "passageId": null}, {"id": "u4_37", "num": 37, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "When I see suffering and hardships, I feel <u>thankful</u> for what I have.", "options": ["grateful", "ungrateful", "pleased", "appreciative"], "answer": 1, "explanation": "thankful (biết ơn) trái nghĩa với ungrateful (vô ơn).", "passageId": null}, {"id": "u4_38", "num": 38, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "The activities provide opportunities for young people to meet other teenagers with similar interests and help me build <u>essential</u> life skills.", "options": ["crucial", "vital", "unnecessary", "important"], "answer": 2, "explanation": "essential (thiết yếu) trái nghĩa với unnecessary (không cần thiết).", "passageId": null}, {"id": "u4_39", "num": 39, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "The organization needs <u>reliable</u> and hard-working volunteers to work at the head office.", "options": ["irresponsible", "trustworthy", "safe", "dependable"], "answer": 0, "explanation": "reliable (đáng tin cậy) trái nghĩa với irresponsible (vô trách nhiệm).", "passageId": null}, {"id": "u4_40", "num": 40, "type": "mcq", "section": "IV. Từ trái nghĩa (OPPOSITE)", "question": "I didn't know about the place, so I felt a little bit <u>confused</u>.", "options": ["bewildered", "informed", "embarrassed", "disappointed"], "answer": 1, "explanation": "confused (bối rối, không rõ) trái nghĩa với informed (nắm rõ thông tin).", "passageId": null}, {"id": "u4_41", "num": 41, "type": "mcq", "section": "V. Giao tiếp", "question": "Kim is talking to Tam.\nKim: Where did you go last night?\nTam: ___", "options": ["I worked at home.", "I didn't do it.", "I don't know.", "I went to the local center for community development."], "answer": 3, "explanation": "Hỏi 'Where did you go...?' → trả lời nơi đã đến.", "passageId": null}, {"id": "u4_42", "num": 42, "type": "mcq", "section": "V. Giao tiếp", "question": "Kim is talking to Tam.\nKim: Are you a volunteer at the center?\nTam: ___", "options": ["Yes, he is.", "Yes. I love helping people.", "Yes. It's a good job.", "No. Here is the center."], "answer": 1, "explanation": "Hỏi 'Are you a volunteer...?' → 'Yes. I love helping people.'", "passageId": null}, {"id": "u4_43", "num": 43, "type": "mcq", "section": "V. Giao tiếp", "question": "Kim is talking to Tam.\nKim: How did you become a volunteer there?\nTam: ___", "options": ["Just by chance.", "I applied for a job.", "I went there by bus.", "I had an advertisement for the job."], "answer": 0, "explanation": "Hỏi bằng cách nào trở thành tình nguyện viên → 'Just by chance.' (chỉ là tình cờ).", "passageId": null}, {"id": "u4_44", "num": 44, "type": "mcq", "section": "V. Giao tiếp", "question": "Kim is talking to Tam.\nKim: We are going to clean up the park this weekend.\nTam: ___", "options": ["I think so.", "You do.", "Sounds good.", "I can do it."], "answer": 2, "explanation": "Đáp lại lời đề nghị/kế hoạch → 'Sounds good.' (nghe hay đấy).", "passageId": null}, {"id": "u4_45", "num": 45, "type": "mcq", "section": "V. Giao tiếp", "question": "Kim is talking to Tam.\nKim: Thanks so much. I'm so excited about volunteering at the centre.\nTam: ___", "options": ["No problem.", "Good luck.", "Have fun with it.", "I know that."], "answer": 0, "explanation": "Đáp lại lời cảm ơn → 'No problem.' (không có gì).", "passageId": null}, {"id": "u4_46", "num": 46, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "She dropped her bag. She was getting into her car then.", "options": ["When she dropped her bag, she was getting into her car then.", "While she was dropping her bag, she was getting into her car.", "She dropped her bag while she was getting into her car then.", "When she dropped her bag, she was getting into her car."], "answer": 3, "explanation": "Bỏ 'then' thừa khi nối câu bằng 'When'.", "passageId": null}, {"id": "u4_47", "num": 47, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "The alarm went off. He was smoking a cigarette underneath it at that time.", "options": ["While he was smoking a cigarette underneath the alarm, it went off.", "While he was smoking a cigarette underneath the alarm, so it went off.", "While he was smoking a cigarette underneath the alarm, it was going off.", "While he was smoking a cigarette underneath the alarm, it went off at that time."], "answer": 0, "explanation": "While + quá khứ tiếp diễn, quá khứ đơn (bỏ 'at that time').", "passageId": null}, {"id": "u4_48", "num": 48, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "I got to the café. My friends were waiting for me.", "options": ["Although I got to the café, my friends were waiting for me.", "I got to the café because my friends were waiting for me.", "When I got to the café, my friends were waiting for me.", "I got to the café, so my friends were waiting for me."], "answer": 2, "explanation": "Nối hai hành động đồng thời/xen vào nhau bằng 'When'.", "passageId": null}, {"id": "u4_49", "num": 49, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "We fell asleep. We were watching a film.", "options": ["We fell asleep because we were watching a film.", "We fell asleep while we were watching a film.", "Although we fell asleep, we were watching a film.", "We fell asleep, so we were watching a film."], "answer": 1, "explanation": "Ngủ thiếp đi trong lúc đang xem phim → dùng 'while'.", "passageId": null}, {"id": "u4_50", "num": 50, "type": "mcq", "section": "VI. Viết lại / Nối câu", "question": "Ann learnt Italian. She was living in Rome.", "options": ["Ann learnt Italian, so she was living in Rome.", "Ann learnt Italian because she was living in Rome.", "Although Ann learnt Italian, she was living in Rome.", "Ann learnt Italian while she was living in Rome."], "answer": 3, "explanation": "Học tiếng Ý trong lúc đang sống ở Rome → dùng 'while'.", "passageId": null}, {"id": "u4_51", "num": 51, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Jack: Yes, Ms Brown checked the list this morning. The donations helped buy thirty warm blankets and some cartons of milk for poor families near the river.\nb/ Emily: That's a clear result. Let's add it to the classroom report and mention the handmade-item sale too.\nc/ Emily: Did our class really raise enough money from the charity table at the school fair?", "options": ["b – a – c", "c – a – b", "c – b – a", "a – c – b"], "answer": 1, "explanation": "c hỏi kết quả gây quỹ → a xác nhận và nêu số liệu → b đề xuất đưa vào báo cáo.", "passageId": null}, {"id": "u4_52", "num": 52, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Noah: Yes. It gives neighbours fresh vegetables, a clean meeting place, and weekend jobs for volunteers from our school club.\nb/ Lily: That makes sense. We can mention those benefits in our short presentation on Friday.\nc/ Lily: Do you know why the community garden near the market is suddenly so popular?", "options": ["b – a – c", "c – b – a", "c – a – b", "a – c – b"], "answer": 2, "explanation": "c hỏi lý do vườn cộng đồng nổi tiếng → a giải thích → b chốt đưa vào bài thuyết trình.", "passageId": null}, {"id": "u4_53", "num": 53, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Ethan: Ask our school club or a reliable organisation to confirm the organiser before you apply.\nb/ Mia: Good idea. I'll also tell my parents and travel with classmates instead of going alone.\nc/ Mia: I want to join a beach clean-up on Sunday, but the online advert gives only a phone number.", "options": ["c – a – b", "c – b – a", "b – a – c", "a – c – b"], "answer": 0, "explanation": "c nêu băn khoăn → a khuyên xác minh → b đồng tình.", "passageId": null}, {"id": "u4_54", "num": 54, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Nhung: Our school is starting a “For a Better Community” campaign this week. Do you want to take part with me?\nb/ Nam: I'd love to! What activities are they planning for the campaign?\nc/ Nhung: We can join the park-cleaning team, help organise donated clothes, and prepare small gifts for children in need.", "options": ["a – b – c", "b – a – c", "c – b – a", "a – c – b"], "answer": 0, "explanation": "a rủ tham gia → b hào hứng hỏi hoạt động → c liệt kê hoạt động.", "passageId": null}, {"id": "u4_55", "num": 55, "type": "mcq", "section": "VII. Sắp xếp hội thoại", "question": "a/ Hoa: Our neighbourhood is organising a volunteer day this weekend.\nb/ Lan: Really? What kind of activities will the volunteers do?\nc/ Hoa: We'll visit elderly residents, clean public areas, and deliver donated food.", "options": ["a – b – c", "b – c – a", "c – b – a", "a – c – b"], "answer": 0, "explanation": "a thông báo → b hỏi chi tiết → c trả lời.", "passageId": null}, {"id": "u4_56", "num": 56, "type": "mcq", "section": "VIII. Đọc điền từ (Community)", "question": "Blank (1): 'There are many (1) ___ to get involved in your community...'", "options": ["ways", "methods", "routes", "roads"], "answer": 0, "explanation": "many ways to V = nhiều cách để làm gì.", "passageId": "u4_community"}, {"id": "u4_57", "num": 57, "type": "mcq", "section": "VIII. Đọc điền từ (Community)", "question": "Blank (2): '...like painting old buildings or (2) ___ trash.'", "options": ["disposing of", "dropping off", "picking up", "taking up"], "answer": 2, "explanation": "pick up trash = nhặt rác.", "passageId": "u4_community"}, {"id": "u4_58", "num": 58, "type": "mcq", "section": "VIII. Đọc điền từ (Community)", "question": "Blank (3): '...especially those (3) ___.'", "options": ["privileged", "disadvantaged", "handicapped", "suffered"], "answer": 1, "explanation": "the/those disadvantaged = những người có hoàn cảnh khó khăn.", "passageId": "u4_community"}, {"id": "u4_59", "num": 59, "type": "mcq", "section": "VIII. Đọc điền từ (Community)", "question": "Blank (4): 'These small acts of kindness will (4) ___ a difference...'", "options": ["take", "make", "do", "give"], "answer": 1, "explanation": "Cụm từ cố định: make a difference = tạo nên sự khác biệt.", "passageId": "u4_community"}, {"id": "u4_60", "num": 60, "type": "mcq", "section": "VIII. Đọc điền từ (Community)", "question": "Blank (5): '...help create a (5) ___ effect by investing in local organizations.'", "options": ["side", "adverse", "ripple", "direct"], "answer": 2, "explanation": "ripple effect = hiệu ứng lan tỏa.", "passageId": "u4_community"}, {"id": "u4_61", "num": 61, "type": "mcq", "section": "XI. Đọc điền từ (Overseas Volunteers)", "question": "Blank (1): 'Coming from a (1) ___ country, I got quite a shock...'", "options": ["rich", "comfortable", "well-paid", "luxurious"], "answer": 0, "explanation": "a rich country = một đất nước giàu có (đối lập với điều kiện khó khăn ở Chad).", "passageId": "u4_overseas"}, {"id": "u4_62", "num": 62, "type": "mcq", "section": "XI. Đọc điền từ (Overseas Volunteers)", "question": "Blank (2): '...I got used to (2) ___ there.'", "options": ["lived", "living", "lived", "lively"], "answer": 1, "explanation": "Cấu trúc: get used to + V-ing (quen với việc gì).", "passageId": "u4_overseas"}, {"id": "u4_63", "num": 63, "type": "mcq", "section": "XI. Đọc điền từ (Overseas Volunteers)", "question": "Blank (3): 'One of my jobs was to supply the village (3) ___ water.'", "options": ["for", "on", "with", "from"], "answer": 2, "explanation": "Cấu trúc: supply sb with sth = cung cấp cho ai cái gì.", "passageId": "u4_overseas"}, {"id": "u4_64", "num": 64, "type": "mcq", "section": "XI. Đọc điền từ (Overseas Volunteers)", "question": "Blank (4): '...spend a long time every day (4) ___ heavy pots backwards and forwards.'", "options": ["carrying", "wearing", "holding", "drinking"], "answer": 0, "explanation": "spend time + V-ing; carry heavy pots = mang/xách bình nặng.", "passageId": "u4_overseas"}, {"id": "u4_65", "num": 65, "type": "mcq", "section": "XI. Đọc điền từ (Overseas Volunteers)", "question": "Blank (5): '(5) ___ these pipes were not really perfect, they still made a great difference...'", "options": ["If", "Because", "When", "Although"], "answer": 3, "explanation": "Diễn tả sự nhượng bộ (mặc dù không hoàn hảo nhưng vẫn tạo khác biệt lớn) → Although.", "passageId": "u4_overseas"}, {"id": "u4_66", "num": 66, "type": "mcq", "section": "XIV. Đọc hiểu (EU Volunteering)", "question": "What does the word “their” in paragraph 1 refer to?", "options": ["talents", "organizations", "citizens", "schools"], "answer": 2, "explanation": "'almost 100 million citizens... invest their time' → their thay cho citizens.", "passageId": "u4_eu_vol"}, {"id": "u4_67", "num": 67, "type": "mcq", "section": "XIV. Đọc hiểu (EU Volunteering)", "question": "According to the European Commission, which value does civic participation strengthen?", "options": ["society's wealth and well-being", "cultural awareness", "solidarity and social cohesion", "safe environment"], "answer": 2, "explanation": "Đoạn 1: 'strengthens common European values such as solidarity and social cohesion'.", "passageId": "u4_eu_vol"}, {"id": "u4_68", "num": 68, "type": "mcq", "section": "XIV. Đọc hiểu (EU Volunteering)", "question": "According to the passage, why does volunteering provide important learning opportunities?", "options": ["Because people have opportunities to gain new skills and competences.", "Because it helps connect people to others.", "Because it gives people a sense of being involved in a community.", "Because it provides people with chances to learn from the differences."], "answer": 0, "explanation": "Đoạn 1: 'provide people with new skills and competences that can even improve their employability'.", "passageId": "u4_eu_vol"}, {"id": "u4_69", "num": 69, "type": "mcq", "section": "XIV. Đọc hiểu (EU Volunteering)", "question": "Which of the following does NOT belong to Objectives of the Year?", "options": ["Improving the quality of volunteering", "Encouraging volunteering activities", "Facilitating volunteering in the EU", "Raising awareness of value of social relationships."], "answer": 3, "explanation": "Mục tiêu số 4 là nâng cao nhận thức về 'giá trị và tầm quan trọng của hoạt động tình nguyện', KHÔNG phải 'social relationships'.", "passageId": "u4_eu_vol"}, {"id": "u4_70", "num": 70, "type": "mcq", "section": "XIV. Đọc hiểu (EU Volunteering)", "question": "The word “engagement” in the last paragraph is closest in meaning to ___.", "options": ["marriage", "involvement", "vow", "appointment"], "answer": 1, "explanation": "engagement = involvement (sự tham gia).", "passageId": "u4_eu_vol"}, {"id": "u4_71", "num": 71, "type": "mcq", "section": "XV. Đọc hiểu (US Volunteers)", "question": "Volunteers usually help those who are sick or old in their homes by ___.", "options": ["mowing the lawns, doing shopping and cleaning up their houses", "cooking, sewing or washing their clothes", "telling them stories, and singing and dancing for them", "taking them to baseball games."], "answer": 0, "explanation": "Đoạn 2: 'They clean up their houses, do their shopping or mow their lawns.'", "passageId": "u4_big_brothers"}, {"id": "u4_72", "num": 72, "type": "mcq", "section": "XV. Đọc hiểu (US Volunteers)", "question": "Big Brothers is ___.", "options": ["the name of a club", "a home for children", "the name of a film", "an organization for boys who no longer have fathers"], "answer": 3, "explanation": "Đoạn 2: 'For boys who no longer have fathers, there is a voluntary organization called Big Brothers.'", "passageId": "u4_big_brothers"}, {"id": "u4_73", "num": 73, "type": "mcq", "section": "XV. Đọc hiểu (US Volunteers)", "question": "Most of the boys' and girls' club use many high school and college students as volunteers because they ___.", "options": ["have a lot of free time", "can understand the problems of younger boys and girls", "know how to do the work", "are good at playing game"], "answer": 1, "explanation": "Đoạn 4: 'because they are young enough to understand the problems of younger boys and girls.'", "passageId": "u4_big_brothers"}, {"id": "u4_74", "num": 74, "type": "mcq", "section": "XV. Đọc hiểu (US Volunteers)", "question": "Volunteers believe that ___.", "options": ["in order to make others happy, they have to be unhappy", "the happiest people are those who make themselves happy", "the happiest people are those who are young and healthy", "bringing happiness to others makes them the happiest people"], "answer": 3, "explanation": "Đoạn cuối: 'some of the happiest people in the world are those who help to bring happiness to others.'", "passageId": "u4_big_brothers"}, {"id": "u4_75", "num": 75, "type": "mcq", "section": "XV. Đọc hiểu (US Volunteers)", "question": "The best title for the passage is ___.", "options": ["Taking Care of Others", "Voluntary Work in the United States", "Volunteers: The Happiest People in the World", "Helping Old and Sick People in the United States"], "answer": 1, "explanation": "Cả bài nói về các hoạt động tình nguyện đa dạng tại Hoa Kỳ (Voluntary Work in the United States).", "passageId": "u4_big_brothers"}]}, {"id": "writing", "title": "Phần 2: Tự luận / Writing (32 câu)", "subtitle": "Gộp trọn bộ chia động từ và viết lại/nối câu của Unit 3, Unit 4 và Sample Writing 1 (trang 13–14).", "badge": "✍️ Tự luận", "examMinutes": 30, "questions": [{"id": "w_1", "num": 1, "type": "writing", "section": "Unit 3 - I. Chia động từ (to V / V)", "question": "Students are not allowed ___ (use) any materials during the test.", "accepted": ["to use"], "explanation": "be allowed + to V (bị động của allow sb to V).", "passageId": null}, {"id": "w_2", "num": 2, "type": "writing", "section": "Unit 3 - I. Chia động từ (to V / V)", "question": "Their parents will never agree ___ (buy) that expensive piano.", "accepted": ["to buy"], "explanation": "agree + to V (đồng ý làm gì).", "passageId": null}, {"id": "w_3", "num": 3, "type": "writing", "section": "Unit 3 - I. Chia động từ (to V / V)", "question": "Her fans planned ___ (send) her a surprise present on her birthday.", "accepted": ["to send"], "explanation": "plan + to V (lên kế hoạch làm gì).", "passageId": null}, {"id": "w_4", "num": 4, "type": "writing", "section": "Unit 3 - I. Chia động từ (to V / V)", "question": "Tom's teacher never lets him ___ (leave) the classroom if he doesn't take notes of the lessons.", "accepted": ["leave"], "explanation": "let + O + V (nguyên mẫu không to).", "passageId": null}, {"id": "w_5", "num": 5, "type": "writing", "section": "Unit 3 - I. Chia động từ (to V / V)", "question": "Please, do not hesitate ___ (contact) me if you have any queries.", "accepted": ["to contact"], "explanation": "hesitate + to V (ngần ngại làm gì).", "passageId": null}, {"id": "w_6", "num": 6, "type": "writing", "section": "Unit 3 - I. Chia động từ (to V / V)", "question": "We watched ___ (see) what would happen next.", "accepted": ["to see"], "explanation": "Chỉ mục đích: watched to see (quan sát để xem điều gì sẽ xảy ra).", "passageId": null}, {"id": "w_7", "num": 7, "type": "writing", "section": "Unit 3 - I. Chia động từ (to V / V)", "question": "Their performance was so boring that it made us ___ (fall) asleep.", "accepted": ["fall"], "explanation": "make + O + V (nguyên mẫu không to).", "passageId": null}, {"id": "w_8", "num": 8, "type": "writing", "section": "Unit 3 - II. Viết lại câu", "question": "The music teacher made the students practise the song several times.\n→ The students were ___", "accepted": ["made to practise the song several times by the music teacher", "made to practice the song several times by the music teacher"], "explanation": "Bị động của make + O + V là be made + to V.", "passageId": null}, {"id": "w_9", "num": 9, "type": "writing", "section": "Unit 3 - II. Viết lại câu", "question": "Would you like to join in Viet Nam Idol show?\n→ Do you ___", "accepted": ["want to join in viet nam idol show", "want to join in viet nam idol show?"], "explanation": "Would you like to V = Do you want to V?", "passageId": null}, {"id": "w_10", "num": 10, "type": "writing", "section": "Unit 3 - II. Viết lại câu", "question": "John is going to go abroad next year.\n→ John plans ___", "accepted": ["to go abroad next year"], "explanation": "be going to V = plan + to V (dự định / lên kế hoạch).", "passageId": null}, {"id": "w_11", "num": 11, "type": "writing", "section": "Unit 3 - II. Viết lại câu", "question": "The weather was too bad so we stayed at home yesterday.\n→ We stayed ___", "accepted": ["at home yesterday because the weather was too bad"], "explanation": "Chuyển từ 'so' (nên) sang 'because' (vì) và đảo vế nguyên nhân ra sau.", "passageId": null}, {"id": "w_12", "num": 12, "type": "writing", "section": "Unit 3 - II. Viết lại câu", "question": "Many students wanted to attend the music concert because it was so interesting.\n→ The music concert ___", "accepted": ["was so interesting, so many students wanted to attend it", "was so interesting so many students wanted to attend it", "was so interesting, so many students wanted to attend the music concert", "was so interesting so many students wanted to attend the music concert", "was so interesting, so many students wanted to attend music concert"], "explanation": "Đổi 'because' thành 'so' để diễn tả nguyên nhân → kết quả.", "passageId": null}, {"id": "w_13", "num": 13, "type": "writing", "section": "Unit 3 - II. Viết lại câu", "question": "You can listen to music. You can play a musical instrument in your free time.\n→ You can ___", "accepted": ["listen to music or play a musical instrument in your free time", "listen to music or you can play a musical instrument in your free time"], "explanation": "Nối hai lựa chọn bằng 'or' (có thể lược bớt 'you can' lặp lại).", "passageId": null}, {"id": "w_14", "num": 14, "type": "writing", "section": "Unit 3 - II. Viết lại câu", "question": "The singer practised very hard for the competition. She didn't win the first prize.\n→ The singer ___", "accepted": ["practised very hard for the competition, but she didn't win the first prize", "practised very hard for the competition but she didn't win the first prize", "practiced very hard for the competition, but she didn't win the first prize", "practiced very hard for the competition but she didn't win the first prize"], "explanation": "Nối hai ý tương phản bằng ', but'.", "passageId": null}, {"id": "w_15", "num": 15, "type": "writing", "section": "Unit 4 - I. Chia động từ", "question": "When they came back, the children ___ football yesterday. (play)", "accepted": ["were playing"], "explanation": "Hành động đang diễn ra khi họ về → quá khứ tiếp diễn: were playing.", "passageId": null}, {"id": "w_16", "num": 16, "type": "writing", "section": "Unit 4 - I. Chia động từ", "question": "While he was writing a book, he ___ to different places to collect information. (go)", "accepted": ["went"], "explanation": "Hành động chen vào/xảy ra trong quá trình đang viết sách → quá khứ đơn: went.", "passageId": null}, {"id": "w_17", "num": 17, "type": "writing", "section": "Unit 4 - I. Chia động từ", "question": "She started her performance while her sister ___ on the way to the theatre. (drive)", "accepted": ["was driving"], "explanation": "Sau 'while' chia quá khứ tiếp diễn: was driving.", "passageId": null}, {"id": "w_18", "num": 18, "type": "writing", "section": "Unit 4 - I. Chia động từ", "question": "She was having dinner when he ___ her. (phone)", "accepted": ["phoned"], "explanation": "Hành động xen vào khi đang ăn tối → quá khứ đơn: phoned.", "passageId": null}, {"id": "w_19", "num": 19, "type": "writing", "section": "Unit 4 - I. Chia động từ", "question": "It's very convenient ___ with the educational apps. (learn)", "accepted": ["to learn"], "explanation": "Cấu trúc: It is + adj + to V.", "passageId": null}, {"id": "w_20", "num": 20, "type": "writing", "section": "Unit 4 - I. Chia động từ", "question": "Many children enjoy ___ modern devices today. (use)", "accepted": ["using"], "explanation": "enjoy + V-ing (thích làm gì).", "passageId": null}, {"id": "w_21", "num": 21, "type": "writing", "section": "Unit 4 - I. Chia động từ", "question": "___ games on smart phones is exciting. (play)", "accepted": ["playing"], "explanation": "Danh động từ (V-ing) làm chủ ngữ đầu câu: Playing.", "passageId": null}, {"id": "w_22", "num": 22, "type": "writing", "section": "Unit 4 - II. Viết lại / Nối câu", "question": "I was walking home. It started to rain. (While)\n→ While ___", "accepted": ["i was walking home, it started to rain", "i was walking home it started to rain"], "explanation": "While + mệnh đề quá khứ tiếp diễn, mệnh đề quá khứ đơn.", "passageId": null}, {"id": "w_23", "num": 23, "type": "writing", "section": "Unit 4 - II. Viết lại / Nối câu", "question": "She was telling me about her party. She started to laugh loudly. (while)\n→ While ___", "accepted": ["she was telling me about her party, she started to laugh loudly", "she was telling me about her party she started to laugh loudly"], "explanation": "While + mệnh đề quá khứ tiếp diễn, mệnh đề quá khứ đơn.", "passageId": null}, {"id": "w_24", "num": 24, "type": "writing", "section": "Unit 4 - II. Viết lại / Nối câu", "question": "Jane tries not to watch Tommy race in competitions because she gets nervous.\n→ Jane avoids ___", "accepted": ["watching tommy race in competitions because she gets nervous"], "explanation": "try not to V = avoid + V-ing (tránh làm gì).", "passageId": null}, {"id": "w_25", "num": 25, "type": "writing", "section": "Unit 4 - II. Viết lại / Nối câu", "question": "The students would like to get good grades for all their subjects.\n→ The students want ___", "accepted": ["to get good grades for all their subjects", "to get good grades in all their subjects"], "explanation": "would like to V = want to V.", "passageId": null}, {"id": "w_26", "num": 26, "type": "writing", "section": "Unit 4 - II. Viết lại / Nối câu", "question": "While I was doing my homework, I broke my pen. (when)\n→ ___ when ___ (Viết cả câu hoàn chỉnh)", "accepted": ["i was doing my homework when i broke my pen"], "explanation": "Chuyển từ 'While' sang 'when': mệnh đề tiếp diễn + when + mệnh đề quá khứ đơn.", "passageId": null}, {"id": "w_27", "num": 27, "type": "writing", "section": "Unit 4 - II. Viết lại / Nối câu", "question": "While we were walking home from school, it started to rain. (when)\n→ ___ when ___ (Viết cả câu hoàn chỉnh)", "accepted": ["we were walking home from school when it started to rain"], "explanation": "Chuyển từ 'While' sang 'when': mệnh đề tiếp diễn + when + mệnh đề quá khứ đơn.", "passageId": null}, {"id": "w_28", "num": 28, "type": "writing", "section": "Sample Writing 1 - Chia động từ", "question": "When my mother came home, John and his friends ___ dinner. (cook)", "accepted": ["were cooking"], "explanation": "Hành động đang diễn ra khi mẹ về nhà → were cooking.", "passageId": null}, {"id": "w_29", "num": 29, "type": "writing", "section": "Sample Writing 1 - Chia động từ", "question": "It's very convenient ___ with the educational apps. (learn)", "accepted": ["to learn"], "explanation": "Cấu trúc: It is + adj + to V.", "passageId": null}, {"id": "w_30", "num": 30, "type": "writing", "section": "Sample Writing 1 - Chia động từ", "question": "Her fans planned ___ (send) her a surprise present on her birthday.", "accepted": ["to send"], "explanation": "plan + to V.", "passageId": null}, {"id": "w_31", "num": 31, "type": "writing", "section": "Sample Writing 1 - Viết lại câu", "question": "She was telling me about her party. She started to laugh loudly. (while)\n→ While ___", "accepted": ["she was telling me about her party, she started to laugh loudly", "she was telling me about her party she started to laugh loudly"], "explanation": "While + mệnh đề quá khứ tiếp diễn, mệnh đề quá khứ đơn.", "passageId": null}, {"id": "w_32", "num": 32, "type": "writing", "section": "Sample Writing 1 - Viết lại câu", "question": "Would you like to join in Viet Nam Idol show? (câu bị cắt nhẹ ở cuối ảnh)\n→ Do you ___", "accepted": ["want to join in viet nam idol show", "want to join in viet nam idol show?"], "explanation": "Would you like to V = Do you want to V?", "passageId": null}]}]};
+const LETTERS = ["A", "B", "C", "D"];
+const STORAGE_KEY = "azota_eng_u3_u4_v1";
+
+let state = {
+  view: "home", // home | quiz | result
+  deckId: null,
+  mode: "practice", // practice | exam
+  questions: [],
+  idx: 0,
+  answers: {}, // qid -> index (mcq) or string (writing)
+  checked: {}, // qid -> true (for practice writing)
+  flags: {},   // qid -> true
+  filter: "all",
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  reviewFilter: "all",
+  shuffleQ: false,
+  shuffleOpt: false,
+  passageCollapsed: false
+};
+
+const $ = (id) => document.getElementById(id);
+
+function normalizeText(s) {
+  return (s || "")
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[.?!,;:]+$/g, "")
+    .replace(/\s*,\s*/g, ", ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isWritingCorrect(q, val) {
+  const user = normalizeText(val);
+  if (!user) return false;
+  return q.accepted.some(a => normalizeText(a) === user);
+}
+
+function isCorrect(q, val) {
+  if (val === undefined || val === null || val === "") return false;
+  if (q.type === "mcq") return val === q.answer;
+  return isWritingCorrect(q, val);
+}
+
+function isAnswered(q) {
+  const v = state.answers[q.id];
+  if (q.type === "mcq") return v !== undefined && v !== null;
+  return typeof v === "string" && v.trim().length > 0;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepareQuestions(rawList, shuffleQ, shuffleOpt) {
+  let list = rawList.map((q, origIdx) => {
+    const copy = JSON.parse(JSON.stringify(q));
+    copy.displayNum = origIdx + 1;
+    if (copy.type === "mcq" && shuffleOpt && copy.options.length === 4) {
+      const tagged = copy.options.map((t, i) => ({ t, ok: i === copy.answer }));
+      const sh = shuffle(tagged);
+      copy.options = sh.map(x => x.t);
+      copy.answer = sh.findIndex(x => x.ok);
+    }
+    return copy;
+  });
+  if (shuffleQ) {
+    list = shuffle(list).map((q, i) => { q.displayNum = i + 1; return q; });
+  }
+  return list;
+}
+
+function saveProgress() {
+  if (!state.deckId || state.mode !== "practice") return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    saved[state.deckId] = { answers: state.answers, checked: state.checked, flags: state.flags };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  } catch (e) {}
+}
+
+function loadProgress(deckId) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return saved[deckId] || null;
+  } catch (e) { return null; }
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function stopTimer() {
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+}
+
+function startTimer(totalSec) {
+  stopTimer();
+  state.timerSec = totalSec;
+  state.elapsedSec = 0;
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.elapsedSec++;
+    if (state.mode === "exam") {
+      state.timerSec--;
+      updateTimerUI();
+      if (state.timerSec <= 0) {
+        stopTimer();
+        finishQuiz(true);
+      }
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const pill = $("timerPill");
+  if (state.mode !== "exam" || state.view !== "quiz") {
+    pill.classList.add("hidden");
+    return;
+  }
+  pill.classList.remove("hidden");
+  $("timerText").textContent = formatTime(Math.max(0, state.timerSec));
+  if (state.timerSec <= 300) pill.classList.remove("safe");
+  else pill.classList.add("safe");
+}
+
+/* ---------- RENDER HOME ---------- */
+function renderHome() {
+  stopTimer();
+  state.view = "home";
+  $("viewHome").classList.remove("hidden");
+  $("viewQuiz").classList.add("hidden");
+  $("viewResult").classList.add("hidden");
+  $("navBar").classList.add("hidden");
+  $("btnHome").classList.add("hidden");
+  $("modeBadge").classList.add("hidden");
+  $("timerPill").classList.add("hidden");
+  $("btnSubmitTop").classList.add("hidden");
+  $("progressTrack").classList.add("hidden");
+  $("topTitle").textContent = "Ôn tập Tiếng Anh – Unit 3 & 4";
+  $("topSub").textContent = "Chế độ Ôn luyện & Thi thử chuẩn Azota";
+
+  const grid = $("deckGrid");
+  grid.innerHTML = "";
+  APP_DATA.decks.forEach(deck => {
+    const saved = loadProgress(deck.id);
+    const doneCount = saved ? Object.keys(saved.answers || {}).length : 0;
+    const card = document.createElement("div");
+    card.className = "deck-card";
+    card.innerHTML = `
+      <div>
+        <div class="deck-top">
+          <h2>${deck.title}</h2>
+          <span class="deck-badge">${deck.badge}</span>
+        </div>
+        <p>${deck.subtitle}</p>
+      </div>
+      <div>
+        <div class="deck-meta">
+          <span>📝 ${deck.questions.length} câu</span>
+          <span>⏱ Thi thử: ${deck.examMinutes} phút</span>
+          ${doneCount > 0 ? `<span style="color:#16a34a">Đã lưu: ${doneCount}/${deck.questions.length}</span>` : ""}
+        </div>
+        <div class="deck-actions" style="margin-top:10px;">
+          <button class="btn btn-soft" data-start="${deck.id}" data-mode="practice">📖 Ôn luyện</button>
+          <button class="btn btn-primary" data-start="${deck.id}" data-mode="exam">⏱ Thi thử</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll("[data-start]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      startDeck(btn.dataset.start, btn.dataset.mode);
+    });
+  });
+}
+
+function startDeck(deckId, mode, subsetQuestions = null) {
+  const deck = APP_DATA.decks.find(d => d.id === deckId);
+  if (!deck) return;
+  state.deckId = deckId;
+  state.mode = mode;
+  state.view = "quiz";
+  state.shuffleQ = mode === "exam" && $("optShuffleQ").checked && !subsetQuestions;
+  state.shuffleOpt = $("optShuffleOpt").checked && !subsetQuestions;
+  state.filter = "all";
+  state.idx = 0;
+
+  if (subsetQuestions) {
+    state.questions = prepareQuestions(subsetQuestions, false, false);
+    state.answers = {};
+    state.checked = {};
+    state.flags = {};
+  } else {
+    state.questions = prepareQuestions(deck.questions, state.shuffleQ, state.shuffleOpt);
+    if (mode === "practice") {
+      const saved = loadProgress(deckId);
+      state.answers = saved ? Object.assign({}, saved.answers) : {};
+      state.checked = saved ? Object.assign({}, saved.checked) : {};
+      state.flags = saved ? Object.assign({}, saved.flags) : {};
+    } else {
+      state.answers = {};
+      state.checked = {};
+      state.flags = {};
+    }
+  }
+
+  $("viewHome").classList.add("hidden");
+  $("viewResult").classList.add("hidden");
+  $("viewQuiz").classList.remove("hidden");
+  $("navBar").classList.remove("hidden");
+  $("btnHome").classList.remove("hidden");
+  $("btnSubmitTop").classList.remove("hidden");
+  $("progressTrack").classList.remove("hidden");
+
+  $("topTitle").textContent = deck.title;
+  $("topSub").textContent = mode === "practice" ? "Xem đáp án & giải thích ngay" : `Thời gian làm bài: ${deck.examMinutes} phút`;
+
+  const badge = $("modeBadge");
+  badge.classList.remove("hidden", "badge-practice", "badge-exam");
+  if (mode === "practice") {
+    badge.classList.add("badge-practice");
+    badge.textContent = "Ôn luyện";
+    $("practiceToolbar").classList.remove("hidden");
+  } else {
+    badge.classList.add("badge-exam");
+    badge.textContent = "Thi thử";
+    $("practiceToolbar").classList.add("hidden");
+  }
+
+  startTimer(deck.examMinutes * 60);
+  renderQuiz();
+}
+
+function getFilteredIndices() {
+  if (state.mode !== "practice" || state.filter === "all") {
+    return state.questions.map((_, i) => i);
+  }
+  return state.questions.map((q, i) => ({ q, i })).filter(({ q }) => {
+    if (state.filter === "unanswered") return !isAnswered(q);
+    if (state.filter === "flagged") return !!state.flags[q.id];
+    if (state.filter === "wrong") {
+      if (!isAnswered(q)) return false;
+      if (q.type === "writing" && !state.checked[q.id]) return false;
+      return !isCorrect(q, state.answers[q.id]);
+    }
+    return true;
+  }).map(x => x.i);
+}
+
+function renderQuiz() {
+  const indices = getFilteredIndices();
+  if (indices.length === 0) {
+    $("passageBox").classList.add("hidden");
+    $("questionCard").innerHTML = `<div class="empty-state"><p style="font-size:16px;font-weight:600;">Không có câu hỏi nào trong mục lọc này.</p><button class="btn btn-soft" onclick="setFilter('all')">Hiện tất cả câu hỏi</button></div>`;
+    renderPalette();
+    return;
+  }
+  if (!indices.includes(state.idx)) state.idx = indices[0];
+  const q = state.questions[state.idx];
+
+  // Progress bar
+  const answeredCount = state.questions.filter(isAnswered).length;
+  $("ansCount").textContent = answeredCount;
+  $("totalCount").textContent = state.questions.length;
+  $("progressFill").style.width = `${Math.round((answeredCount / state.questions.length) * 100)}%`;
+
+  // Filter counts
+  if (state.mode === "practice") {
+    $("fAll").textContent = state.questions.length;
+    $("fUn").textContent = state.questions.length - answeredCount;
+    $("fWrong").textContent = state.questions.filter(x => isAnswered(x) && (x.type === "mcq" || state.checked[x.id]) && !isCorrect(x, state.answers[x.id])).length;
+    $("fFlag").textContent = state.questions.filter(x => !!state.flags[x.id]).length;
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === state.filter));
+  }
+
+  // Passage
+  const pBox = $("passageBox");
+  if (q.passageId && APP_DATA.passages[q.passageId]) {
+    const p = APP_DATA.passages[q.passageId];
+    pBox.classList.remove("hidden");
+    pBox.classList.toggle("collapsed", state.passageCollapsed);
+    $("passageTitle").textContent = "📄 " + p.title;
+    $("passageBody").textContent = p.text;
+    $("passageChevron").textContent = state.passageCollapsed ? "Mở rộng ▾" : "Thu gọn ▴";
+  } else {
+    pBox.classList.add("hidden");
+  }
+
+  // Question Card
+  const flagged = !!state.flags[q.id];
+  const userVal = state.answers[q.id];
+  let html = `
+    <div class="q-head">
+      <div class="q-num-wrap">
+        <span class="q-num">Câu ${q.displayNum}/${state.questions.length}</span>
+        <span class="q-section">${q.section}</span>
+      </div>
+      <button class="btn-flag ${flagged ? "flagged" : ""}" id="btnFlagQ">${flagged ? "★ Đã đánh dấu" : "☆ Đánh dấu"}</button>
+    </div>
+    <div class="q-text">${q.question}</div>
+  `;
+
+  if (q.type === "mcq") {
+    const revealed = state.mode === "practice" && isAnswered(q);
+    html += `<div class="options">`;
+    q.options.forEach((optText, i) => {
+      let cls = "opt";
+      if (revealed) {
+        cls += " disabled";
+        if (i === q.answer) cls += " correct";
+        else if (i === userVal) cls += " wrong";
+      } else if (i === userVal) {
+        cls += " selected";
+      }
+      html += `
+        <button class="${cls}" data-opt="${i}" ${revealed ? "disabled" : ""}>
+          <span class="opt-key">${LETTERS[i] || i+1}</span>
+          <span class="opt-text">${optText}</span>
+        </button>
+      `;
+    });
+    html += `</div>`;
+
+    if (revealed) {
+      const ok = userVal === q.answer;
+      html += `
+        <div class="exp-box ${ok ? "ok" : "bad"}">
+          <div class="exp-title">${ok ? "✅ Chính xác!" : `❌ Chưa đúng! Đáp án đúng là ${LETTERS[q.answer]}.`}</div>
+          <div>${q.explanation || ""}</div>
+        </div>
+      `;
+    }
+  } else {
+    // Writing question
+    const checked = state.mode === "practice" && !!state.checked[q.id];
+    const ok = checked && isCorrect(q, userVal);
+    const inpCls = checked ? (ok ? "correct" : "wrong") : "";
+    html += `
+      <div class="writing-wrap">
+        <input type="text" id="writingInput" class="writing-input ${inpCls}"
+          placeholder="Nhập câu trả lời của bạn..." value="${escapeAttr(userVal || "")}" autocomplete="off" spellcheck="false" />
+        ${state.mode === "practice" ? `
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnCheckWriting" class="btn btn-primary btn-sm">Kiểm tra đáp án</button>
+            <button id="btnShowWritingAns" class="btn btn-outline btn-sm">Xem đáp án mẫu</button>
+          </div>
+        ` : `<div style="font-size:12.5px; color:var(--muted);">Gõ đáp án (không phân biệt chữ hoa/thường hay dấu chấm cuối câu). Điểm sẽ chấm khi bạn nộp bài.</div>`}
+      </div>
+    `;
+    if (checked) {
+      html += `
+        <div class="exp-box ${ok ? "ok" : "bad"}">
+          <div class="exp-title">${ok ? "✅ Chính xác!" : "❌ Chưa khớp đáp án mẫu"}</div>
+          <div class="exp-ans">Đáp án gợi ý: ${q.accepted[0]}</div>
+          <div>${q.explanation || ""}</div>
+        </div>
+      `;
+    }
+  }
+
+  $("questionCard").innerHTML = html;
+
+  // Bind events
+  $("btnFlagQ").addEventListener("click", () => {
+    state.flags[q.id] = !state.flags[q.id];
+    saveProgress();
+    renderQuiz();
+  });
+
+  if (q.type === "mcq") {
+    $("questionCard").querySelectorAll("[data-opt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.answers[q.id] = Number(btn.dataset.opt);
+        saveProgress();
+        renderQuiz();
+      });
+    });
+  } else {
+    const inp = $("writingInput");
+    inp.addEventListener("input", () => {
+      state.answers[q.id] = inp.value;
+      saveProgress();
+      renderPalette();
+      const ac = state.questions.filter(isAnswered).length;
+      $("ansCount").textContent = ac;
+      $("progressFill").style.width = `${Math.round((ac / state.questions.length) * 100)}%`;
+    });
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && state.mode === "practice") {
+        state.checked[q.id] = true;
+        saveProgress();
+        renderQuiz();
+      }
+    });
+    if ($("btnCheckWriting")) {
+      $("btnCheckWriting").addEventListener("click", () => {
+        state.checked[q.id] = true;
+        saveProgress();
+        renderQuiz();
+      });
+    }
+    if ($("btnShowWritingAns")) {
+      $("btnShowWritingAns").addEventListener("click", () => {
+        state.checked[q.id] = true;
+        saveProgress();
+        renderQuiz();
+      });
+    }
+  }
+
+  // Nav buttons
+  const pos = indices.indexOf(state.idx);
+  $("btnPrev").disabled = pos <= 0;
+  $("btnNext").disabled = pos >= indices.length - 1;
+  $("navPos").textContent = `${pos + 1}/${indices.length}`;
+
+  renderPalette();
+}
+
+function renderPalette() {
+  const legend = $("paletteLegend");
+  if (state.mode === "practice") {
+    legend.innerHTML = `
+      <span class="leg"><span class="dot ok"></span>Đúng</span>
+      <span class="leg"><span class="dot bad"></span>Sai</span>
+      <span class="leg"><span class="dot ans"></span>Đã nhập</span>
+      <span class="leg"><span class="dot flag"></span>Đánh dấu</span>
+    `;
+  } else {
+    legend.innerHTML = `
+      <span class="leg"><span class="dot ans"></span>Đã chọn</span>
+      <span class="leg"><span class="dot"></span>Chưa làm</span>
+      <span class="leg"><span class="dot flag"></span>Đánh dấu</span>
+    `;
+  }
+
+  const grid = $("paletteGrid");
+  grid.innerHTML = "";
+  state.questions.forEach((q, i) => {
+    const b = document.createElement("button");
+    let cls = "p-btn";
+    if (i === state.idx) cls += " current";
+    if (state.flags[q.id]) cls += " flagged";
+    if (isAnswered(q)) {
+      if (state.mode === "practice" && (q.type === "mcq" || state.checked[q.id])) {
+        cls += isCorrect(q, state.answers[q.id]) ? " ok" : " bad";
+      } else {
+        cls += " selected";
+      }
+    }
+    b.className = cls;
+    b.textContent = q.displayNum;
+    b.addEventListener("click", () => {
+      state.idx = i;
+      if (state.mode === "practice" && state.filter !== "all" && !getFilteredIndices().includes(i)) {
+        state.filter = "all";
+      }
+      $("paletteSide").classList.remove("open");
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    grid.appendChild(b);
+  });
+}
+
+function setFilter(f) {
+  state.filter = f;
+  renderQuiz();
+}
+
+function escapeAttr(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function openSubmitModal() {
+  const total = state.questions.length;
+  const done = state.questions.filter(isAnswered).length;
+  const left = total - done;
+  $("modalTitle").textContent = "Xác nhận nộp bài";
+  $("modalMsg").textContent = left > 0
+    ? `Bạn còn ${left} câu chưa trả lời (đã làm ${done}/${total} câu). Bạn vẫn muốn nộp bài ngay chứ?`
+    : `Bạn đã trả lời đủ ${total}/${total} câu. Nhấn Nộp bài để xem điểm ngay!`;
+  $("modalBackdrop").classList.remove("hidden");
+}
+
+function finishQuiz(autoTimeUp = false) {
+  stopTimer();
+  $("modalBackdrop").classList.add("hidden");
+  state.view = "result";
+  $("viewQuiz").classList.add("hidden");
+  $("navBar").classList.add("hidden");
+  $("btnSubmitTop").classList.add("hidden");
+  $("timerPill").classList.add("hidden");
+  $("progressTrack").classList.add("hidden");
+  $("viewResult").classList.remove("hidden");
+
+  let ok = 0, bad = 0, skip = 0;
+  state.questions.forEach(q => {
+    if (!isAnswered(q)) skip++;
+    else if (isCorrect(q, state.answers[q.id])) ok++;
+    else bad++;
+  });
+  const total = state.questions.length;
+  const score10 = total > 0 ? ((ok / total) * 10) : 0;
+  const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+
+  $("scoreVal").textContent = score10.toFixed(1);
+  $("scoreRing").style.setProperty("--pct", pct + "%");
+  $("resTitle").textContent = autoTimeUp ? "Hết giờ làm bài!" : (score10 >= 8 ? "Làm bài rất tốt! 🎉" : score10 >= 5 ? "Đạt yêu cầu, cố thêm nhé! 💪" : "Cần ôn luyện thêm! 📚");
+  const deck = APP_DATA.decks.find(d => d.id === state.deckId);
+  $("resSub").textContent = `${deck ? deck.title : ""} • Chế độ ${state.mode === "exam" ? "Thi thử" : "Ôn luyện"} • Tỉ lệ đúng: ${pct}%`;
+  $("resOk").textContent = `✓ Đúng: ${ok}`;
+  $("resBad").textContent = `✕ Sai: ${bad}`;
+  $("resSkip").textContent = `○ Bỏ qua: ${skip}`;
+  $("resTime").textContent = `⏱ ${formatTime(state.elapsedSec)}`;
+
+  $("btnRetryWrong").classList.toggle("hidden", (bad + skip) === 0);
+  state.reviewFilter = "all";
+  renderReview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderReview() {
+  document.querySelectorAll("[data-rf]").forEach(b => b.classList.toggle("active", b.dataset.rf === state.reviewFilter));
+  const list = $("reviewList");
+  list.innerHTML = "";
+
+  const items = state.questions.filter(q => {
+    const ans = isAnswered(q);
+    const ok = ans && isCorrect(q, state.answers[q.id]);
+    if (state.reviewFilter === "ok") return ok;
+    if (state.reviewFilter === "wrong") return ans && !ok;
+    if (state.reviewFilter === "skip") return !ans;
+    return true;
+  });
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty-state">Không có câu hỏi nào trong mục này.</div>`;
+    return;
+  }
+
+  items.forEach(q => {
+    const ans = isAnswered(q);
+    const ok = ans && isCorrect(q, state.answers[q.id]);
+    const cls = !ans ? "skip" : (ok ? "ok" : "bad");
+    const div = document.createElement("div");
+    div.className = `review-item ${cls}`;
+
+    let userStr = "<em>Chưa trả lời</em>";
+    let rightStr = "";
+    if (q.type === "mcq") {
+      if (ans) userStr = `<strong>${LETTERS[state.answers[q.id]]}. ${q.options[state.answers[q.id]]}</strong>`;
+      rightStr = `<strong style="color:var(--success)">${LETTERS[q.answer]}. ${q.options[q.answer]}</strong>`;
+    } else {
+      if (ans) userStr = `<strong>${escapeAttr(state.answers[q.id])}</strong>`;
+      rightStr = `<strong style="color:var(--success)">${q.accepted[0]}</strong>`;
+    }
+
+    div.innerHTML = `
+      <div class="q-head">
+        <div class="q-num-wrap">
+          <span class="q-num">Câu ${q.displayNum}</span>
+          <span class="q-section">${q.section}</span>
+        </div>
+        <span style="font-size:12.5px; font-weight:700; color:${!ans ? '#64748b' : ok ? 'var(--success)' : 'var(--danger)'}">
+          ${!ans ? "○ Bỏ qua" : ok ? "✓ Đúng" : "✕ Sai"}
+        </span>
+      </div>
+      <div style="font-weight:600; font-size:15px; margin:6px 0 8px; white-space:pre-line;">${q.question}</div>
+      <div style="font-size:13.5px; margin-bottom:4px;">Bạn chọn/nhập: ${userStr}</div>
+      <div style="font-size:13.5px; margin-bottom:6px;">Đáp án đúng: ${rightStr}</div>
+      ${q.explanation ? `<div style="font-size:13px; color:#475569; background:#f8fafc; padding:8px 10px; border-radius:8px; border:1px solid #e2e8f0;">💡 ${q.explanation}</div>` : ""}
+    `;
+    list.appendChild(div);
+  });
+}
+
+/* ---------- GLOBAL EVENTS ---------- */
+$("btnHome").addEventListener("click", renderHome);
+$("btnResultHome").addEventListener("click", renderHome);
+$("btnSubmitTop").addEventListener("click", openSubmitModal);
+$("btnSubmitSide").addEventListener("click", openSubmitModal);
+$("modalCancel").addEventListener("click", () => $("modalBackdrop").classList.add("hidden"));
+$("modalOk").addEventListener("click", () => finishQuiz(false));
+$("modalBackdrop").addEventListener("click", (e) => {
+  if (e.target === $("modalBackdrop")) $("modalBackdrop").classList.add("hidden");
+});
+
+$("passageToggle").addEventListener("click", () => {
+  state.passageCollapsed = !state.passageCollapsed;
+  $("passageBox").classList.toggle("collapsed", state.passageCollapsed);
+  $("passageChevron").textContent = state.passageCollapsed ? "Mở rộng ▾" : "Thu gọn ▴";
+});
+
+$("btnPrev").addEventListener("click", () => {
+  const indices = getFilteredIndices();
+  const pos = indices.indexOf(state.idx);
+  if (pos > 0) { state.idx = indices[pos - 1]; renderQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
+$("btnNext").addEventListener("click", () => {
+  const indices = getFilteredIndices();
+  const pos = indices.indexOf(state.idx);
+  if (pos < indices.length - 1) { state.idx = indices[pos + 1]; renderQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
+
+$("btnOpenPalette").addEventListener("click", () => $("paletteSide").classList.add("open"));
+$("btnClosePalette").addEventListener("click", () => $("paletteSide").classList.remove("open"));
+$("paletteSide").addEventListener("click", (e) => {
+  if (e.target === $("paletteSide")) $("paletteSide").classList.remove("open");
+});
+
+document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.filter)));
+document.querySelectorAll("[data-rf]").forEach(b => b.addEventListener("click", () => {
+  state.reviewFilter = b.dataset.rf;
+  renderReview();
+}));
+
+$("btnResetPractice").addEventListener("click", () => {
+  if (confirm("Xóa đáp án đã làm trong bộ đề này để làm lại từ đầu?")) {
+    state.answers = {};
+    state.checked = {};
+    state.flags = {};
+    state.filter = "all";
+    state.idx = 0;
+    saveProgress();
+    renderQuiz();
+  }
+});
+
+$("btnClearSaved").addEventListener("click", () => {
+  if (confirm("Bạn có chắc muốn xóa toàn bộ tiến độ ôn luyện đã lưu trên trình duyệt?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderHome();
+  }
+});
+
+$("btnRetryWrong").addEventListener("click", () => {
+  const wrong = state.questions.filter(q => !isAnswered(q) || !isCorrect(q, state.answers[q.id]));
+  if (wrong.length > 0) startDeck(state.deckId, "practice", wrong);
+});
+$("btnRetryAll").addEventListener("click", () => {
+  startDeck(state.deckId, state.mode);
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (state.view !== "quiz") return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (!$("modalBackdrop").classList.contains("hidden")) return;
+  if (e.key === "ArrowLeft") $("btnPrev").click();
+  else if (e.key === "ArrowRight") $("btnNext").click();
+  else {
+    const k = e.key.toUpperCase();
+    const map = { "1": 0, "2": 1, "3": 2, "4": 3, "A": 0, "B": 1, "C": 2, "D": 3 };
+    if (map[k] !== undefined) {
+      const q = state.questions[state.idx];
+      if (q && q.type === "mcq" && map[k] < q.options.length) {
+        const revealed = state.mode === "practice" && isAnswered(q);
+        if (!revealed) {
+          state.answers[q.id] = map[k];
+          saveProgress();
+          renderQuiz();
+        }
+      }
+    }
+  }
+});
+
+renderHome();
+</script>
+</body>
+</html>
